@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "description": "Labeled bilingual Vietnamese-English CV/JD benchmark (18 cases) for comparing Remaster against baseline v0.4.0. Includes special token edge cases (C#, C++, .NET, CI/CD), multiline negation, version suffixes, and out-of-scope JDs.",
+  "description": "Labeled bilingual Vietnamese-English CV/JD benchmark (24 cases) for comparing Remaster against baseline v0.4.0. Includes special token edge cases (C#, C++, .NET, CI/CD), multiline negation, version suffixes, Mobile/Vue/Node/.NET/Data-AI tracks, and out-of-scope JDs.",
   "cases": [
     {
       "case_id": "java_be_01",
@@ -196,6 +196,84 @@
       "jd_text": "Must have: Python, Docker, Kubernetes, CI/CD, Linux.\nPlus: AWS.",
       "expected_jd_must_have": ["python", "docker", "kubernetes", "ci/cd", "linux"],
       "expected_jd_nice_to_have": ["aws"]
+    },
+    {
+      "case_id": "vue_fe_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "frontend_developer_vue",
+      "tags": ["vi", "alias", "frontend"],
+      "cv_text": "Lập trình viên Frontend:\n- Xây dựng giao diện web với HTML, CSS, JavaScript, Vue.js/Vue3, Vuex và Tailwind CSS\n- Tích hợp REST API và làm việc nhóm qua Git",
+      "expected_cv_skills": ["html", "css", "javascript", "vuejs", "vuex", "tailwind css", "rest api", "làm việc nhóm", "git"],
+      "expected_negated_skills": [],
+      "jd_text": "Tuyển Frontend Vue:\nYêu cầu bắt buộc: HTML, CSS, JavaScript, VueJS, Vuex, Tailwind CSS.\nƯu tiên: REST API, Git.",
+      "expected_jd_must_have": ["html", "css", "javascript", "vuejs", "vuex", "tailwind css"],
+      "expected_jd_nice_to_have": ["rest api", "git"]
+    },
+    {
+      "case_id": "mobile_ios_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "mobile_developer_ios",
+      "tags": ["en", "mobile"],
+      "cv_text": "iOS Developer experienced in Swift, iOS SDK, Xcode, Core Data, memory management (ARC), REST API, and Git.",
+      "expected_cv_skills": ["swift", "ios sdk", "xcode", "core data", "quản lý bộ nhớ", "rest api", "git"],
+      "expected_negated_skills": [],
+      "jd_text": "Requirements: Swift, iOS SDK, Xcode, Core Data, Quản lý bộ nhớ, REST API.\nNice to have: Git, Thiết kế UI UX.",
+      "expected_jd_must_have": ["swift", "ios sdk", "xcode", "core data", "quản lý bộ nhớ", "rest api"],
+      "expected_jd_nice_to_have": ["git", "thiết kế ui ux"]
+    },
+    {
+      "case_id": "mobile_android_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "mobile_developer_android",
+      "tags": ["vi", "multiline_negation", "mobile"],
+      "cv_text": "Kỹ sư Android:\nChưa có kinh nghiệm Swift\nThành thạo Kotlin, Android SDK, Android Studio, MVVM, SQLite, REST API và Git",
+      "expected_cv_skills": ["kotlin", "android sdk", "android studio", "mvvm", "sqlite", "rest api", "git"],
+      "expected_negated_skills": ["swift"],
+      "jd_text": "Must have: Kotlin, Android SDK, Android Studio, MVVM, SQLite.\nPlus: REST API, Git.",
+      "expected_jd_must_have": ["kotlin", "android sdk", "android studio", "mvvm", "sqlite"],
+      "expected_jd_nice_to_have": ["rest api", "git"]
+    },
+    {
+      "case_id": "mobile_flutter_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "mobile_developer_flutter",
+      "tags": ["bilingual", "mobile"],
+      "cv_text": "Mobile Flutter Developer:\n- Phát triển app iOS/Android bằng Dart, Flutter Framework, State Management\n- Kết nối REST API và quản lý mã bằng Git",
+      "expected_cv_skills": ["dart", "flutter framework", "state management", "rest api", "git"],
+      "expected_negated_skills": [],
+      "jd_text": "Requirements: Dart, Flutter Framework, State Management, REST API.\nNice to have: Git, Lập trình Android, Lập trình iOS.",
+      "expected_jd_must_have": ["dart", "flutter framework", "state management", "rest api"],
+      "expected_jd_nice_to_have": ["git", "lập trình android", "lập trình ios"]
+    },
+    {
+      "case_id": "react_native_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "mobile_developer_react_native",
+      "tags": ["bilingual", "mobile"],
+      "cv_text": "React Native Developer:\n- Xây dựng ứng dụng di động bằng JavaScript, React Native, ReactJS, Redux và REST API\n- Phối hợp qua Git, làm việc nhóm và tích hợp Lập trình Android / Lập trình iOS",
+      "expected_cv_skills": ["javascript", "react native", "reactjs", "redux", "rest api", "git", "làm việc nhóm", "lập trình android", "lập trình ios"],
+      "expected_negated_skills": [],
+      "jd_text": "Requirements: JavaScript, React Native, ReactJS, Redux, REST API.\nNice to have: Git, Lập trình Android, Lập trình iOS.",
+      "expected_jd_must_have": ["javascript", "react native", "reactjs", "redux", "rest api"],
+      "expected_jd_nice_to_have": ["git", "lập trình android", "lập trình ios"]
+    },
+    {
+      "case_id": "ai_eng_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "ai_engineer",
+      "tags": ["en", "ai"],
+      "cv_text": "AI Engineer experienced in Python, Machine Learning, PyTorch, TensorFlow, NLP, Computer Vision, Docker, and Git.",
+      "expected_cv_skills": ["python", "thuật toán học máy", "pytorch", "tensorflow", "nlp", "computer vision", "docker", "git"],
+      "expected_negated_skills": [],
+      "jd_text": "Must have: Python, Thuật toán học máy, PyTorch, TensorFlow, NLP, Computer Vision.\nPlus: Docker, Git.",
+      "expected_jd_must_have": ["python", "thuật toán học máy", "pytorch", "tensorflow", "nlp", "computer vision"],
+      "expected_jd_nice_to_have": ["docker", "git"]
     },
     {
       "case_id": "oos_marketing_01",

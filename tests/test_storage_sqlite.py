@@ -163,6 +163,8 @@ def test_one_active_roadmap_index_week_splits_and_idempotency(tmp_path: Path) ->
         )
         conn.execute("INSERT INTO roadmap_week_allocations VALUES ('al-1', 'st-1', 'rm-2', 1, 8.0, 1, 2)")
         conn.execute("INSERT INTO roadmap_week_allocations VALUES ('al-2', 'st-1', 'rm-2', 2, 8.0, 2, 2)")
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute("INSERT INTO roadmap_week_allocations VALUES ('al-dup', 'st-1', 'rm-2', 1, 8.0, 1, 2)")
 
         # Composite FKs block cross-roadmap allocation, cross-learner checkpoint, and cross-learner replan.
         with pytest.raises(sqlite3.IntegrityError):

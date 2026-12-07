@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import json
-import re
 import unicodedata
 from copy import deepcopy
 from pathlib import Path
@@ -279,7 +278,7 @@ def main():
         previous = json.loads(output.read_text(encoding="utf-8"))
         payload = preserve_curated_data(payload, previous)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {len(mappings)} mappings across {len(set(m['source_id'] for m in mappings.values()))} source tracks: {output}")
+    print(f"Wrote {len(mappings)} mappings across {len({m['source_id'] for m in mappings.values()})} source tracks: {output}")
 
 
 if __name__ == "__main__":

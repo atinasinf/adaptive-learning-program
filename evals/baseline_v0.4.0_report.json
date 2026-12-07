@@ -1,22 +1,22 @@
 {
   "baseline_label": "legacy_modules_v0.4.0_baseline",
-  "evaluated_git_sha": "2b855dd40ba1",
+  "evaluated_git_sha": "c034eaecd261",
   "evaluated_git_ref": "remaster",
-  "evaluated_at": "2026-12-07T05:25:20.747727+00:00",
+  "evaluated_at": "2026-12-07T09:21:59.359057+00:00",
   "cases_path": "C:\\Users\\letrungtanh\\Videos\\NVIDIA\\Gemini\\fold_Ai-Career-Coach\\evals\\sample_inputs\\benchmark_cases.json",
   "summary": {
     "in_target_clusters": {
-      "case_count": 15,
+      "case_count": 21,
       "cv_extraction": {
-        "tp": 85,
+        "tp": 125,
         "fp": 3,
-        "fn": 14,
-        "precision": 0.9659,
-        "recall": 0.8586,
-        "f1": 0.9091
+        "fn": 19,
+        "precision": 0.9766,
+        "recall": 0.8681,
+        "f1": 0.9191
       },
       "jd_all_extraction": {
-        "tp": 104,
+        "tp": 150,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -24,16 +24,16 @@
         "f1": 1.0
       },
       "jd_must_have_extraction": {
-        "tp": 73,
-        "fp": 5,
+        "tp": 105,
+        "fp": 9,
         "fn": 0,
-        "precision": 0.9359,
+        "precision": 0.9211,
         "recall": 1.0,
-        "f1": 0.9669
+        "f1": 0.9589
       },
-      "role_top1_accuracy": 0.8667,
-      "role_top3_accuracy": 0.8667,
-      "role_top1_in_target22_accuracy": 0.8667,
+      "role_top1_accuracy": 0.9048,
+      "role_top3_accuracy": 0.9048,
+      "role_top1_in_target22_accuracy": 0.9048,
       "timed_roadmap_non_null_rate": 0.0
     },
     "slice3": {
@@ -96,7 +96,7 @@
       "misassigned_to_target_cluster_rate": 0.3333
     },
     "edge_cases": {
-      "negated_skill_mentions": 7,
+      "negated_skill_mentions": 8,
       "negation_false_positives": 0,
       "negation_fp_rate": 0.0,
       "special_token_mentions": 7,
@@ -831,6 +831,301 @@
         "precision": 0.8333,
         "recall": 1.0,
         "f1": 0.9091
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "vue_fe_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "frontend_developer_vue",
+      "predicted_top3_roles": [
+        "frontend_developer_vue",
+        "frontend_developer_react",
+        "fullstack_developer_mern"
+      ],
+      "predicted_top3_in_target22": [
+        "frontend_developer_vue",
+        "frontend_developer_react",
+        "fullstack_developer_mern"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "mobile_ios_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "mobile_developer_ios",
+      "predicted_top3_roles": [
+        "mobile_developer_ios",
+        "backend_developer_java",
+        "mobile_developer_flutter"
+      ],
+      "predicted_top3_in_target22": [
+        "mobile_developer_ios",
+        "backend_developer_java",
+        "mobile_developer_flutter"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231
+      },
+      "cv_missed": [
+        "quản lý bộ nhớ"
+      ],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "mobile_android_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "mobile_developer_android",
+      "predicted_top3_roles": [
+        "mobile_developer_android",
+        "backend_developer_java",
+        "mobile_developer_flutter"
+      ],
+      "predicted_top3_in_target22": [
+        "mobile_developer_android",
+        "backend_developer_java",
+        "mobile_developer_flutter"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.4286,
+        "f1": 0.6
+      },
+      "cv_missed": [
+        "android sdk",
+        "android studio",
+        "kotlin",
+        "mvvm"
+      ],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.7143,
+        "recall": 1.0,
+        "f1": 0.8333
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "mobile_flutter_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "mobile_developer_flutter",
+      "predicted_top3_roles": [
+        "mobile_developer_flutter",
+        "backend_developer_java",
+        "mobile_developer_react_native"
+      ],
+      "predicted_top3_in_target22": [
+        "mobile_developer_flutter",
+        "backend_developer_java",
+        "mobile_developer_react_native"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "react_native_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "mobile_developer_react_native",
+      "predicted_top3_roles": [
+        "mobile_developer_react_native",
+        "frontend_developer_react",
+        "fullstack_developer_mern"
+      ],
+      "predicted_top3_in_target22": [
+        "mobile_developer_react_native",
+        "frontend_developer_react",
+        "fullstack_developer_mern"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "ai_eng_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "ai_engineer",
+      "predicted_top3_roles": [
+        "ai_engineer",
+        "computer_vision_engineer",
+        "nlp_engineer"
+      ],
+      "predicted_top3_in_target22": [
+        "ai_engineer",
+        "computer_vision_engineer",
+        "nlp_engineer"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571
       },
       "timed_roadmap_total_weeks": null
     },

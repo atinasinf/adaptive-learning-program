@@ -15,6 +15,9 @@ from pipeline.build_knowledge_db import (
     build_knowledge_db,
     run_quality_gates,
 )
+from pipeline.build_knowledge_db import (
+    main as build_cli_main,
+)
 from pipeline.text_norm import normalize_skill_name, normalize_url, slugify_skill_id
 
 
@@ -200,3 +203,129 @@ def test_build_knowledge_db_data_ai_cluster_passes_all_7_gates(tmp_path: Path) -
         assert all(cnt >= 8 for _, cnt in q_counts)
     finally:
         conn.close()
+
+
+def test_build_knowledge_db_all_22_roles_passes_all_7_gates(tmp_path: Path) -> None:
+    out_db = tmp_path / "knowledge_all.duckdb"
+    summary = build_knowledge_db(output_path=out_db, scope="all")
+
+    assert out_db.exists()
+    assert all(g["passed"] for g in summary["gates"].values())
+    assert summary["counts"]["clusters"] == 2
+    assert summary["counts"]["roles"] == 22
+    assert summary["counts"]["skills"] == 78
+    assert summary["counts"]["effort_tiers"] == 222
+
+    conn = duckdb.connect(str(out_db), read_only=True)
+    try:
+        meta = conn.execute(
+            "SELECT role_count, skill_count, gate_status FROM pipeline_metadata"
+        ).fetchone()
+        assert meta == (22, 78, "PASSED")
+
+        q_counts = conn.execute(
+            """
+            SELECT r.role_id, COUNT(q.question_id)
+            FROM roles r
+            LEFT JOIN interview_questions q ON r.role_id = q.role_id
+            GROUP BY r.role_id
+            """
+        ).fetchall()
+        assert len(q_counts) == 22
+        assert all(cnt >= 8 for _, cnt in q_counts)
+
+        # Verify step-level DAG closure (both hard and recommended edges) for Mobile & Node.js
+        # does not pull Web HTML/CSS via global prerequisites.
+        for isolated_role in (
+            "mobile_developer_react_native",
+            "backend_developer_nodejs",
+            "mobile_developer_ios",
+            "mobile_developer_android",
+            "mobile_developer_flutter",
+        ):
+            seeds = {
+                (r[0], lvl)
+                for r in conn.execute(
+                    "SELECT skill_id, required_level FROM role_skills WHERE role_id = ?",
+                    [isolated_role],
+                ).fetchall()
+                for lvl in range(1, int(r[1]) + 1)
+            }
+            edges = conn.execute(
+                """
+                SELECT skill_id, target_step_level, prereq_skill_id, min_prereq_level
+                FROM skill_prerequisites
+                WHERE scope_key IN ('__global__', ?)
+                """,
+                [isolated_role],
+            ).fetchall()
+            closure = set(seeds)
+            changed = True
+            while changed:
+                changed = False
+                for sk_id, tgt_lvl, pr_id, min_lvl in edges:
+                    if (sk_id, int(tgt_lvl)) in closure:
+                        for req_lvl in range(1, int(min_lvl) + 1):
+                            if (pr_id, req_lvl) not in closure:
+                                closure.add((pr_id, req_lvl))
+                                changed = True
+                for sk_id, lvl in list(closure):
+                    if lvl > 1 and (sk_id, lvl - 1) not in closure:
+                        closure.add((sk_id, lvl - 1))
+                        changed = True
+            closure_skills = {sk_id for sk_id, _ in closure}
+            assert "html" not in closure_skills, f"{isolated_role} unexpectedly pulled html"
+            assert "css" not in closure_skills, f"{isolated_role} unexpectedly pulled css"
+    finally:
+        conn.close()
+
+
+def test_out_of_scope_resource_or_question_typo_and_subset_cli_guards(tmp_path: Path) -> None:
+    import shutil
+
+    from pipeline.build_knowledge_db import ROOT, load_silver_bundle
+
+    # 1. Unknown resource skill fails loudly even outside slice3 scope.
+    fake_root = tmp_path / "repo"
+    shutil.copytree(ROOT / "data", fake_root / "data")
+    res_path = fake_root / "data" / "curated" / "resources_curated.json"
+    res_data = json.loads(res_path.read_text(encoding="utf-8"))
+    res_data["resources"][-1]["skill"] = "typo_skill_name"
+    res_path.write_text(json.dumps(res_data, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown skill"):
+        load_silver_bundle(fake_root, scope="slice3")
+
+    # 2. Gate 4 detects >2 skills URL reuse across trailing-slash variants.
+    db_path = tmp_path / "knowledge_url_norm.duckdb"
+    build_knowledge_db(output_path=db_path, scope="slice3")
+    conn = duckdb.connect(str(db_path))
+    try:
+        conn.execute(
+            """
+            UPDATE resources SET url = 'https://shared-docs.example.org/guide'
+            WHERE resource_id = 'res_java_l0_l1_devjava_basics'
+            """
+        )
+        conn.execute(
+            """
+            UPDATE resources SET url = 'https://shared-docs.example.org/guide/'
+            WHERE resource_id = 'res_sql_l0_l1_mslearn_tsql'
+            """
+        )
+        conn.execute(
+            """
+            UPDATE resources SET url = 'HTTPS://SHARED-DOCS.EXAMPLE.ORG/guide/'
+            WHERE resource_id = 'res_git_l0_l1_mslearn_intro'
+            """
+        )
+        report = run_quality_gates(conn, manifest_hash="test_hash", git_sha="deadbeef")
+        assert report["gate_4_resource_coverage_attestation"]["passed"] is False
+        assert any("reused across 3 skills" in v for v in report["gate_4_resource_coverage_attestation"]["violations"])
+    finally:
+        conn.close()
+
+    # 3. Subset CLI builds require explicit --output to protect default storage/knowledge.duckdb.
+    with pytest.raises(SystemExit):
+        build_cli_main(["--scope", "slice3"])
+    with pytest.raises(SystemExit):
+        build_cli_main(["--cluster", "data_ai"])

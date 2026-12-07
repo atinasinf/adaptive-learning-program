@@ -377,6 +377,12 @@ def load_silver_bundle(
     for q in questions_file.questions:
         if q.role_id not in all_manifest_role_set:
             raise ValueError(f"Question {q.question_id!r} references unknown role_id={q.role_id!r}")
+        if normalize_skill_name(q.skill) not in taxonomy_by_name:
+            raise ValueError(f"Question {q.question_id!r} references unknown skill={q.skill!r}")
+
+    for res in resources_file.resources:
+        if normalize_skill_name(res.skill) not in taxonomy_by_name:
+            raise ValueError(f"Resource {res.resource_id!r} references unknown skill={res.skill!r}")
 
     # Pull in any prerequisite skills referenced by active skills so closure stays inside active catalog.
     changed = True
@@ -920,16 +926,16 @@ def run_quality_gates(
     if unverified_cnt:
         g4_errors.append(f"Found {unverified_cnt} unverified or invalid resources")
 
-    reused_urls = conn.execute(
-        """
-        SELECT url, COUNT(DISTINCT skill_id) AS skill_cnt
-        FROM resources
-        GROUP BY url
-        HAVING COUNT(DISTINCT skill_id) > 2
-        """
-    ).fetchall()
-    for url, cnt in reused_urls:
-        g4_errors.append(f"Generic/catalog URL reused across {cnt} skills: {url}")
+    url_skill_map: dict[str, set[str]] = defaultdict(set)
+    for sid, raw_url in conn.execute("SELECT skill_id, url FROM resources").fetchall():
+        try:
+            url_key = normalize_url(raw_url)
+        except ValueError:
+            url_key = raw_url
+        url_skill_map[url_key].add(sid)
+    for url_key, sids in sorted(url_skill_map.items()):
+        if len(sids) > 2:
+            g4_errors.append(f"Generic/catalog URL reused across {len(sids)} skills: {url_key}")
 
     # Every schedulable step reachable in active roles (or prerequisite targets) must have >=1 verified step-fitting resource.
     required_steps: set[tuple[str, int]] = set()
@@ -1298,13 +1304,16 @@ def build_knowledge_db(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build storage/knowledge.duckdb and verify 7 Quality Gates.")
-    parser.add_argument("--scope", choices=("slice3", "all"), default="slice3")
+    parser.add_argument("--scope", choices=("slice3", "all"), default="all")
     parser.add_argument("--cluster", default=None)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--output", type=Path, default=None)
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args(argv)
+    if (args.cluster is not None or args.scope != "all") and args.output is None:
+        parser.error("Pass an explicit --output path when building a subset (--scope slice3 or --cluster).")
+    output_path = args.output or DEFAULT_OUTPUT
     try:
-        summary = build_knowledge_db(root=args.root, output_path=args.output, scope=args.scope, cluster=args.cluster)
+        summary = build_knowledge_db(root=args.root, output_path=output_path, scope=args.scope, cluster=args.cluster)
     except QualityGateError as exc:
         print(json.dumps({"status": "FAILED", "gates": exc.report}, ensure_ascii=False, indent=2))
         return 1

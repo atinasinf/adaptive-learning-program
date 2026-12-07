@@ -8,14 +8,13 @@ import math
 import sys
 import time
 from collections import Counter
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Callable
 
 import requests
-
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -51,11 +50,11 @@ def http_get(url: str, timeout: float) -> LinkResponse:
 
 def check_url(url: str, *, timeout: float = 10, transport: Callable = http_get) -> dict:
     start = time.monotonic()
-    row = {"url": url, "checked_at": datetime.now(timezone.utc).isoformat(),
+    row = {"url": url, "checked_at": datetime.now(UTC).isoformat(),
            "status_code": None, "final_url": None, "redirects": 0}
     try:
-        normalized = normalize_url(url)
-        response = transport(normalized, timeout)
+        normalize_url(url)
+        response = transport(url.strip(), timeout)
         row.update(status_code=response.status_code, final_url=response.final_url, redirects=response.redirects)
         if response.status_code in {401, 403, 429, 451} or any(marker in response.sample.lower() for marker in BLOCK_MARKERS):
             status = "blocked"
@@ -68,7 +67,7 @@ def check_url(url: str, *, timeout: float = 10, transport: Callable = http_get) 
         row["status"] = status
     except (requests.Timeout, TimeoutError) as exc:
         row.update(status="timeout", detail=str(exc))
-    except Exception as exc:  # network errors and injected transports are report data
+    except Exception as exc:  # noqa: BLE001 — network errors and injected transports are report data
         row.update(status="timeout" if "timed out" in str(exc).lower() else "error", detail=str(exc))
     row["verification"] = "transport_only" if row["status"] in {"reachable", "redirect"} and row["status_code"] and 200 <= row["status_code"] < 300 else "unverified"
     row["elapsed_seconds"] = round(time.monotonic() - start, 3)
@@ -88,10 +87,10 @@ def check_urls(urls, *, timeout: float = 10, workers: int = 4, transport: Callab
             key = url
         unique.setdefault(key, url)
     seeds = sorted(unique.values())
-    started = datetime.now(timezone.utc).isoformat()
+    started = datetime.now(UTC).isoformat()
     with ThreadPoolExecutor(max_workers=workers) as pool:
         rows = list(pool.map(lambda url: check_url(url, timeout=timeout, transport=transport), seeds))
-    return {"started_at": started, "finished_at": datetime.now(timezone.utc).isoformat(),
+    return {"started_at": started, "finished_at": datetime.now(UTC).isoformat(),
             "timeout_seconds": timeout, "workers": workers,
             "note": "HTTP reachability is not content suitability. Blocked URLs remain unverified; this command does not edit resources.json.",
             "summary": dict(Counter(row["status"] for row in rows)), "unique_urls": len(rows), "results": rows}
@@ -104,7 +103,7 @@ def main(argv=None) -> int:
     parser.add_argument("--timeout", type=float, default=10)
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args(argv)
-    output = args.output or ROOT / "dist" / f"links_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.json"
+    output = args.output or ROOT / "dist" / f"links_{datetime.now(UTC):%Y%m%dT%H%M%SZ}.json"
     if output.resolve() == args.resources.resolve():
         parser.error("report output must differ from the resource catalog")
     if isinstance(args.workers, bool) or not 1 <= args.workers <= 8 or not math.isfinite(args.timeout) or args.timeout <= 0:

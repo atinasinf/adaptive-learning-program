@@ -93,6 +93,7 @@ CREATE TABLE IF NOT EXISTS roadmap_week_allocations (
     allocated_hours REAL NOT NULL CHECK (allocated_hours > 0),
     part_index      INTEGER NOT NULL DEFAULT 1 CHECK (part_index >= 1),
     total_parts     INTEGER NOT NULL DEFAULT 1 CHECK (total_parts >= part_index),
+    UNIQUE (step_id, part_index),
     FOREIGN KEY (step_id, roadmap_id) REFERENCES roadmap_steps(step_id, roadmap_id) ON DELETE CASCADE
 ) STRICT;
 

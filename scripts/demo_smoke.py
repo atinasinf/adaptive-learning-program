@@ -8,7 +8,6 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import os
-from pathlib import Path
 import socket
 import subprocess
 import sys
@@ -16,7 +15,7 @@ import time
 import urllib.error
 import urllib.request
 import webbrowser
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 

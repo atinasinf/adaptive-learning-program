@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "scope": "slice3_plus_data_ai",
+  "scope": "all_22_roles",
   "skills": [
     {
       "canonical_name": "java",
@@ -519,7 +519,7 @@
           "min_hours": 18.0,
           "max_hours": 28.0,
           "default_hours": 22.0,
-          "mini_project_template_vi": "Phát triển ứng dụng đa trang dùng custom hooks gọi API có cleanup effect, Context/useReducer và kiểm thử bằng React Testing Library.",
+          "mini_project_template_vi": "Phát triển luồng quản lý state bất đồng bộ dùng custom hooks gọi API có cleanup effect, Context/useReducer và kiểm thử component.",
           "checkpoint_criteria": [
             "Tránh lạm dụng useEffect cho dữ liệu dẫn xuất; luôn có cleanup hủy request/subscription",
             "Tách custom hook tái sử dụng và xử lý đúng dependency array",
@@ -1272,7 +1272,7 @@
           "min_hours": 10.0,
           "max_hours": 16.0,
           "default_hours": 12.0,
-          "mini_project_template_vi": "Dựng Airflow cục bộ qua Docker Compose và viết một DAG 3 task phụ thuộc tuyến tính xử lý dữ liệu ngày, kiểm tra UI và log từng task.",
+          "mini_project_template_vi": "Khởi chạy Airflow cục bộ ở chế độ standalone và viết một DAG 3 task phụ thuộc tuyến tính xử lý dữ liệu ngày, kiểm tra UI và log từng task.",
           "checkpoint_criteria": [
             "Phân biệt đúng schedule interval, logical_date (execution date) và data_interval",
             "Khai báo dependency rõ ràng giữa các task bằng >> hoặc TaskFlow API",
@@ -1769,11 +1769,11 @@
           "min_hours": 12.0,
           "max_hours": 22.0,
           "default_hours": 16.0,
-          "mini_project_template_vi": "Xây dựng bộ phân loại tin nhắn/ticket tiếng Việt dùng chuẩn hóa Unicode NFC, tách từ và baseline TF-IDF + Logistic Regression.",
+          "mini_project_template_vi": "Xây dựng bộ chuẩn hóa văn bản tiếng Việt (Unicode NFC), tách từ, lọc từ dừng và tính độ tương đồng văn bản bằng vector TF-IDF.",
           "checkpoint_criteria": [
             "Chuẩn hóa Unicode về NFC, xử lý dấu câu, chữ hoa/thường và khoảng trắng nhất quán",
-            "Đóng gói TfidfVectorizer + Classifier trong Pipeline tránh fit trên tập test",
-            "Báo cáo macro-F1 và confusion matrix thay vì chỉ nhìn accuracy"
+            "Tính vector TF-IDF và cosine similarity trên tập truy vấn thử nghiệm mà không rò rỉ từ vựng tập đánh giá",
+            "Đối chiếu top-k văn bản tương đồng kèm phân tích các ca sai do từ đồng âm hoặc viết tắt"
           ]
         },
         {
@@ -2143,6 +2143,1534 @@
             "Đặt memory request = limit hoặc theo sát peak RSS để phòng OOMKilled (Exit 137)",
             "Cấu hình HPA theo CPU/custom latency metric và kiểm tra ổn định scale-up/scale-down",
             "Bảo vệ tính sẵn sàng khi nâng cấp node bằng PodDisruptionBudget và graceful shutdown (preStop)"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "nodejs",
+      "display_name_vi": "Node.js",
+      "skill_type": "framework_tool",
+      "domain_tag": "backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Môi trường chạy JavaScript phía máy chủ dùng event loop đơn luồng và I/O bất đồng bộ cho dịch vụ web và API.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Viết CLI và HTTP server tối giản bằng node:http và fs/promises đọc cấu hình từ biến môi trường, xuất dữ liệu JSON theo route.",
+          "checkpoint_criteria": [
+            "Dùng API bất đồng bộ fs/promises và tránh readFileSync trong luồng phục vụ request",
+            "Tổ chức module ESM rõ ràng và kiểm tra biến môi trường bắt buộc khi khởi động",
+            "Viết tối thiểu 5 unit test bằng node:test kiểm tra đọc/ghi dữ liệu và mã HTTP trả về"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Xây dựng dịch vụ xử lý tệp CSV lớn bằng Node.js Streams (stream.pipeline), quản lý tác vụ song song giới hạn đồng thời và AbortController.",
+          "checkpoint_criteria": [
+            "Truyền dữ liệu qua stream.pipeline xử lý đúng backpressure mà không nạp toàn bộ tệp vào RAM",
+            "Hủy request phụ thuộc quá hạn bằng AbortSignal.timeout và ghi log có cấu trúc",
+            "Xử lý sạch sự kiện unhandledRejection và đóng server an toàn khi nhận SIGTERM"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 32.0,
+          "default_hours": 24.0,
+          "mini_project_template_vi": "Tối ưu dịch vụ Node.js xử lý báo cáo nặng CPU bằng Worker Threads pool, đo event loop lag bằng monitorEventLoopDelay và kiểm tra heap snapshot.",
+          "checkpoint_criteria": [
+            "Tách tác vụ nặng CPU khỏi event loop chính bằng Worker Threads với kích thước pool có giới hạn",
+            "Đo được p99 event loop delay trước và sau tối ưu bằng perf_hooks",
+            "Phát hiện và loại bỏ rò rỉ bộ nhớ từ listener hoặc cache không giải phóng qua heap snapshot"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "expressjs",
+      "display_name_vi": "ExpressJS",
+      "skill_type": "framework_tool",
+      "domain_tag": "backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Framework web trên Node.js để định tuyến HTTP, tổ chức chuỗi middleware, kiểm tra dữ liệu đầu vào và xử lý lỗi tập trung.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Xây dựng REST API quản lý ghi chú bằng Express Router, đọc req.params/req.query/req.body và trả mã trạng thái HTTP đúng chuẩn.",
+          "checkpoint_criteria": [
+            "Tách route theo từng tài nguyên bằng express.Router và dùng express.json() có giới hạn kích thước body",
+            "Trả đúng mã 200, 201, 400, 404 tùy kết quả xử lý nghiệp vụ",
+            "Kiểm thử endpoint bằng Supertest cho cả trường hợp hợp lệ và thiếu trường bắt buộc"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng API đặt lịch ExpressJS có chuỗi middleware xác thực JWT, validate schema bằng Zod, async error forwarding và error middleware 4 tham số.",
+          "checkpoint_criteria": [
+            "Đặt đúng thứ tự middleware: request ID, parser, auth, route, 404 fallback và error handler 4 tham số",
+            "Chuyển toàn bộ lỗi async về error middleware tập trung mà không làm sập tiến trình",
+            "Ẩn stack trace ở môi trường production và trả cấu trúc lỗi JSON thống nhất"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Gia cố API ExpressJS cho môi trường tải cao với rate limiting theo người dùng/IP, Helmet, nén phản hồi, request correlation và graceful shutdown.",
+          "checkpoint_criteria": [
+            "Cấu hình trust proxy chính xác sau reverse proxy để rate limiter đọc đúng IP client",
+            "Đóng HTTP server và kết nối DB theo thứ tự khi nhận SIGTERM, từ chối kết nối mới",
+            "Viết integration test xác minh giới hạn tốc độ 429 và header bảo mật HTTP"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "mongodb",
+      "display_name_vi": "MongoDB",
+      "skill_type": "framework_tool",
+      "domain_tag": "data_backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Cơ sở dữ liệu tài liệu NoSQL lưu BSON linh hoạt, hỗ trợ aggregation pipeline, chỉ mục kép và giao dịch đa tài liệu.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Thiết kế collection lịch hẹn MongoDB và viết truy vấn CRUD qua driver chính thức dùng filter, projection, atomic update ($inc/$set) và phân trang cursor.",
+          "checkpoint_criteria": [
+            "Dùng projection chỉ lấy trường cần thiết và toán tử cập nhật nguyên tử như $set, $inc",
+            "Tránh phân trang skip lớn trên tập dữ liệu tăng dần bằng range query theo _id hoặc timestamp",
+            "Tạo unique index chống trùng lịch hoặc trùng email ở tầng cơ sở dữ liệu"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 22.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Mô hình hóa dữ liệu đặt lịch và đánh giá bằng chiến lược embedding có giới hạn kết hợp referencing, kèm JSON Schema validation và aggregation pipeline.",
+          "checkpoint_criteria": [
+            "Giải thích rõ ranh giới nhúng tài liệu con (tránh vượt ngưỡng BSON 16 MB) và tách collection tham chiếu",
+            "Viết aggregation pipeline gồm $match sớm, $group và $facet cho bộ lọc có phân trang",
+            "Áp dụng $jsonSchema validator chặn tài liệu sai kiểu hoặc thiếu khóa ngoại tham chiếu"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Tối ưu truy vấn MongoDB theo quy tắc ESR (Equality-Sort-Range), phân tích explain('executionStats') và cài đặt multi-document ACID transaction trên replica set.",
+          "checkpoint_criteria": [
+            "Sắp xếp đúng thứ tự trường trong compound index theo quy tắc ESR để loại bỏ in-memory SORT",
+            "Đọc được explain('executionStats') để kiểm tra COLLSCAN, IXSCAN và tỷ lệ totalDocsExamined/nReturned",
+            "Dùng ClientSession withTransaction xử lý ghi đồng thời hai collection kèm kiểm tra transient error"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "redis",
+      "display_name_vi": "Redis",
+      "skill_type": "framework_tool",
+      "domain_tag": "data_backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Kho lưu trữ dữ liệu trong bộ nhớ (in-memory) dùng cho cache, giới hạn tần suất truy cập, hàng đợi nhẹ và khóa phân tán.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 6.0,
+          "max_hours": 12.0,
+          "default_hours": 8.0,
+          "mini_project_template_vi": "Tích hợp Redis lưu phiên đăng nhập và cache danh sách khung giờ bằng String, Hash và Set với quy ước đặt tên key và TTL rõ ràng.",
+          "checkpoint_criteria": [
+            "Đặt mọi khóa cache kèm TTL xác định (EX/PX) để tránh phình RAM vô hạn",
+            "Dùng SCAN trong kiểm tra khóa phát triển và không chạy lệnh KEYS * trên production",
+            "Chọn đúng kiểu dữ liệu String, Hash hoặc Set theo mẫu đọc ghi của ứng dụng"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 10.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Cài đặt mô hình cache-aside có xóa cache khi ghi DB, rate limiter cửa sổ trượt bằng Sorted Set (ZSET) và jitter TTL chống cache stampede.",
+          "checkpoint_criteria": [
+            "Triển khai cache-aside có fallback an toàn xuống DB khi Redis mất kết nối tạm thời",
+            "Viết rate limiter nguyên tử bằng Lua script hoặc MULTI/EXEC trên Sorted Set",
+            "Thêm jitter ngẫu nhiên vào TTL và khóa đơn flight để ngăn thundering herd khi cache hết hạn"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 12.0,
+          "max_hours": 22.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Cấu hình bộ nhớ Redis (maxmemory, allkeys-lru vs volatile-lru), bền vững RDB/AOF và tối ưu kích thước key/pipeline cho tải đọc ghi lớn.",
+          "checkpoint_criteria": [
+            "Phân biệt tác động của chính sách loại bỏ allkeys-lru với noeviction khi tách cache và queue",
+            "Gom lệnh hàng loạt bằng Redis pipelining để giảm số lượt round-trip mạng",
+            "Kiểm tra cấu hình RDB/AOF và độ trễ fsync phù hợp giữa tốc độ và mức độ mất dữ liệu cho phép"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "c#",
+      "display_name_vi": "Lập trình C#",
+      "skill_type": "hard_core",
+      "domain_tag": "backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Ngôn ngữ lập trình kiểu tĩnh mạnh trên hệ sinh thái .NET dùng cho dịch vụ backend, xử lý bất đồng bộ và kiến trúc hướng đối tượng.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Xây dựng ứng dụng console C# quản lý giao dịch tài chính bằng record, enum trạng thái, kiểu decimal cho tiền tệ, nullable reference types và unit test xUnit.",
+          "checkpoint_criteria": [
+            "Dùng kiểu decimal với quy tắc làm tròn rõ ràng cho mọi phép tính tiền tệ",
+            "Bật Nullable reference types và xử lý null an toàn qua pattern matching",
+            "Viết tối thiểu 6 unit test xUnit kiểm tra các trạng thái hợp lệ và ngoại lệ biên"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 18.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Viết bộ đối soát giao dịch C# dùng Generics, LINQ (phân biệt IEnumerable và IQueryable), async/await xuyên suốt và CancellationToken.",
+          "checkpoint_criteria": [
+            "Truyền CancellationToken từ lớp ngoài vào mọi lời gọi async I/O",
+            "Tránh chặn đồng bộ .Result hoặc .Wait() trên Task để ngăn thread pool starvation",
+            "Giải phóng tài nguyên chuẩn xác bằng using / await using với IDisposable và IAsyncDisposable"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 34.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Xây dựng pipeline xử lý thông lượng cao dùng System.Threading.Channels, Span<T> giảm cấp phát bộ nhớ và kiểm tra benchmark bằng BenchmarkDotNet.",
+          "checkpoint_criteria": [
+            "Dùng BoundedChannelOptions đặt giới hạn hàng đợi sản xuất-tiêu thụ chống tràn RAM",
+            "Giảm allocation trên đường nóng bằng Span<T>/ReadOnlySpan<T> và StringBuilder hoặc pooling",
+            "Viết concurrency test xác nhận không có race condition hay deadlock dưới tải song song"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": ".net core",
+      "display_name_vi": ".NET Core Runtime & SDK",
+      "skill_type": "framework_tool",
+      "domain_tag": "backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Nền tảng đa hệ điều hành của Microsoft cung cấp CLR, thư viện chuẩn, DI container, hệ thống cấu hình và công cụ chẩn đoán hiệu năng.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Tổ chức solution .NET đa project bằng dotnet CLI, quản lý phiên bản gói NuGet tập trung và cấu hình build phát hành đa nền tảng.",
+          "checkpoint_criteria": [
+            "Tách đúng project Domain, Application, Infrastructure và Tests trong cùng solution",
+            "Chạy thành công chuỗi lệnh dotnet restore, build, test và publish với cấu hình Release",
+            "Cấu hình khóa phiên bản SDK bằng global.json để môi trường local và CI đồng bộ"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Phát triển BackgroundService trên .NET Generic Host dùng Dependency Injection đúng lifetime, IOptions<T> có ValidateOnStart và ILogger có cấu trúc.",
+          "checkpoint_criteria": [
+            "Phân biệt vòng đời Transient, Scoped, Singleton và tránh captive dependency khi tiêm Scoped vào Singleton",
+            "Xác thực cấu hình lúc khởi động bằng ValidateDataAnnotations và ValidateOnStart",
+            "Quản lý vòng đời HttpClient qua IHttpClientFactory tránh cạn kiệt socket"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Chẩn đoán rò rỉ bộ nhớ và tải CPU cao trên dịch vụ .NET bằng dotnet-counters, dotnet-dump và phân tích phân hệ Garbage Collector.",
+          "checkpoint_criteria": [
+            "Theo dõi được Gen 0/1/2 heap size, LOH và thread pool queue length qua dotnet-counters",
+            "Thu thập và phân tích dump bộ nhớ để tìm chuỗi tham chiếu giữ đối tượng không được GC thu hồi",
+            "Giải thích khác biệt giữa Server GC và Workstation GC trong container giới hạn RAM"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "asp.net core",
+      "display_name_vi": "ASP.NET Core",
+      "skill_type": "framework_tool",
+      "domain_tag": "backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Framework web hiệu năng cao trên .NET dùng xây dựng Web API, middleware pipeline, xác thực phân quyền và kiểm thử tích hợp.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 18.0,
+          "default_hours": 15.0,
+          "mini_project_template_vi": "Tạo Web API ASP.NET Core quản lý yêu cầu dùng Controller hoặc Minimal API, tách Request/Response DTO, Model Validation và trả ProblemDetails chuẩn RFC.",
+          "checkpoint_criteria": [
+            "Tách biệt hoàn toàn DTO đầu vào/đầu ra khỏi entity lưu trữ cơ sở dữ liệu",
+            "Kích hoạt kiểm tra hợp lệ dữ liệu và trả mã 400 có cấu trúc ProblemDetails",
+            "Sinh tài liệu OpenAPI chính xác từ signature endpoint và ProducesResponseType"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Cấu hình chuỗi middleware ASP.NET Core gồm xử lý ngoại lệ tập trung (IExceptionHandler), CORS, JWT Bearer authentication và authorization theo policy.",
+          "checkpoint_criteria": [
+            "Đặt đúng thứ tự UseRouting, UseCors, UseAuthentication, UseAuthorization trong pipeline",
+            "Xử lý ngoại lệ tập trung qua IExceptionHandler mà không để lộ stack trace ra phản hồi",
+            "Áp dụng chính sách phân quyền [Authorize(Policy = ...)] và kiểm tra quyền người tạo tài nguyên"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 34.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Hoàn thiện Web API chịu tải cao có Health Checks, Rate Limiting tích hợp, truyền CancellationToken xuống DB và integration test bằng WebApplicationFactory.",
+          "checkpoint_criteria": [
+            "Viết integration test chạy xuyên suốt HTTP pipeline với WebApplicationFactory cho cả 200, 401, 403 và 409",
+            "Cấu hình Health Checks phân tách liveness và readiness kiểm tra kết nối DB",
+            "Áp dụng rate limiting theo phân vùng người dùng/tenant và xuất log có correlation ID"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "entity framework",
+      "display_name_vi": "Entity Framework Core",
+      "skill_type": "framework_tool",
+      "domain_tag": "data_backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Thư viện ORM của .NET để ánh xạ đối tượng sang cơ sở dữ liệu quan hệ, quản lý migration và tối ưu truy vấn LINQ sang SQL.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Thiết lập DbContext, cấu hình Fluent API cho các bảng giao dịch, tạo EF Core Migration và viết các thao tác CRUD bất đồng bộ.",
+          "checkpoint_criteria": [
+            "Khai báo đầy đủ ràng buộc độ dài chuỗi, precision cho decimal(18,2) và index bằng Fluent API",
+            "Quản lý schema qua EF Core Migrations có kiểm tra script SQL trước khi áp dụng",
+            "Tiêm DbContext theo vòng đời Scoped và gọi SaveChangesAsync có CancellationToken"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Xây dựng truy vấn dữ liệu liên kết tránh N+1 query, xử lý giao dịch đa bảng qua BeginTransactionAsync và kiểm soát xung đột ghi bằng RowVersion.",
+          "checkpoint_criteria": [
+            "Loại bỏ N+1 query bằng projection .Select() hoặc Include kết hợp AsSplitQuery khi có nhiều collection",
+            "Cấu hình [Timestamp] byte[] RowVersion và bắt DbUpdateConcurrencyException trả 409",
+            "Đảm bảo mọi biểu thức LINQ dịch được sang SQL trước khi phân trang, không kéo toàn bảng về RAM"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Tối ưu hiệu năng EF Core dùng AsNoTracking cho truy vấn đọc, ExecuteUpdateAsync/ExecuteDeleteAsync hàng loạt, compiled queries và đối soát SQL log.",
+          "checkpoint_criteria": [
+            "Dùng AsNoTracking trên mọi truy vấn chỉ đọc để giảm chi phí ChangeTracker",
+            "Kiểm tra SQL sinh ra bằng ToQueryString() hoặc logging để phát hiện join thừa và hàm phá index",
+            "Kết hợp truy vấn Dapper hoặc raw SQL có tham số hóa (FromSql) cho báo cáo tổng hợp phức tạp"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "sql server",
+      "display_name_vi": "SQL Server (T-SQL)",
+      "skill_type": "framework_tool",
+      "domain_tag": "data_backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Hệ quản trị cơ sở dữ liệu quan hệ của Microsoft dùng T-SQL, giao dịch ACID, cơ chế khóa, chỉ mục clustered/nonclustered và execution plan.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Thiết kế lược đồ 4 bảng giao dịch trên SQL Server dùng DECIMAL cho tiền tệ, khóa ngoại, ràng buộc CHECK và viết 12 truy vấn T-SQL với JOIN, CTE, GROUP BY.",
+          "checkpoint_criteria": [
+            "Chọn đúng kiểu dữ liệu DECIMAL(18,2), DATETIMEOFFSET, NVARCHAR và khóa ngoại rõ ràng",
+            "Viết chính xác INNER JOIN, LEFT JOIN, CTE và hàm tổng hợp có WHERE/HAVING đúng ngữ nghĩa",
+            "Tham số hóa mọi truy vấn đầu vào bằng sp_executesql hoặc SqlParameter chống SQL Injection"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Viết Stored Procedure T-SQL xử lý chuyển khoản/trừ tồn kho có SET XACT_ABORT ON, TRY...CATCH, ROLLBACK, kiểm tra mức cô lập và xử lý deadlock.",
+          "checkpoint_criteria": [
+            "Đặt SET XACT_ABORT ON và kiểm tra @@TRANCOUNT trong khối CATCH trước khi ROLLBACK",
+            "Hiểu khác biệt giữa READ COMMITTED, READ COMMITTED SNAPSHOT (RCSI) và SERIALIZABLE về khóa",
+            "Viết truy vấn phân trang keyset hoặc OFFSET/FETCH đúng và kiểm tra nhất quán khi ghi đồng thời"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 30.0,
+          "default_hours": 24.0,
+          "mini_project_template_vi": "Phân tích Actual Execution Plan trên SQL Server để xử lý Table Scan, Key Lookup, Parameter Sniffing và thiết kế covering nonclustered index với INCLUDE.",
+          "checkpoint_criteria": [
+            "Đọc được Actual Execution Plan để nhận diện Clustered Index Scan, Key Lookup và ước lượng hàng sai lệch",
+            "Thiết kế composite index theo độ chọn lọc và thêm cột INCLUDE để tạo covering index",
+            "Tránh predicate không SARGable (bọc hàm quanh cột) và nhận biết parameter sniffing trên câu lệnh động"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "angular",
+      "display_name_vi": "Angular",
+      "skill_type": "framework_tool",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Framework frontend dựa trên TypeScript của Google dùng kiến trúc standalone component, dependency injection, router và reactive forms.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 22.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng ứng dụng danh sách yêu cầu bằng Angular standalone component, template control flow (@for với track), input/output và signal state cơ bản.",
+          "checkpoint_criteria": [
+            "Chia nhỏ standalone component có ranh giới dữ liệu rõ ràng qua input() và output()",
+            "Luôn khai báo hàm/biểu thức track ổn định trong @for để tránh tạo lại DOM thừa",
+            "Hiển thị đủ trạng thái đang tải, danh sách rỗng và lỗi trên template"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Phát triển cổng nghiệp vụ nhiều tab dùng Typed Reactive Forms (FormArray, async validator), Router lazy loading, functional route guard và HttpInterceptor.",
+          "checkpoint_criteria": [
+            "Dùng NonNullableFormBuilder và Typed Reactive Forms kiểm tra lỗi đồng bộ lẫn bất đồng bộ",
+            "Cài đặt HttpInterceptor gắn token xác thực, xử lý 401/403 và tách logic gọi API vào Service",
+            "Áp dụng lazy loading cho route con và functional CanActivate guard bảo vệ khu vực phân quyền"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 34.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Tối ưu hiệu năng ứng dụng Angular lớn bằng ChangeDetectionStrategy.OnPush, Signals, @defer blocks và viết unit/component test bằng TestBed và HttpTestingController.",
+          "checkpoint_criteria": [
+            "Áp dụng ChangeDetectionStrategy.OnPush và cập nhật state bất biến hoặc Signals để giảm chu kỳ kiểm tra",
+            "Tách khối giao diện nặng bằng @defer để giảm kích thước bundle tải lần đầu",
+            "Viết test với TestBed và HttpTestingController kiểm chứng cả trường hợp API trả lỗi"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "rxjs",
+      "display_name_vi": "RxJS",
+      "skill_type": "framework_tool",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Thư viện lập trình phản ứng (reactive programming) quản lý luồng sự kiện và gọi API bất đồng bộ bằng Observable, Operator và Subject.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Xử lý luồng sự kiện người dùng và dữ liệu dạng stream bằng Observable, pipe, map, filter, tap và quản lý vòng đời Subscription.",
+          "checkpoint_criteria": [
+            "Phân biệt được Cold Observable và Hot Observable trong các nguồn sự kiện",
+            "Biến đổi và lọc luồng bằng toán tử thuần túy trong pipe, tránh side effect bừa bãi",
+            "Hủy Subscription đúng lúc bằng AsyncPipe hoặc takeUntilDestroyed để không rò rỉ bộ nhớ"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng thanh tìm kiếm và bộ lọc gọi API chống race condition bằng debounceTime, distinctUntilChanged, switchMap và catchError giữ stream sống.",
+          "checkpoint_criteria": [
+            "Chọn chính xác giữa switchMap, concatMap, mergeMap và exhaustMap theo nghiệp vụ hủy hay giữ request",
+            "Đặt catchError bên trong inner observable của switchMap để lỗi một request không làm chết luồng tìm kiếm",
+            "Kết hợp nhiều luồng trạng thái với combineLatest và forkJoin hợp lý"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Thiết kế reactive store nhẹ bằng BehaviorSubject/ReplaySubject, chia sẻ luồng bằng shareReplay({ bufferSize: 1, refCount: true }) và viết marble test.",
+          "checkpoint_criteria": [
+            "Phân biệt Subject, BehaviorSubject và ReplaySubject khi chia sẻ dữ liệu đa component",
+            "Tránh rò rỉ bộ nhớ với shareReplay bằng cấu hình refCount: true khi nguồn stream có vòng đời hữu hạn",
+            "Viết marble test bằng TestScheduler kiểm chứng thứ tự phát sự kiện và thời gian debounce"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "sass",
+      "display_name_vi": "Sass (SCSS)",
+      "skill_type": "framework_tool",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Bộ tiền xử lý CSS hỗ trợ biến, module hóa qua @use/@forward, mixin và hàm tính toán giúp quản lý stylesheet trong dự án lớn.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 6.0,
+          "max_hours": 12.0,
+          "default_hours": 8.0,
+          "mini_project_template_vi": "Chuyển đổi stylesheet thuần sang SCSS dùng biến màu và khoảng cách, selector nesting tối đa 3 cấp và tách file partial.",
+          "checkpoint_criteria": [
+            "Giữ độ sâu nesting tối đa 3 cấp để không sinh CSS selector có độ đặc hiệu quá cao",
+            "Tổ chức file partial có dấu gạch dưới (_variables.scss, _buttons.scss) gọn gàng",
+            "Biên dịch SCSS sang CSS sạch lỗi và kiểm tra kết quả đầu ra"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Xây dựng hệ thống stylesheet theo cấu trúc phân tầng dùng @use và @forward với namespace tường minh để loại bỏ @import cũ.",
+          "checkpoint_criteria": [
+            "Dùng @use với namespace và @forward để đóng gói thư viện token mà không làm bẩn phạm vi toàn cục",
+            "Kết hợp biến SCSS (compile-time) với CSS custom properties (runtime) cho chủ đề sáng/tối",
+            "Tránh trùng lặp CSS đầu ra khi nhiều component cùng dùng chung module cấu hình"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 10.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Tạo thư viện @mixin cho breakpoint responsive, focus ring truy cập bàn phím và vòng lặp @each sinh token từ Sass map có kiểm soát dung lượng CSS.",
+          "checkpoint_criteria": [
+            "Viết @mixin nhận tham số và @content với cảnh báo @error/@warn khi truyền breakpoint không hợp lệ",
+            "Sinh bộ lớp tiện ích có kiểm soát từ Sass map bằng @each mà không làm phình kích thước CSS",
+            "Kiểm tra kích thước CSS sau nén (minified) và giữ selector specificity đồng đều"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "vuejs",
+      "display_name_vi": "Vue.js",
+      "skill_type": "framework_tool",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Framework frontend xây dựng giao diện web theo Single-File Component, hệ thống reactivity và Composition API.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 15.0,
+          "mini_project_template_vi": "Xây dựng trang danh mục sản phẩm Vue 3 dùng <script setup>, ref/reactive, computed, v-for có key duy nhất và giao tiếp props/emit.",
+          "checkpoint_criteria": [
+            "Phân biệt đúng ref và reactive, không destructure reactive object làm mất tính phản ứng",
+            "Dùng computed cho dữ liệu dẫn xuất và đặt :key theo ID duy nhất trong v-for",
+            "Giữ luồng dữ liệu một chiều từ cha xuống con qua props và phản hồi qua defineEmits"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Xây dựng ứng dụng Vue 3 nhiều trang tách logic gọi API sang Composables (useFetch), định tuyến bằng Vue Router và xử lý trạng thái tải/lỗi.",
+          "checkpoint_criteria": [
+            "Viết composable tái sử dụng có hủy request cũ bằng AbortController và dọn dẹp trong onUnmounted",
+            "Phân biệt watch và watchEffect, xử lý đúng cleanup callback khi điều kiện lọc đổi nhanh",
+            "Cài đặt lazy route trong Vue Router kèm navigation guard kiểm tra quyền truy cập"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 30.0,
+          "default_hours": 24.0,
+          "mini_project_template_vi": "Tối ưu hiệu năng ứng dụng Vue lớn bằng shallowRef, v-memo cho danh sách dài, defineAsyncComponent và viết component test với Vue Test Utils.",
+          "checkpoint_criteria": [
+            "Giảm chi phí reactivity cho dữ liệu bảng lớn bằng shallowRef và tránh render thừa bằng v-memo",
+            "Đo và khoanh vùng re-render bằng Vue DevTools Performance/Timeline",
+            "Viết unit/component test bằng Vue Test Utils và Vitest kiểm tra tương tác form và sự kiện emit"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "vuex",
+      "display_name_vi": "Vuex",
+      "skill_type": "framework_tool",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Thư viện quản lý trạng thái tập trung cho ứng dụng Vue theo kiến trúc state, getter, mutation đồng bộ và action bất đồng bộ.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 6.0,
+          "max_hours": 12.0,
+          "default_hours": 8.0,
+          "mini_project_template_vi": "Thiết lập Vuex store cho giỏ hàng gồm state, getters tính tổng tiền và mutations đồng bộ cập nhật danh sách sản phẩm.",
+          "checkpoint_criteria": [
+            "Giữ mọi thay đổi state đi qua mutations đồng bộ, không sửa trực tiếp $store.state ngoài mutation",
+            "Bật strict: true trong môi trường phát triển để phát hiện sửa state trái phép",
+            "Dùng getters cho tính toán dẫn xuất có bộ nhớ đệm từ state giỏ hàng"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 10.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Tích hợp API vào Vuex store qua actions bất đồng bộ (dispatch -> commit), lưu trạng thái loading/error và chuẩn hóa dữ liệu entity.",
+          "checkpoint_criteria": [
+            "Tách rõ việc gọi API bất đồng bộ trong actions và bước cập nhật state đồng bộ trong mutations",
+            "Lưu đủ trạng thái loading, error và xử lý rollback hoặc thông báo lỗi khi request thất bại",
+            "Chuẩn hóa danh sách dữ liệu lớn dạng map theo ID để cập nhật bản ghi O(1)"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 12.0,
+          "max_hours": 22.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Phân tách Vuex store thành các modules có namespaced: true, viết plugin đồng bộ phiên làm việc có kiểm soát và unit test mutations/actions.",
+          "checkpoint_criteria": [
+            "Cô lập từng miền nghiệp vụ bằng namespaced modules và gọi action/getter đúng namespace",
+            "Phân định trạng thái toàn cục cần đặt vào Vuex với trạng thái cục bộ giữ ở component",
+            "Viết unit test độc lập cho mutations và actions có mock tầng dịch vụ API"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "tailwind css",
+      "display_name_vi": "Tailwind CSS",
+      "skill_type": "framework_tool",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Framework CSS utility-first cho phép xây dựng giao diện responsive nhất quán thông qua design token và cấu hình theme.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 6.0,
+          "max_hours": 12.0,
+          "default_hours": 8.0,
+          "mini_project_template_vi": "Xây dựng trang danh mục thẻ sản phẩm bằng các utility classes Tailwind cho Flex, Grid, spacing và trạng thái hover/focus-visible.",
+          "checkpoint_criteria": [
+            "Tổ chức bố cục Flex/Grid bằng utility classes để giảm CSS viết tay trùng lặp",
+            "Đặt trạng thái focus-visible rõ ràng cho nút, link và ô nhập liệu phục vụ bàn phím",
+            "Tránh tạo giá trị tùy ý [px] tràn lan khi hệ thống thang đo mặc định đã đáp ứng"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 8.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Thiết kế bảng điều khiển responsive từ 320px đến desktop dùng mobile-first breakpoints (sm/md/lg), container queries và biến thể dark mode.",
+          "checkpoint_criteria": [
+            "Áp dụng đúng nguyên tắc mobile-first từ không prefix đến sm/md/lg để không vỡ layout ở 320px",
+            "Dùng group/peer hoặc data-attribute variants cho tương tác trạng thái mà không thêm JS thừa",
+            "Xử lý co giãn chữ dài bằng min-w-0 và truncate/line-clamp hợp lý"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 10.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Tùy biến design tokens trong @theme, đóng gói component UI tái sử dụng an toàn và kiểm soát kích thước file CSS đầu ra sau build.",
+          "checkpoint_criteria": [
+            "Định nghĩa token màu sắc, font và spacing nhất quán trong @theme",
+            "Tách component UI bằng template/framework component và hạn chế lạm dụng @apply",
+            "Không ghép chuỗi tên class động kiểu bg-${color}-500 để đảm bảo compiler quét đủ class"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "quản lý thời gian",
+      "display_name_vi": "Quản lý thời gian & Ưu tiên công việc",
+      "skill_type": "soft_meta",
+      "domain_tag": "soft_skills",
+      "is_schedulable_in_tech_dag": false,
+      "description_vi": "Lập kế hoạch sprint, ước lượng thời gian thực tế, phân chia timebox và thương lượng phạm vi khi xử lý song song sự cố và tính năng.",
+      "effort_tiers": []
+    },
+    {
+      "canonical_name": "swift",
+      "display_name_vi": "Lập trình Swift",
+      "skill_type": "hard_core",
+      "domain_tag": "mobile_ios",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Ngôn ngữ lập trình an toàn kiểu và quản lý bất đồng bộ cho hệ sinh thái Apple, tập trung vào Optional, Value Type và Swift Concurrency.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Viết thư viện Swift CLI quản lý danh bạ công việc dùng struct, enum có associated values, Optional binding và xử lý lỗi bằng throws.",
+          "checkpoint_criteria": [
+            "Mở gói Optional an toàn bằng if let/guard let, không dùng force-unwrap (!) trên dữ liệu đầu vào",
+            "Phân biệt được value semantics của struct/enum với reference semantics của class",
+            "Viết tối thiểu 6 unit test bằng XCTest hoặc Swift Testing cho thao tác thêm, tìm và lọc dữ liệu"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Thiết kế tầng repository đọc và giải mã JSON bằng Protocol, Generics, Codable và closure xử lý lỗi có kiểu rõ ràng.",
+          "checkpoint_criteria": [
+            "Khai báo protocol trừu tượng hóa nguồn dữ liệu để inject mock khi chạy unit test",
+            "Áp dụng Codable với CodingKeys xử lý trường tùy chọn và định dạng ngày ISO-8601",
+            "Sử dụng higher-order functions (map, compactMap, filter) và generic constraint sạch lỗi biên dịch"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 32.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Xây dựng bộ đồng bộ dữ liệu song song dùng Swift Concurrency (async/await, TaskGroup, actor) bảo vệ cache chia sẻ khỏi data race.",
+          "checkpoint_criteria": [
+            "Bảo vệ trạng thái cache chia sẻ bằng actor và tuân thủ Sendable khi bật strict concurrency checking",
+            "Hủy tác vụ đúng cách qua Task.checkCancellation() khi người dùng rời màn hình hoặc đổi bộ lọc",
+            "Kiểm thử song song nhiều tác vụ và xác nhận không phát sinh race condition với Thread Sanitizer"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "ios sdk",
+      "display_name_vi": "iOS SDK (UIKit & SwiftUI)",
+      "skill_type": "framework_tool",
+      "domain_tag": "mobile_ios",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Bộ framework nền tảng của Apple gồm UIKit, SwiftUI và Foundation để dựng giao diện, điều hướng, vòng đời ứng dụng và kết nối mạng iOS.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng ứng dụng iOS 2 màn hình danh sách và chi tiết công việc bằng SwiftUI (NavigationStack, List, @State/@Binding) hỗ trợ Safe Area.",
+          "checkpoint_criteria": [
+            "Dựng bố cục thích ứng đa kích thước màn hình iPhone và Safe Area không bị che khuất",
+            "Quản lý đúng state nguồn duy nhất bằng @State và truyền @Binding xuống view con",
+            "Gắn nhãn accessibilityLabel và hỗ trợ Dynamic Type cơ bản trên các thành phần tương tác"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Xây dựng màn hình hồ sơ và danh sách cuộn mượt trên UIKit (UITableView/UICollectionView DiffableDataSource, Auto Layout) kết nối SwiftUI qua UIHostingController.",
+          "checkpoint_criteria": [
+            "Hiểu đúng thứ tự vòng đời UIViewController (viewDidLoad, viewWillAppear, viewDidDisappear) và tránh khởi tạo nặng lặp lại",
+            "Tái sử dụng cell đúng cách qua dequeueReusableCell và DiffableDataSource không bị nhảy nội dung khi cuộn",
+            "Đảm bảo mọi cập nhật UI diễn ra trên main thread (@MainActor / DispatchQueue.main)"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 32.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Triển khai lớp đồng bộ nền iOS dùng URLSession, URLCache, BackgroundTasks và xử lý chuyển trạng thái scene active/background an toàn.",
+          "checkpoint_criteria": [
+            "Cấu hình URLSession với timeout, kiểm tra HTTPURLResponse status code và hủy task khi hết hiệu lực",
+            "Xử lý lưu tạm dữ liệu và cập nhật trạng thái khi app chuyển sang ScenePhase background/inactive",
+            "Viết unit test với URLProtocol mock để kiểm chứng luồng mạng thành công, timeout và lỗi máy chủ"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "xcode",
+      "display_name_vi": "Công cụ phát triển Xcode",
+      "skill_type": "framework_tool",
+      "domain_tag": "mobile_ios",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Môi trường phát triển tích hợp của Apple để biên dịch, cấu hình scheme/target, gỡ lỗi bằng LLDB, kiểm thử tự động và đo hiệu năng ứng dụng iOS.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 6.0,
+          "max_hours": 12.0,
+          "default_hours": 8.0,
+          "mini_project_template_vi": "Khởi tạo dự án iOS trong Xcode, cấu hình build scheme Debug/Release, chạy trên nhiều Simulator và viết bộ XCTest cơ bản.",
+          "checkpoint_criteria": [
+            "Phân biệt được Xcode Project, Workspace, Target membership và Build Configuration",
+            "Chạy ứng dụng trên iOS Simulator nhiều kích thước màn hình và sử dụng SwiftUI Preview hoặc Storyboard",
+            "Tạo và chạy được test target XCTest qua Command-U và đọc kết quả test report"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 10.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Thực hành chẩn đoán bug layout và crash trên ứng dụng mẫu bằng Conditional Breakpoint, Exception Breakpoint, LLDB và View Hierarchy Debugger.",
+          "checkpoint_criteria": [
+            "Đặt được Swift Error/Exception Breakpoint và dùng lệnh LLDB (po, p, bt, frame variable) để kiểm tra trạng thái lúc crash",
+            "Dùng View Hierarchy Debugger phát hiện constraint xung đột hoặc view bị che khuất",
+            "Quản lý biến môi trường theo scheme và file xcconfig tách biệt cấu hình dev/staging"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Đo và tối ưu ứng dụng iOS bằng Xcode Instruments (Time Profiler, Hang Detection) cùng lệnh xcodebuild chạy test không giao diện trên CI.",
+          "checkpoint_criteria": [
+            "Đọc call tree trong Instruments Time Profiler để xác định hàm chiếm CPU trên main thread",
+            "Phân tích được crash log đã symbolicate (.ips/.crash) từ Organizer hoặc TestFlight",
+            "Chạy build và test tự động bằng lệnh xcodebuild với destination cụ thể phục vụ CI"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "quản lý bộ nhớ",
+      "display_name_vi": "Quản lý bộ nhớ iOS & ARC",
+      "skill_type": "concept_architecture",
+      "domain_tag": "mobile_ios",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Cơ chế đếm tham chiếu tự động ARC trong Swift, kiểm soát retain cycle, danh sách capture của closure và phân tích rò rỉ bộ nhớ trên iOS.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Tạo bài thực hành tái hiện tham chiếu vòng giữa hai class và giữa ViewController với delegate, sau đó phá vỡ vòng tham chiếu bằng weak/unowned.",
+          "checkpoint_criteria": [
+            "Giải thích được cách ARC tăng/giảm reference count và thời điểm hàm deinit được gọi",
+            "Phân biệt chính xác khi nào dùng strong, weak (Optional) và unowned",
+            "Khai báo protocol delegate kiểu AnyObject và gắn thuộc tính weak var delegate"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 15.0,
+          "mini_project_template_vi": "Sửa retain cycle trong escaping closure, Timer, NotificationCenter observer và viết XCTest theo dõi weak reference để phát hiện leak tự động.",
+          "checkpoint_criteria": [
+            "Viết đúng capture list [weak self] trong escaping closure và tránh nâng cấp self thành strong kéo dài không cần thiết",
+            "Hủy Timer, CADisplayLink và observation token đúng lúc trong deinit hoặc lifecycle kết thúc",
+            "Viết được unit test kiểm tra đối tượng giải phóng (addTeardownBlock kiểm tra weak ref bằng nil)"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Dùng Xcode Memory Graph Debugger và Instruments (Leaks, Allocations) xử lý đỉnh bộ nhớ khi cuộn danh sách ảnh lớn và tránh crash OOM.",
+          "checkpoint_criteria": [
+            "Đọc đồ thị tham chiếu trong Memory Graph Debugger để truy ra chính xác biến giữ đối tượng bị rò rỉ",
+            "Đo mức tăng bộ nhớ bằng Instruments Allocations và áp dụng downsample ảnh bằng ImageIO đúng kích thước hiển thị",
+            "Kiểm soát truy cập bộ nhớ an toàn trong môi trường đa luồng (tránh memory exclusivity error và dangling pointer)"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "core data",
+      "display_name_vi": "Lưu trữ dữ liệu Core Data",
+      "skill_type": "framework_tool",
+      "domain_tag": "mobile_ios",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Framework quản lý đồ thị đối tượng và lưu trữ bền vững trên nền SQLite cho ứng dụng iOS, hỗ trợ truy vấn, đồng thời và di trú schema.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Dựng mô hình .xcdatamodeld gồm 2 entity có quan hệ 1-nhiều và cấu hình NSPersistentContainer cho thao tác tạo, đọc, sửa, xóa trên viewContext.",
+          "checkpoint_criteria": [
+            "Thiết kế đúng Entity, Attribute (Optional/Non-optional), Relationship và Delete Rule (Cascade/Nullify)",
+            "Khởi tạo NSPersistentContainer dùng chung một nguồn stack và kiểm tra context.hasChanges trước khi save()",
+            "Bắt và xử lý lỗi khi loadPersistentStores hoặc context.save() thất bại thay vì dùng try!"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 22.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng bộ lọc và phân trang danh sách hồ sơ ngoại tuyến với NSFetchRequest, NSPredicate, NSSortDescriptor và fetchBatchSize.",
+          "checkpoint_criteria": [
+            "Viết NSFetchRequest có tham số an toàn chống sai cú pháp format NSPredicate",
+            "Sử dụng fetchBatchSize và fetchLimit để giảm bộ nhớ khi đọc bảng hàng nghìn bản ghi",
+            "Hiểu cơ chế faulting của NSManagedObject và cách prefetch quan hệ để tránh truy vấn N+1"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Triển khai đồng bộ JSON hàng loạt vào Core Data bằng background context, cấu hình NSMergePolicy và kiểm thử lightweight migration giữa các phiên bản model.",
+          "checkpoint_criteria": [
+            "Không chia sẻ trực tiếp NSManagedObject qua các thread; luôn thao tác trên context qua perform/performBackgroundTask hoặc truyền NSManagedObjectID",
+            "Bật viewContext.automaticallyMergesChangesFromParent và thiết lập NSMergePolicy phù hợp tránh xung đột ghi",
+            "Tạo model version mới trong .xcdatamodeld và viết test kiểm chứng lightweight migration trên store thật"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "kotlin",
+      "display_name_vi": "Lập trình Kotlin",
+      "skill_type": "hard_core",
+      "domain_tag": "mobile_android",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Ngôn ngữ lập trình chính thức cho phát triển Android với null-safety ở thời điểm biên dịch, data/sealed class và lập trình bất đồng bộ Coroutines.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Viết chương trình Kotlin quản lý lịch đặt dịch vụ dùng val/var, data class, sealed interface biểu diễn trạng thái và kiểm tra null an toàn.",
+          "checkpoint_criteria": [
+            "Phân biệt chính xác kiểu nullable (T?) và non-null (T), dùng ?., ?: và let đúng ngữ cảnh",
+            "Tránh dùng toán tử !! (non-null asserted) gây NullPointerException tại runtime",
+            "Dùng sealed interface/class với biểu thức when đầy đủ nhánh mà không cần nhánh else thừa"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Xây dựng bộ xử lý đơn đặt dịch vụ với Kotlin Collections, Extension functions, Scope functions (apply/let/also/run) và unit test JUnit.",
+          "checkpoint_criteria": [
+            "Chọn đúng collection bất biến (List/Map) và tối ưu chuỗi biến đổi lớn bằng Sequence khi cần",
+            "Phân biệt sự khác nhau về receiver (this/it) và giá trị trả về của let, run, apply, also",
+            "Xử lý kiểu nền tảng (Platform Types) an toàn khi gọi thư viện Java từ mã Kotlin"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 32.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Cài đặt tầng dữ liệu bất đồng bộ bằng Kotlin Coroutines và Flow (suspend, withContext, supervisorScope, CancellationException, Turbine test).",
+          "checkpoint_criteria": [
+            "Không dùng GlobalScope; luôn chạy coroutine trong scope có vòng đời rõ ràng theo nguyên tắc structured concurrency",
+            "Chọn đúng Dispatchers.Main/IO/Default và không nuốt CancellationException trong khối catch(Exception)",
+            "Viết unit test coroutines dùng kotlinx-coroutines-test (runTest, TestDispatcher) cho luồng thành công và hủy bỏ"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "android sdk",
+      "display_name_vi": "Android SDK & Jetpack",
+      "skill_type": "framework_tool",
+      "domain_tag": "mobile_android",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Bộ API hệ thống Android và thư viện Jetpack quản lý Activity/Fragment lifecycle, giao diện Compose/Views, điều hướng và tác vụ nền.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng ứng dụng Android 2 màn hình chọn dịch vụ và chi tiết đơn dùng Jetpack Compose (hoặc RecyclerView), Intent và state cơ bản.",
+          "checkpoint_criteria": [
+            "Giải thích được vai trò của Activity, Intent tường minh/ngầm định và ngăn xếp Back Stack",
+            "Xây dựng danh sách cuộn LazyColumn/RecyclerView không giật và giữ đúng state khi cuộn",
+            "Tách tài nguyên chữ/màu/kích thước vào res/values hỗ trợ đa mật độ màn hình"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Hoàn thiện điều hướng nhiều màn hình với Jetpack Navigation, xử lý vòng đời Activity khi xoay màn hình và khôi phục dữ liệu biểu mẫu.",
+          "checkpoint_criteria": [
+            "Nắm rõ các callback vòng đời onCreate -> onStart -> onResume -> onPause -> onStop -> onDestroy và thời điểm hệ thống hủy Activity",
+            "Bảo toàn dữ liệu nhập ngắn qua configuration change và process death bằng rememberSaveable/SavedStateHandle",
+            "Cấu hình Navigation back stack đúng cách (popUpTo, launchSingleTop) tránh mở trùng màn hình"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 32.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Triển khai tác vụ nền bền vững bằng WorkManager có ràng buộc mạng/pin, retry backoff và cập nhật UI khi tác vụ hoàn tất.",
+          "checkpoint_criteria": [
+            "Phân biệt được khi nào dùng Coroutine ngắn hạn, WorkManager (deferrable/guaranteed) và Foreground Service",
+            "Cấu hình Constraints (NetworkType.CONNECTED) và BackoffPolicy cho Worker đồng bộ đơn hàng",
+            "Kiểm thử Worker bằng TestListenableWorkerBuilder bảo đảm hành vi retry và failure rõ ràng"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "android studio",
+      "display_name_vi": "Công cụ phát triển Android Studio",
+      "skill_type": "framework_tool",
+      "domain_tag": "mobile_android",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "IDE chính thức cho phát triển Android gồm quản lý Gradle sync, giả lập AVD, gỡ lỗi Logcat/Debugger, Layout Inspector và Android Profiler.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 6.0,
+          "max_hours": 12.0,
+          "default_hours": 8.0,
+          "mini_project_template_vi": "Thiết lập dự án Android chuẩn Gradle KTS trên Android Studio, tạo AVD emulator và chạy thử bản debug cùng unit test.",
+          "checkpoint_criteria": [
+            "Đọc hiểu cấu trúc module app/, thư mục manifests, java/kotlin, res và file build.gradle.kts",
+            "Tạo và vận hành Android Virtual Device (AVD) hoặc kết nối thiết bị thật qua ADB USB/Wi-Fi debugging",
+            "Chạy Gradle sync, Build APK debug và thực thi test trực tiếp từ IDE"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 10.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Gỡ lỗi một ứng dụng có crash ẩn và giao diện lệch bằng Logcat filter, Conditional Breakpoint, Network Inspector và Layout Inspector.",
+          "checkpoint_criteria": [
+            "Lọc log Logcat theo package, level và tag để tìm nguyên nhân gốc của stack trace crash",
+            "Dùng Attach Debugger, Evaluate Expression và Watch để kiểm tra giá trị biến runtime",
+            "Dùng Layout Inspector kiểm tra cây view/Compose recomposition count và Network Inspector xem payload HTTP"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Sử dụng Android Studio Profiler (Memory Heap Dump, CPU System Trace) và Database Inspector để phát hiện leak Activity và khung hình bị rớt.",
+          "checkpoint_criteria": [
+            "Chụp và phân tích Heap Dump trong Memory Profiler để tìm chuỗi tham chiếu giữ Activity bị rò rỉ",
+            "Đọc System Trace xác định thao tác nặng (I/O, inflate, decode) chạy trên Main thread gây drop frame",
+            "Kiểm tra dữ liệu bảng SQLite/Room trực tiếp khi app đang chạy bằng Database Inspector"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "sqlite",
+      "display_name_vi": "Lưu trữ cục bộ SQLite & Room",
+      "skill_type": "framework_tool",
+      "domain_tag": "mobile_android",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Cơ sở dữ liệu quan hệ nhúng SQLite trên thiết bị di động và thư viện trừu tượng Jetpack Room giúp lưu cache offline, truy vấn an toàn kiểu và di trú schema.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Tạo bảng ghi chú/đơn đặt dịch vụ cục bộ bằng SQLite trên thiết bị, thực hiện CRUD với câu lệnh có tham số (?) và giao dịch BEGIN/COMMIT.",
+          "checkpoint_criteria": [
+            "Tạo bảng với kiểu dữ liệu SQLite (INTEGER, TEXT, REAL, BLOB) và khóa chính/ràng buộc cơ bản",
+            "Dùng truy vấn tham số hóa (?) thay cho nối chuỗi SQL để tránh lỗi cú pháp và SQL injection cục bộ",
+            "Đóng Cursor/kết nối sạch sẽ và gói nhiều thao tác ghi vào một transaction"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Chuyển đổi tầng lưu trữ sang Jetpack Room (@Entity, @Dao, @Database) với suspend DAO, Flow reactive và @Transaction cho quan hệ 1-nhiều.",
+          "checkpoint_criteria": [
+            "Định nghĩa @Entity kèm @Index trên cột tìm kiếm/khóa ngoại để tăng tốc truy vấn cục bộ",
+            "Viết @Dao trả về Flow cho truy vấn tự động cập nhật UI và suspend cho thao tác ghi trên background",
+            "Không bật allowMainThreadQueries() trên production; tận dụng kiểm tra SQL lúc biên dịch của Room"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Cài đặt nâng cấp schema Room (Migration tường minh và AutoMigration), xuất schema JSON, bật chế độ WAL và viết test di trú bằng MigrationTestHelper.",
+          "checkpoint_criteria": [
+            "Viết đối tượng Migration(v1, v2) bảo toàn dữ liệu hiện có thay vì dùng fallbackToDestructiveMigration()",
+            "Hiểu chế độ Write-Ahead Logging (WAL) trong SQLite giúp đọc và ghi đồng thời ít bị khóa bảng",
+            "Viết instrumented/JVM test với MigrationTestHelper xác nhận dữ liệu toàn vẹn sau khi nâng version DB"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "mvvm",
+      "display_name_vi": "Kiến trúc MVVM trên Android",
+      "skill_type": "concept_architecture",
+      "domain_tag": "mobile_android",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Mô hình Model-View-ViewModel theo hướng dẫn kiến trúc Android, phân tách UI, ViewModel quản lý StateFlow theo vòng đời và tầng Repository.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Tái cấu trúc một Activity chứa logic gọi API thành cấu trúc View - ViewModel - Repository theo luồng dữ liệu một chiều (UDF).",
+          "checkpoint_criteria": [
+            "Đẩy toàn bộ logic trạng thái và điều phối dữ liệu ra khỏi Activity/Fragment vào ViewModel",
+            "Không lưu tham chiếu Context, Activity hoặc View bên trong ViewModel để tránh memory leak",
+            "Định nghĩa UiState bất biến (data class hoặc sealed interface Loading/Success/Error) do ViewModel nắm giữ"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 22.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Triển khai màn hình đặt dịch vụ dùng StateFlow, SavedStateHandle và thu thập state an toàn vòng đời (collectAsStateWithLifecycle / repeatOnLifecycle).",
+          "checkpoint_criteria": [
+            "Phát MutableStateFlow nội bộ qua StateFlow chỉ đọc (.asStateFlow()) hoặc stateIn(WhileSubscribed(5000))",
+            "Thu thập Flow đúng cách với lifecycle (repeatOnLifecycle(STARTED) hoặc collectAsStateWithLifecycle) để dừng thu khi app vào nền",
+            "Xử lý sự kiện một lần (navigation, snackbar) theo hướng dẫn UI events của Android thay vì lạm dụng Channel dễ mất event"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Xây dựng Repository offline-first kết hợp nguồn Room cục bộ (Single Source of Truth) với API từ xa và viết bộ unit test ViewModel dùng Fake Repository.",
+          "checkpoint_criteria": [
+            "Thiết kế Repository ẩn chi tiết nguồn mạng/DB, cung cấp Flow dữ liệu chuẩn hóa domain model cho ViewModel",
+            "Áp dụng Dependency Injection (constructor injection / Hilt) để thay thế nguồn dữ liệu bằng Fake khi test",
+            "Viết unit test ViewModel kiểm tra đủ chuyển đổi trạng thái Loading -> Success/Error và khôi phục SavedStateHandle"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "dart",
+      "display_name_vi": "Lập trình Dart",
+      "skill_type": "hard_core",
+      "domain_tag": "mobile_cross_platform",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Ngôn ngữ hướng đối tượng tối ưu cho UI đa nền tảng Flutter với Sound Null Safety, Event Loop, Future/Stream và mô hình Isolate.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Viết ứng dụng Dart CLI quản lý danh mục sản phẩm dùng class, factory constructor, named parameters, collection if/for và xử lý ngoại lệ.",
+          "checkpoint_criteria": [
+            "Sử dụng thành thạo final, const, late hợp lý và phân biệt biểu thức const ở thời điểm biên dịch",
+            "Áp dụng pattern matching, switch expression và sealed class của Dart 3 để phân nhánh dữ liệu",
+            "Viết unit test bằng gói package:test kiểm tra logic mô hình dữ liệu"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Xây dựng bộ parse JSON an toàn kiểu với Sound Null Safety, extension methods, generic Result<T> và kiểm thử các ca thiếu trường dữ liệu.",
+          "checkpoint_criteria": [
+            "Hiểu Sound Null Safety (non-nullable mặc định, T?, ?., ??, !), hạn chế tối đa ép kiểu dynamic và toán tử !",
+            "Sử dụng mixin, abstract interface class và extension methods để tổ chức hành vi tái sử dụng",
+            "Kiểm tra kiểu dữ liệu khi decode Map<String, Object?> từ JSON không gây TypeError lúc chạy"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Triển khai bộ tải dữ liệu bất đồng bộ kết hợp Future, StreamController (hủy subscription sạch) và Isolate.run() để giải mã payload JSON lớn ngoài UI thread.",
+          "checkpoint_criteria": [
+            "Phân biệt microtask queue và event queue trong Dart Event Loop, xử lý lỗi async/await và Future.wait",
+            "Tạo và đóng StreamController/StreamSubscription đúng lúc để tránh rò rỉ bộ nhớ",
+            "Đẩy tác vụ CPU nặng sang Isolate.run()/SendPort và viết test xác minh bất đồng bộ"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "flutter framework",
+      "display_name_vi": "Flutter Framework & Widgets",
+      "skill_type": "framework_tool",
+      "domain_tag": "mobile_cross_platform",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Bộ framework UI khai báo của Google dựng ứng dụng iOS/Android từ một mã nguồn qua cây Widget/Element/RenderObject, điều hướng và tối ưu khung hình.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Dựng giao diện ứng dụng Flutter 2 màn hình dùng Scaffold, Row/Column/Expanded, ListView.builder và Form kiểm tra dữ liệu nhập.",
+          "checkpoint_criteria": [
+            "Hiểu quy tắc bố cục Flutter (Constraints go down, Sizes go up, Parent sets position) và tránh lỗi unbounded height/overflow",
+            "Phân biệt StatelessWidget và StatefulWidget cùng các hàm initState, didUpdateWidget, dispose",
+            "Sử dụng ListView.builder thay cho Column bọc SingleChildScrollView cho danh sách dài"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Xây dựng luồng điều hướng đa màn hình với Navigator/GoRouter, quản lý danh sách có Key ổn định, xử lý FutureBuilder an toàn và viết Widget Test.",
+          "checkpoint_criteria": [
+            "Giải thích được mối liên hệ giữa Widget, Element và RenderObject cùng vai trò của ValueKey/ObjectKey khi đảo thứ tự danh sách",
+            "Không khởi tạo trực tiếp Future bên trong phương thức build() khiến API bị gọi lại mỗi lần rebuild",
+            "Viết được Widget Test dùng flutter_test (pumpWidget, pumpAndSettle, find) kiểm tra tương tác người dùng"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 32.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Tối ưu hiệu năng cuộn và animation 60fps/120fps trên ứng dụng Flutter ở chế độ --profile bằng DevTools, const widget và RepaintBoundary.",
+          "checkpoint_criteria": [
+            "Khoanh vùng nguyên nhân UI jank và Raster jank bằng Flutter DevTools Performance View ở chế độ --profile",
+            "Áp dụng const constructor, tách widget lá nhỏ và tránh dùng Opacity/saveLayer tốn kém trong danh sách cuộn",
+            "Xử lý responsive layout theo LayoutBuilder/MediaQuery và kiểm tra khả năng tiếp cận qua Semantics"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "state management",
+      "display_name_vi": "Quản lý State trong Flutter",
+      "skill_type": "concept_architecture",
+      "domain_tag": "mobile_cross_platform",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Kiến trúc quản lý trạng thái ứng dụng Flutter theo luồng dữ liệu một chiều từ ephemeral setState đến ChangeNotifier, Provider, Riverpod và BLoC.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Phân tách một màn hình đặt hàng phức tạp: giữ state đóng/mở bộ lọc cục bộ bằng setState và đưa state giỏ hàng chia sẻ ra ChangeNotifier + ListenableBuilder.",
+          "checkpoint_criteria": [
+            "Phân biệt rạch ròi ephemeral state (cục bộ một widget) và app state (chia sẻ nhiều màn hình)",
+            "Tổ chức state bất biến thay vì sửa trực tiếp phần tử trong list/object rồi quên báo cập nhật",
+            "Loại bỏ nghiệp vụ tính tiền/lọc dữ liệu khỏi Widget build() về lớp model độc lập"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 22.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Cài đặt luồng giỏ hàng và tải danh sách sản phẩm bất đồng bộ (Loading/Data/Error) bằng Provider, Riverpod hoặc BLoC có select tối ưu rebuild.",
+          "checkpoint_criteria": [
+            "Thiết kế luồng dữ liệu một chiều: UI phát sự kiện/command, Notifier/Bloc cập nhật state mới và UI chỉ đọc state",
+            "Dùng context.select / ref.watch(provider.select(...)) / BlocSelector để ngăn rebuild widget không liên quan",
+            "Quản lý đầy đủ trạng thái loading, empty, error và dọn dẹp tài nguyên khi notifier/bloc bị đóng"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Hoàn thiện kiến trúc state toàn ứng dụng (xác thực phiên, cache sản phẩm, đồng bộ giỏ hàng) kèm Dependency Injection và bộ unit + widget test cô lập.",
+          "checkpoint_criteria": [
+            "Điều phối phụ thuộc giữa các provider/bloc (ví dụ xóa cache khi logout) mà không tạo vòng phụ thuộc",
+            "Xử lý race condition khi sự kiện tải mới đến trước/sau sự kiện cũ (restartable/droppable hoặc cancel token)",
+            "Viết test đơn vị cho Notifier/Bloc (bloc_test hoặc ProviderContainer override) và widget test không cần gọi mạng thật"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "react native",
+      "display_name_vi": "Phát triển ứng dụng React Native",
+      "skill_type": "framework_tool",
+      "domain_tag": "mobile_cross_platform",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Framework xây dựng ứng dụng di động gốc trên iOS và Android bằng React và JavaScript/TypeScript thông qua Core Components, điều hướng và kiến trúc mới Fabric/TurboModules.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng ứng dụng React Native theo dõi đơn hàng gồm View, Text, Pressable, TextInput và Flexbox layout đáp ứng SafeAreaView trên iOS và Android.",
+          "checkpoint_criteria": [
+            "Sử dụng đúng Core Components (View, Text, Image, Pressable, TextInput) thay cho thẻ HTML DOM",
+            "Thiết kế bố cục Flexbox (mặc định flexDirection là column) xử lý SafeArea và bàn phím KeyboardAvoidingView",
+            "Chạy và gỡ lỗi được ứng dụng trên Android Emulator/iOS Simulator qua Metro bundler"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Tổ chức điều hướng Stack/Bottom Tabs với React Navigation, xử lý deep link cơ bản, lưu cache nhẹ và viết test bằng React Native Testing Library.",
+          "checkpoint_criteria": [
+            "Cấu hình đúng Stack Navigator và Tab Navigator kèm truyền tham số an toàn kiểu",
+            "Xử lý vòng đời màn hình (useFocusEffect) và sự kiện nút Back phần cứng Android (BackHandler)",
+            "Viết test tương tác màn hình bằng @testing-library/react-native không phụ thuộc máy thật"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 32.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Tối ưu danh sách 1.000 đơn hàng bằng FlatList (keyExtractor, getItemLayout, React.memo) và giữ animation 60fps trên UI thread qua Reanimated/native driver.",
+          "checkpoint_criteria": [
+            "Cấu hình FlatList hợp lý (keyExtractor ổn định, getItemLayout khi cố định chiều cao, windowSize/initialNumToRender) tránh jank",
+            "Phân biệt được JS thread (Hermes) với UI/Main thread, chẩn đoán nguyên nhân tụt FPS bằng React DevTools/Perf Monitor",
+            "Hiểu cơ chế đồng bộ JSI/Fabric/TurboModules trong New Architecture và tắt console.log ở bản release"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "lập trình android",
+      "display_name_vi": "Nền tảng & Đóng gói Android",
+      "skill_type": "concept_architecture",
+      "domain_tag": "mobile_cross_platform",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Kiến thức cấu hình hệ thống Android cho kỹ sư di động đa nền tảng: AndroidManifest, Gradle flavors, xin quyền runtime và cầu nối native.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Cấu hình AndroidManifest.xml (package, minSdk/targetSdk, intent-filter deep link, quyền thiết bị) và build thử bản debug APK cho dự án đa nền tảng.",
+          "checkpoint_criteria": [
+            "Đọc hiểu thành phần AndroidManifest.xml (application, activity, intent-filter, uses-permission, exported)",
+            "Phân biệt minSdk, targetSdk, compileSdk và versionCode/versionName khi phát hành",
+            "Xác định đúng nơi khai báo deep link App Links và icon/splash screen trên thư mục android/"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Triển khai luồng xin quyền runtime Android (camera/thông báo/vị trí) xử lý cả trường hợp từ chối vĩnh viễn và cấu hình Gradle build flavors dev/staging/prod.",
+          "checkpoint_criteria": [
+            "Thực hiện đủ quy trình xin runtime permission: kiểm tra quyền -> giải thích rationale -> yêu cầu -> xử lý từ chối vĩnh viễn mở Settings",
+            "Tách cấu hình môi trường bằng Gradle productFlavors/buildTypes với applicationIdSuffix riêng biệt",
+            "Hiểu cách đọc log lỗi native Android từ Logcat khi ứng dụng Flutter/React Native gặp ngoại lệ phía Android"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Viết cầu nối native Android (Platform Channel / TurboModule) gọi API hệ thống, bật R8/ProGuard keep rules và ký phát hành Android App Bundle (.aab).",
+          "checkpoint_criteria": [
+            "Triển khai cầu nối giao tiếp giữa Dart/JS và mã Android native có xử lý lỗi bất đồng bộ rõ ràng",
+            "Cấu hình quy tắc ProGuard/R8 giữ lại lớp model/bridge tránh crash ở bản release obfuscated",
+            "Quản lý keystore ký số (không commit keystore và mật khẩu lên Git) để xuất bản .aab lên Google Play"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "lập trình ios",
+      "display_name_vi": "Nền tảng & Đóng gói iOS",
+      "skill_type": "concept_architecture",
+      "domain_tag": "mobile_cross_platform",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Kiến thức cấu hình hệ thống iOS cho kỹ sư di động đa nền tảng: app bundle, Info.plist, CocoaPods/SPM, code signing/provisioning và cầu nối native.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Cấu hình Info.plist (Bundle Identifier, quyền truy cập camera/ảnh, URL Schemes/Universal Links) cho dự án iOS trong ứng dụng đa nền tảng.",
+          "checkpoint_criteria": [
+            "Khai báo đúng khóa mô tả quyền riêng tư trong Info.plist (như NSCameraUsageDescription) tránh App Store từ chối hoặc crash khi xin quyền",
+            "Phân biệt Bundle Identifier, CFBundleShortVersionString và CFBundleVersion",
+            "Hiểu cấu trúc thư mục ios/ (.xcodeproj vs .xcworkspace) và App Transport Security (ATS)"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Quản lý thư viện native iOS qua CocoaPods/Swift Package Manager (Podfile.lock/Package.resolved) và thiết lập nhiều Xcode scheme/xcconfig cho dev/prod.",
+          "checkpoint_criteria": [
+            "Cài đặt và gỡ xung đột phiên bản dependency trong Podfile/Podfile.lock hoặc Swift Package Manager",
+            "Mở đúng file .xcworkspace khi dự án dùng CocoaPods và hiểu cơ chế liên kết framework",
+            "Tách Bundle ID và cấu hình môi trường dev/staging/prod qua Build Configurations và xcconfig"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Viết cầu nối native iOS (MethodChannel / TurboModule Swift), thiết lập Code Signing & Provisioning Profile an toàn và xuất bản archive lên TestFlight.",
+          "checkpoint_criteria": [
+            "Phân biệt Certificate (Development/Distribution), App ID, Entitlements và Provisioning Profile",
+            "Triển khai bridge phía iOS xử lý kết quả bất đồng bộ và trả mã lỗi chuẩn về tầng Dart/JS",
+            "Quản lý signing trên CI (App Store Connect API key / Match) không lưu private key .p12 trần vào repo Git"
           ]
         }
       ]
@@ -3108,6 +4636,684 @@
       "canonical_name": "kubernetes",
       "source": "curated_v1",
       "is_ambiguous": false
+    },
+    {
+      "alias_raw": "node.js",
+      "canonical_name": "nodejs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "node js",
+      "canonical_name": "nodejs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "node",
+      "canonical_name": "nodejs",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "node.js runtime",
+      "canonical_name": "nodejs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "express",
+      "canonical_name": "expressjs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "express.js",
+      "canonical_name": "expressjs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "express js",
+      "canonical_name": "expressjs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "express framework",
+      "canonical_name": "expressjs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "mongo",
+      "canonical_name": "mongodb",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "mongo db",
+      "canonical_name": "mongodb",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "mongoose",
+      "canonical_name": "mongodb",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "mongodb atlas",
+      "canonical_name": "mongodb",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "redis cache",
+      "canonical_name": "redis",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "redis db",
+      "canonical_name": "redis",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "redis server",
+      "canonical_name": "redis",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "c sharp",
+      "canonical_name": "c#",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "csharp",
+      "canonical_name": "c#",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "cs",
+      "canonical_name": "c#",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "c# .net",
+      "canonical_name": "c#",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "dotnet core",
+      "canonical_name": ".net core",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "dotnet",
+      "canonical_name": ".net core",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": ".net",
+      "canonical_name": ".net core",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": ".net 8",
+      "canonical_name": ".net core",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "net core",
+      "canonical_name": ".net core",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "aspnet core",
+      "canonical_name": "asp.net core",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "asp.net",
+      "canonical_name": "asp.net core",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "aspnet",
+      "canonical_name": "asp.net core",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "asp.net core web api",
+      "canonical_name": "asp.net core",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "asp.net mvc",
+      "canonical_name": "asp.net core",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ef core",
+      "canonical_name": "entity framework",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "entity framework core",
+      "canonical_name": "entity framework",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ef",
+      "canonical_name": "entity framework",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "efcore",
+      "canonical_name": "entity framework",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "mssql",
+      "canonical_name": "sql server",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ms sql",
+      "canonical_name": "sql server",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "microsoft sql server",
+      "canonical_name": "sql server",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "sql server database",
+      "canonical_name": "sql server",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "angularjs",
+      "canonical_name": "angular",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "angular 2+",
+      "canonical_name": "angular",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ng",
+      "canonical_name": "angular",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "angular framework",
+      "canonical_name": "angular",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "reactive extensions",
+      "canonical_name": "rxjs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "reactive extensions for javascript",
+      "canonical_name": "rxjs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "observables rxjs",
+      "canonical_name": "rxjs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "scss",
+      "canonical_name": "sass",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "sass/scss",
+      "canonical_name": "sass",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "css preprocessor sass",
+      "canonical_name": "sass",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "vue",
+      "canonical_name": "vuejs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "vue.js",
+      "canonical_name": "vuejs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "vue 3",
+      "canonical_name": "vuejs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "vue3",
+      "canonical_name": "vuejs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "vue js",
+      "canonical_name": "vuejs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "vuex store",
+      "canonical_name": "vuex",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "vuex state management",
+      "canonical_name": "vuex",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "tailwind",
+      "canonical_name": "tailwind css",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "tailwindcss",
+      "canonical_name": "tailwind css",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "tailwind-css",
+      "canonical_name": "tailwind css",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "time management",
+      "canonical_name": "quản lý thời gian",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "quản lý tiến độ",
+      "canonical_name": "quản lý thời gian",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "timeboxing",
+      "canonical_name": "quản lý thời gian",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "swift 5",
+      "canonical_name": "swift",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "swift 6",
+      "canonical_name": "swift",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "swiftlang",
+      "canonical_name": "swift",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "swift concurrency",
+      "canonical_name": "swift",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "uikit",
+      "canonical_name": "ios sdk",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "swiftui",
+      "canonical_name": "ios sdk",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "cocoa touch",
+      "canonical_name": "ios sdk",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "xcode ide",
+      "canonical_name": "xcode",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "xcode instruments",
+      "canonical_name": "xcode",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "xctest",
+      "canonical_name": "xcode",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "arc",
+      "canonical_name": "quản lý bộ nhớ",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "automatic reference counting",
+      "canonical_name": "quản lý bộ nhớ",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "memory management",
+      "canonical_name": "quản lý bộ nhớ",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "retain cycle",
+      "canonical_name": "quản lý bộ nhớ",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "coredata",
+      "canonical_name": "core data",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "nspersistentcontainer",
+      "canonical_name": "core data",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "nsmanagedobjectcontext",
+      "canonical_name": "core data",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "kotlin android",
+      "canonical_name": "kotlin",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "kotlin coroutines",
+      "canonical_name": "kotlin",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "kotlin flow",
+      "canonical_name": "kotlin",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "jetpack compose",
+      "canonical_name": "android sdk",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "android jetpack",
+      "canonical_name": "android sdk",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "android framework",
+      "canonical_name": "android sdk",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "gradle android",
+      "canonical_name": "android studio",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "android profiler",
+      "canonical_name": "android studio",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "logcat",
+      "canonical_name": "android studio",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "room",
+      "canonical_name": "sqlite",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "room database",
+      "canonical_name": "sqlite",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "android sqlite",
+      "canonical_name": "sqlite",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "sqlite3",
+      "canonical_name": "sqlite",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "model-view-viewmodel",
+      "canonical_name": "mvvm",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "viewmodel",
+      "canonical_name": "mvvm",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "stateflow",
+      "canonical_name": "mvvm",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "android architecture",
+      "canonical_name": "mvvm",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "dart 3",
+      "canonical_name": "dart",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "dart language",
+      "canonical_name": "dart",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "flutter",
+      "canonical_name": "flutter framework",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "flutter sdk",
+      "canonical_name": "flutter framework",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "flutter widgets",
+      "canonical_name": "flutter framework",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "riverpod",
+      "canonical_name": "state management",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "flutter bloc",
+      "canonical_name": "state management",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "bloc",
+      "canonical_name": "state management",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "flutter provider",
+      "canonical_name": "state management",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "rn",
+      "canonical_name": "react native",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "react-native",
+      "canonical_name": "react native",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "expo",
+      "canonical_name": "react native",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "react native cli",
+      "canonical_name": "react native",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "android development",
+      "canonical_name": "lập trình android",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "android manifest",
+      "canonical_name": "lập trình android",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ios development",
+      "canonical_name": "lập trình ios",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "cocoapods",
+      "canonical_name": "lập trình ios",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "swift package manager",
+      "canonical_name": "lập trình ios",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "spm",
+      "canonical_name": "lập trình ios",
+      "source": "curated_v1",
+      "is_ambiguous": true
     }
   ],
   "skill_prerequisites": [
@@ -3153,8 +5359,17 @@
       "prereq_skill": "html",
       "min_prereq_level": 1,
       "relation_type": "hard",
-      "scope_role_id": null,
-      "rationale_vi": "JSX ánh xạ trực tiếp sang cấu trúc phần tử HTML và ngữ nghĩa accessibility."
+      "scope_role_id": "frontend_developer_react",
+      "rationale_vi": "Trên lộ trình Web React/MERN, JSX ánh xạ trực tiếp sang cấu trúc phần tử HTML và ngữ nghĩa accessibility."
+    },
+    {
+      "skill": "reactjs",
+      "target_step_level": 1,
+      "prereq_skill": "html",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "fullstack_developer_mern",
+      "rationale_vi": "Trên lộ trình Web React/MERN, JSX ánh xạ trực tiếp sang cấu trúc phần tử HTML và ngữ nghĩa accessibility."
     },
     {
       "skill": "reactjs",
@@ -3162,8 +5377,17 @@
       "prereq_skill": "css",
       "min_prereq_level": 1,
       "relation_type": "hard",
-      "scope_role_id": null,
-      "rationale_vi": "Cần bố cục CSS cơ bản để xây dựng và trình bày các React component."
+      "scope_role_id": "frontend_developer_react",
+      "rationale_vi": "Trên lộ trình Web React/MERN, cần bố cục CSS cơ bản để xây dựng và trình bày các React component."
+    },
+    {
+      "skill": "reactjs",
+      "target_step_level": 1,
+      "prereq_skill": "css",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "fullstack_developer_mern",
+      "rationale_vi": "Trên lộ trình Web React/MERN, cần bố cục CSS cơ bản để xây dựng và trình bày các React component."
     },
     {
       "skill": "reactjs",
@@ -4019,6 +6243,843 @@
       "relation_type": "hard",
       "scope_role_id": null,
       "rationale_vi": "Thiết lập probe, non-root user và giới hạn tài nguyên Pod hiệu quả cần hiểu tối ưu Docker image ở mức 2."
+    },
+    {
+      "skill": "nodejs",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Node.js chạy trên ngôn ngữ JavaScript, nên cần nắm cú pháp hàm, mảng, đối tượng và module cơ bản trước."
+    },
+    {
+      "skill": "nodejs",
+      "target_step_level": 2,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Lập trình Streams, bất đồng bộ và xử lý lỗi Node.js trung cấp đòi hỏi nắm vững Promise, async/await và closure."
+    },
+    {
+      "skill": "expressjs",
+      "target_step_level": 1,
+      "prereq_skill": "nodejs",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "ExpressJS xây trên module node:http và hệ sinh thái gói Node.js nên cần nền tảng Node.js cơ bản."
+    },
+    {
+      "skill": "expressjs",
+      "target_step_level": 2,
+      "prereq_skill": "nodejs",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Middleware bất đồng bộ, quản lý lỗi tập trung và tín hiệu dừng tiến trình trên ExpressJS cần Node.js mức 2."
+    },
+    {
+      "skill": "mongodb",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "backend_developer_nodejs",
+      "rationale_vi": "Trên lộ trình Backend Node.js, hiểu đối tượng JSON/JavaScript giúp viết truy vấn MongoDB và driver thuận lợi hơn."
+    },
+    {
+      "skill": "mongodb",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "fullstack_developer_mern",
+      "rationale_vi": "Trên lộ trình MERN, cấu trúc BSON/JSON trong MongoDB gắn trực tiếp với thao tác đối tượng JavaScript."
+    },
+    {
+      "skill": "redis",
+      "target_step_level": 1,
+      "prereq_skill": "nodejs",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "backend_developer_nodejs",
+      "rationale_vi": "Trên lộ trình Backend Node.js, tích hợp Redis cache vào dịch vụ máy chủ cần nắm mô hình bất đồng bộ Node.js cơ bản."
+    },
+    {
+      "skill": ".net core",
+      "target_step_level": 1,
+      "prereq_skill": "c#",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Công cụ và SDK .NET Core biên dịch, kiểm thử và đóng gói trực tiếp mã nguồn viết bằng ngôn ngữ C#."
+    },
+    {
+      "skill": ".net core",
+      "target_step_level": 2,
+      "prereq_skill": "c#",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Cấu hình DI Generic Host, IOptions và vòng đời bất đồng bộ trên .NET Core đòi hỏi C# mức 2."
+    },
+    {
+      "skill": "asp.net core",
+      "target_step_level": 1,
+      "prereq_skill": "c#",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Controller, DTO và routing trong ASP.NET Core đều viết bằng C# kiểu tĩnh và OOP cơ bản."
+    },
+    {
+      "skill": "asp.net core",
+      "target_step_level": 2,
+      "prereq_skill": "c#",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Middleware bất đồng bộ, LINQ và CancellationToken trong ASP.NET Core yêu cầu nắm C# mức 2."
+    },
+    {
+      "skill": "asp.net core",
+      "target_step_level": 2,
+      "prereq_skill": "sql server",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Xây dựng API ASP.NET Core lưu trữ bền vững nên đi kèm hiểu biết truy vấn và khóa quan hệ SQL Server cơ bản."
+    },
+    {
+      "skill": "entity framework",
+      "target_step_level": 1,
+      "prereq_skill": "c#",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Entity Framework Core ánh xạ lớp thực thể và biểu thức LINQ viết bằng C#."
+    },
+    {
+      "skill": "entity framework",
+      "target_step_level": 1,
+      "prereq_skill": "sql server",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Thiết kế DbContext, khóa ngoại và migration hợp lý đòi hỏi nắm lược đồ bảng và JOIN SQL Server cơ bản."
+    },
+    {
+      "skill": "entity framework",
+      "target_step_level": 2,
+      "prereq_skill": "asp.net core",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Quản lý vòng đời DbContext theo mỗi HTTP request gắn liền với cấu hình DI trong ASP.NET Core."
+    },
+    {
+      "skill": "entity framework",
+      "target_step_level": 2,
+      "prereq_skill": "sql server",
+      "min_prereq_level": 2,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Xử lý transaction, khóa đồng thời và tránh N+1 query trong EF Core thuận lợi hơn khi hiểu giao dịch SQL Server mức 2."
+    },
+    {
+      "skill": "angular",
+      "target_step_level": 1,
+      "prereq_skill": "html",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Template Angular mở rộng trực tiếp từ cú pháp thẻ HTML, form và thuộc tính truy cập."
+    },
+    {
+      "skill": "angular",
+      "target_step_level": 1,
+      "prereq_skill": "css",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Trình bày và cô lập kiểu dáng từng component Angular đòi hỏi kiến thức CSS cơ bản."
+    },
+    {
+      "skill": "angular",
+      "target_step_level": 1,
+      "prereq_skill": "typescript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Toàn bộ component, decorator và service trong Angular viết bằng TypeScript."
+    },
+    {
+      "skill": "angular",
+      "target_step_level": 2,
+      "prereq_skill": "typescript",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Typed Reactive Forms, generic HTTP client và dependency injection nâng cao cần TypeScript mức 2."
+    },
+    {
+      "skill": "angular",
+      "target_step_level": 2,
+      "prereq_skill": "rxjs",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "frontend_developer_angular",
+      "rationale_vi": "Trên lộ trình Frontend Angular, HttpClient và Router events trả về Observable nên nắm RxJS cơ bản giúp xử lý luồng mạch lạc."
+    },
+    {
+      "skill": "rxjs",
+      "target_step_level": 1,
+      "prereq_skill": "typescript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Khai báo Observable<T> và chuỗi pipe định kiểu trong RxJS đòi hỏi nền tảng TypeScript cơ bản."
+    },
+    {
+      "skill": "rxjs",
+      "target_step_level": 2,
+      "prereq_skill": "typescript",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Toán tử bậc cao và suy luận kiểu qua nhiều tầng operator trong RxJS cần TypeScript mức 2."
+    },
+    {
+      "skill": "sass",
+      "target_step_level": 1,
+      "prereq_skill": "css",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Sass biên dịch trực tiếp ra CSS nên cần hiểu selector, box model và cascade trước."
+    },
+    {
+      "skill": "sass",
+      "target_step_level": 2,
+      "prereq_skill": "css",
+      "min_prereq_level": 2,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Tổ chức module @use/@forward và kiểm soát độ đặc hiệu selector hiệu quả hơn khi đã vững CSS mức 2."
+    },
+    {
+      "skill": "vuejs",
+      "target_step_level": 1,
+      "prereq_skill": "html",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Template Single-File Component trong Vue.js viết trên nền cấu trúc thẻ HTML và biểu mẫu chuẩn."
+    },
+    {
+      "skill": "vuejs",
+      "target_step_level": 1,
+      "prereq_skill": "css",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Scoped styling và bố cục component Vue.js dựa trên nền tảng CSS cơ bản."
+    },
+    {
+      "skill": "vuejs",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Quản lý ref, computed và xử lý sự kiện trong <script setup> đòi hỏi JavaScript ES6 cơ bản."
+    },
+    {
+      "skill": "vuejs",
+      "target_step_level": 2,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Viết Composables tái sử dụng, gọi API và quản lý cleanup watcher cần JavaScript bất đồng bộ và closure mức 2."
+    },
+    {
+      "skill": "vuex",
+      "target_step_level": 1,
+      "prereq_skill": "vuejs",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Vuex kết nối trực tiếp vào hệ thống reactivity và component của Vue.js."
+    },
+    {
+      "skill": "vuex",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Mutations bất biến, destructuring payload và action bất đồng bộ trong Vuex đòi hỏi JavaScript mức 2."
+    },
+    {
+      "skill": "vuex",
+      "target_step_level": 2,
+      "prereq_skill": "vuejs",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Tách module store và đồng bộ hóa trạng thái chia sẻ nhiều route đòi hỏi nắm Vue.js mức 2."
+    },
+    {
+      "skill": "tailwind css",
+      "target_step_level": 1,
+      "prereq_skill": "html",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Utility classes Tailwind gắn trực tiếp lên phần tử HTML có ngữ nghĩa rõ ràng."
+    },
+    {
+      "skill": "tailwind css",
+      "target_step_level": 1,
+      "prereq_skill": "css",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu Flex, Grid và box model CSS là điều kiện bắt buộc để chọn đúng utility class."
+    },
+    {
+      "skill": "tailwind css",
+      "target_step_level": 2,
+      "prereq_skill": "css",
+      "min_prereq_level": 2,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Xây dựng bố cục responsive phức tạp và tùy biến design token dễ dàng hơn khi nắm CSS mức 2."
+    },
+    {
+      "skill": "javascript",
+      "target_step_level": 1,
+      "prereq_skill": "html",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "frontend_developer_vue",
+      "rationale_vi": "Trên lộ trình Frontend Vue, cần hiểu cấu trúc DOM HTML trước khi viết JavaScript tương tác giao diện."
+    },
+    {
+      "skill": "javascript",
+      "target_step_level": 1,
+      "prereq_skill": "css",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "frontend_developer_vue",
+      "rationale_vi": "Trên lộ trình Frontend Vue, nắm CSS cơ bản giúp điều khiển class và trạng thái hiển thị bằng JavaScript thuận tiện hơn."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "backend_developer_nodejs",
+      "rationale_vi": "Trên lộ trình Backend Node.js, cần JavaScript cơ bản để xử lý payload JSON và cấu trúc phản hồi HTTP."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "nodejs",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "backend_developer_nodejs",
+      "rationale_vi": "Cài đặt endpoint máy chủ trên ngăn xếp Node.js cần hiểu runtime Node.js cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "expressjs",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "backend_developer_nodejs",
+      "rationale_vi": "Xây dựng REST API có validation, middleware lỗi và phân trang cần ExpressJS mức 1."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "c#",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "backend_developer_net",
+      "rationale_vi": "Trên lộ trình Backend .NET, cần nắm C# cơ bản để định nghĩa model, DTO và trạng thái endpoint."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "asp.net core",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "backend_developer_net",
+      "rationale_vi": "Xây dựng REST API có ProblemDetails, routing và phân quyền trên .NET đòi hỏi ASP.NET Core cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "fullstack_developer_mern",
+      "rationale_vi": "Trên lộ trình Fullstack MERN, cả máy khách và máy chủ đều trao đổi JSON bằng JavaScript."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "nodejs",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "fullstack_developer_mern",
+      "rationale_vi": "Thiết kế API phía server MERN đòi hỏi nền tảng runtime Node.js cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "expressjs",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "fullstack_developer_mern",
+      "rationale_vi": "Triển khai hợp đồng API, xác thực và lỗi chuẩn hóa phía backend MERN dựa trên ExpressJS mức 1."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "reactjs",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "fullstack_developer_mern",
+      "rationale_vi": "Đồng bộ hóa trạng thái tải, lỗi và cache từ API lên giao diện MERN cần kiến thức ReactJS cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "c#",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "fullstack_developer_net_angular",
+      "rationale_vi": "Trên lộ trình Fullstack .NET Angular, phía máy chủ định nghĩa contract API bằng C#."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "typescript",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "fullstack_developer_net_angular",
+      "rationale_vi": "Khớp kiểu dữ liệu contract giữa backend .NET và frontend Angular thuận lợi khi biết TypeScript cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "asp.net core",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "fullstack_developer_net_angular",
+      "rationale_vi": "Triển khai endpoint bảo mật, validation và CORS cho SPA đòi hỏi ASP.NET Core mức 1."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "angular",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "fullstack_developer_net_angular",
+      "rationale_vi": "Tích hợp HttpClient, interceptor và xử lý mã lỗi API phía trình duyệt cần Angular cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "frontend_developer_vue",
+      "rationale_vi": "Trên lộ trình Frontend Vue, cần JavaScript cơ bản để gửi yêu cầu HTTP và đọc JSON phản hồi."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": "frontend_developer_vue",
+      "rationale_vi": "Xử lý retry, hủy request bằng AbortController và lỗi mạng cần JavaScript bất đồng bộ mức 2."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "vuejs",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "frontend_developer_vue",
+      "rationale_vi": "Cập nhật danh sách phản ứng và trạng thái tải/lỗi lên UI Vue cần Vue.js cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "typescript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "frontend_developer_angular",
+      "rationale_vi": "Trên lộ trình Frontend Angular, kiểu hóa request/response API dùng TypeScript cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "angular",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "frontend_developer_angular",
+      "rationale_vi": "Tổ chức dịch vụ gọi API với HttpClient và interceptor tập trung đòi hỏi Angular mức 1."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "rxjs",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "frontend_developer_angular",
+      "rationale_vi": "Kiểm soát hủy request liên tiếp và xử lý lỗi luồng HttpClient dễ dàng hơn khi nắm RxJS cơ bản."
+    },
+    {
+      "skill": "xcode",
+      "target_step_level": 1,
+      "prereq_skill": "swift",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu cú pháp và cấu trúc mã Swift cơ bản giúp tạo project, chỉnh scheme và đọc thông báo lỗi biên dịch trong Xcode thuận lợi hơn."
+    },
+    {
+      "skill": "ios sdk",
+      "target_step_level": 1,
+      "prereq_skill": "swift",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Lập trình giao diện và gọi API hệ thống trên iOS SDK yêu cầu nắm chắc kiểu dữ liệu, Optional, struct và protocol của Swift cơ bản."
+    },
+    {
+      "skill": "ios sdk",
+      "target_step_level": 1,
+      "prereq_skill": "xcode",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Biết tạo target, mở Simulator và chạy Xcode Preview giúp thực hành iOS SDK trực tiếp trên ứng dụng thật."
+    },
+    {
+      "skill": "ios sdk",
+      "target_step_level": 2,
+      "prereq_skill": "swift",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Xử lý delegate, closure callback, Codable và điều phối nhiều màn hình UIKit/SwiftUI đòi hỏi Swift mức 2."
+    },
+    {
+      "skill": "quản lý bộ nhớ",
+      "target_step_level": 1,
+      "prereq_skill": "swift",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Cần phân biệt được class (reference type) với struct (value type) và Optional trong Swift trước khi học cơ chế đếm tham chiếu ARC."
+    },
+    {
+      "skill": "quản lý bộ nhớ",
+      "target_step_level": 2,
+      "prereq_skill": "swift",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Phát hiện và sửa retain cycle trong escaping closure và delegate đòi hỏi nắm chắc closure capture và protocol Swift mức 2."
+    },
+    {
+      "skill": "quản lý bộ nhớ",
+      "target_step_level": 2,
+      "prereq_skill": "ios sdk",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu vòng đời màn hình trên iOS SDK giúp nhận diện đúng chỗ phát sinh retain cycle với Timer, ViewController và observer."
+    },
+    {
+      "skill": "core data",
+      "target_step_level": 1,
+      "prereq_skill": "swift",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Khai báo NSManagedObject subclass, Optional attribute và xử lý throws của context.save() dựa trên nền tảng Swift cơ bản."
+    },
+    {
+      "skill": "core data",
+      "target_step_level": 1,
+      "prereq_skill": "ios sdk",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Tích hợp Core Data stack vào vòng đời ứng dụng iOS và hiển thị dữ liệu lên UI cần nền tảng iOS SDK mức 1."
+    },
+    {
+      "skill": "core data",
+      "target_step_level": 2,
+      "prereq_skill": "ios sdk",
+      "min_prereq_level": 2,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Tối ưu fetch batch và cập nhật danh sách từ Core Data lên UIKit/SwiftUI mượt hơn khi đã nắm iOS SDK mức 2."
+    },
+    {
+      "skill": "android studio",
+      "target_step_level": 1,
+      "prereq_skill": "kotlin",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Nắm cú pháp Kotlin cơ bản giúp thao tác viết mã, chạy test và đọc lỗi biên dịch Gradle trong Android Studio nhanh hơn."
+    },
+    {
+      "skill": "android sdk",
+      "target_step_level": 1,
+      "prereq_skill": "kotlin",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Viết Activity, xử lý sự kiện UI và truyền dữ liệu qua Intent trên Android SDK đòi hỏi nắm cú pháp, class và null-safety của Kotlin."
+    },
+    {
+      "skill": "android sdk",
+      "target_step_level": 1,
+      "prereq_skill": "android studio",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Biết cấu trúc project Gradle, chạy Emulator và đọc Logcat trong Android Studio giúp thực hành Android SDK hiệu quả."
+    },
+    {
+      "skill": "android sdk",
+      "target_step_level": 2,
+      "prereq_skill": "kotlin",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Quản lý điều hướng nhiều màn hình, lambda callback và khôi phục trạng thái vòng đời Android đòi hỏi Kotlin mức 2."
+    },
+    {
+      "skill": "sqlite",
+      "target_step_level": 1,
+      "prereq_skill": "kotlin",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "mobile_developer_android",
+      "rationale_vi": "Trên lộ trình Android, hiểu data class và null-safety của Kotlin giúp ánh xạ bảng SQLite sang model an toàn hơn."
+    },
+    {
+      "skill": "sqlite",
+      "target_step_level": 2,
+      "prereq_skill": "android sdk",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "mobile_developer_android",
+      "rationale_vi": "Trên lộ trình Android, hiểu Context và vòng đời ứng dụng từ Android SDK giúp khởi tạo Room database và quan sát dữ liệu đúng cách."
+    },
+    {
+      "skill": "mvvm",
+      "target_step_level": 1,
+      "prereq_skill": "kotlin",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_android",
+      "rationale_vi": "Trên lộ trình Android, mô hình hóa UiState bằng data class và sealed interface đòi hỏi nền tảng Kotlin cơ bản."
+    },
+    {
+      "skill": "mvvm",
+      "target_step_level": 1,
+      "prereq_skill": "android sdk",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_android",
+      "rationale_vi": "Cần hiểu vòng đời Activity và lý do xoay màn hình làm hủy UI trước khi tách state sang ViewModel."
+    },
+    {
+      "skill": "mvvm",
+      "target_step_level": 2,
+      "prereq_skill": "android sdk",
+      "min_prereq_level": 2,
+      "relation_type": "recommended",
+      "scope_role_id": "mobile_developer_android",
+      "rationale_vi": "Thu thập StateFlow an toàn vòng đời và bảo toàn SavedStateHandle gắn liền với cơ chế vòng đời Android SDK mức 2."
+    },
+    {
+      "skill": "flutter framework",
+      "target_step_level": 1,
+      "prereq_skill": "dart",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Cây widget Flutter viết trực tiếp bằng mã Dart dùng named parameter, const constructor và collection if."
+    },
+    {
+      "skill": "flutter framework",
+      "target_step_level": 2,
+      "prereq_skill": "dart",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Xây dựng form, điều hướng và xử lý FutureBuilder/StreamBuilder trong Flutter đòi hỏi Dart null-safety và async mức 2."
+    },
+    {
+      "skill": "state management",
+      "target_step_level": 1,
+      "prereq_skill": "dart",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_flutter",
+      "rationale_vi": "Trên lộ trình Flutter, thiết kế lớp model state bất biến và thông báo thay đổi dựa trên OOP và class của Dart cơ bản."
+    },
+    {
+      "skill": "state management",
+      "target_step_level": 1,
+      "prereq_skill": "flutter framework",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_flutter",
+      "rationale_vi": "Cần hiểu cây widget và cơ chế rebuild của StatefulWidget trước khi áp dụng mô hình quản lý state chia sẻ."
+    },
+    {
+      "skill": "state management",
+      "target_step_level": 2,
+      "prereq_skill": "flutter framework",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_flutter",
+      "rationale_vi": "Tối ưu rebuild theo vùng (Selector/select) và quản lý state qua nhiều route điều hướng yêu cầu Flutter mức 2."
+    },
+    {
+      "skill": "react native",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Mã giao diện và xử lý sự kiện trong React Native viết bằng JavaScript ES6+ (arrow function, destructuring, array methods)."
+    },
+    {
+      "skill": "react native",
+      "target_step_level": 1,
+      "prereq_skill": "reactjs",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "React Native dùng chung mô hình component, props và state với ReactJS nên cần nắm nền tảng React trước."
+    },
+    {
+      "skill": "react native",
+      "target_step_level": 2,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Xử lý bất đồng bộ, Promise và luồng sự kiện không chặn JS thread trong React Native đòi hỏi JavaScript mức 2."
+    },
+    {
+      "skill": "react native",
+      "target_step_level": 2,
+      "prereq_skill": "reactjs",
+      "min_prereq_level": 2,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Quản lý hooks, cleanup effect và memoization component trong React Native kế thừa trực tiếp kỹ năng ReactJS mức 2."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "swift",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_ios",
+      "rationale_vi": "Trên lộ trình iOS, cần nắm Swift cơ bản và Optional trước khi giải mã payload JSON từ REST API."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "ios sdk",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_ios",
+      "rationale_vi": "Gắn phản hồi HTTP vào giao diện và trạng thái tải/lỗi an toàn trên main thread yêu cầu nền tảng iOS SDK cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "kotlin",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_android",
+      "rationale_vi": "Trên lộ trình Android, cần Kotlin cơ bản và null-safety để ánh xạ dữ liệu JSON từ REST API vào model an toàn."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "android sdk",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_android",
+      "rationale_vi": "Quản lý timeout, hủy request theo vòng đời màn hình và hiển thị lỗi trên Android cần nắm Android SDK cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "dart",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_flutter",
+      "rationale_vi": "Trên lộ trình Flutter, cần Dart cơ bản để phân tích phản hồi JSON và mô hình hóa kết quả API."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "flutter framework",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_flutter",
+      "rationale_vi": "Đồng bộ trạng thái tải, lỗi mạng và phân trang danh sách từ REST API vào widget tree cần Flutter cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_react_native",
+      "rationale_vi": "Trên lộ trình React Native, cần JavaScript cơ bản để gọi fetch/HTTP client và đọc dữ liệu JSON."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_react_native",
+      "rationale_vi": "Xử lý retry backoff, refresh token và AbortController khi đổi màn hình đòi hỏi JavaScript bất đồng bộ mức 2."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "react native",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "mobile_developer_react_native",
+      "rationale_vi": "Ánh xạ dữ liệu REST API vào UI loading/empty/error trên thiết bị di động cần nền tảng React Native cơ bản."
     }
   ]
 }
