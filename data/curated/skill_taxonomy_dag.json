@@ -1,0 +1,1495 @@
+{
+  "schema_version": "1.0",
+  "scope": "slice3_foundation",
+  "skills": [
+    {
+      "canonical_name": "java",
+      "display_name_vi": "Lập trình Java",
+      "skill_type": "hard_core",
+      "domain_tag": "backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Ngôn ngữ lập trình hướng đối tượng cốt lõi cho hệ thống backend doanh nghiệp, đa luồng và JVM.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Xây dựng ứng dụng CLI quản lý kho hàng Java 17 dùng OOP, Collections, Exception và ghi/đọc file CSV.",
+          "checkpoint_criteria": [
+            "Phân tách đúng lớp domain/service với đóng gói và kế thừa hợp lý",
+            "Xử lý ngoại lệ kiểm tra đầu vào, không nuốt exception âm thầm",
+            "Viết tối thiểu 6 unit test JUnit 5 cho nghiệp vụ nhập/xuất tồn kho"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 18.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Xây dựng bộ xử lý báo cáo đơn hàng bằng Java Streams, Generics, BigDecimal cho tiền tệ và JDBC kết nối DB.",
+          "checkpoint_criteria": [
+            "Dùng BigDecimal đúng rounding mode cho mọi phép tính tiền tệ",
+            "Áp dụng Stream API và Optional gọn gàng, tránh NullPointerException",
+            "Có integration test kiểm tra truy vấn JDBC có tham số chống SQL Injection"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 22.0,
+          "max_hours": 36.0,
+          "default_hours": 28.0,
+          "mini_project_template_vi": "Mô phỏng dịch vụ đặt hàng đa luồng xử lý race condition tồn kho bằng ConcurrentHashMap/Lock và benchmark độ trễ JVM.",
+          "checkpoint_criteria": [
+            "Không xảy ra oversell khi chạy 50 luồng đặt hàng đồng thời trong test cạnh tranh",
+            "Phân tích được thread dump và memory profile ở mức cơ bản",
+            "Thiết kế lớp bất biến và quản lý tài nguyên an toàn với try-with-resources"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "spring boot",
+      "display_name_vi": "Spring Boot",
+      "skill_type": "framework_tool",
+      "domain_tag": "backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Framework Java chuẩn công nghiệp để xây dựng microservice, REST API, bảo mật và truy cập dữ liệu.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 18.0,
+          "default_hours": 15.0,
+          "mini_project_template_vi": "Tạo ứng dụng Spring Boot CRUD sản phẩm tách Controller/Service/Repository với constructor injection và cấu hình profile.",
+          "checkpoint_criteria": [
+            "Sử dụng constructor injection thay cho field injection",
+            "Validate DTO bằng Jakarta Validation và trả mã 400 có cấu trúc qua @RestControllerAdvice",
+            "Chạy thành công MockMvc test cho endpoint tạo và lấy sản phẩm"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 18.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Xây dựng dịch vụ đơn hàng dùng Spring Data JPA, @Transactional, Flyway migration và Spring Security JWT cơ bản.",
+          "checkpoint_criteria": [
+            "Đặt đúng ranh giới @Transactional và chứng minh rollback khi bước trừ kho lỗi",
+            "Phát hiện và sửa truy vấn N+1 bằng JOIN FETCH hoặc EntityGraph",
+            "Viết integration test với @SpringBootTest cho luồng hợp lệ và lỗi nghiệp vụ"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 22.0,
+          "max_hours": 34.0,
+          "default_hours": 28.0,
+          "mini_project_template_vi": "Hoàn thiện dịch vụ Spring Boot sẵn sàng production với Actuator health/metrics, caching, rate limiting và graceful shutdown.",
+          "checkpoint_criteria": [
+            "Cấu hình structured logging không rò rỉ secret và correlation ID theo request",
+            "Thiết lập health readiness/liveness probe và circuit breaker khi gọi dịch vụ ngoài",
+            "Đo được p95 latency trước và sau khi tối ưu connection pool HikariCP"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "rest api",
+      "display_name_vi": "Thiết kế & Tích hợp REST API",
+      "skill_type": "concept_architecture",
+      "domain_tag": "web_backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Thiết kế hợp đồng HTTP chuẩn mực (resource, status code, validation, idempotency, phân trang và xử lý lỗi).",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Thiết kế đặc tả OpenAPI 3 cho API quản lý công việc (GET/POST/PUT/DELETE) và gọi thử bằng curl/Postman.",
+          "checkpoint_criteria": [
+            "Đặt tên resource số nhiều nhất quán và chọn đúng HTTP verb",
+            "Phân biệt đúng mã trạng thái 200, 201, 204, 400, 404, 409, 500",
+            "Tài liệu hóa rõ request/response schema và ví dụ lỗi"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Triển khai API danh sách sản phẩm hỗ trợ phân trang, lọc, sắp xếp, chuẩn lỗi RFC 9457 (Problem Details) và xử lý hủy request ở client.",
+          "checkpoint_criteria": [
+            "Hỗ trợ pagination/filter an toàn có giới hạn page size tối đa",
+            "Client xử lý đủ trạng thái loading, 4xx, 429 retry backoff, 5xx và hủy request cũ",
+            "Có bộ test tự động kiểm tra contract status code và JSON schema"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Thiết kế endpoint đặt hàng có Idempotency-Key chống ghi trùng khi retry, API versioning và chiến lược cache ETag.",
+          "checkpoint_criteria": [
+            "Gửi lại cùng POST kèm Idempotency-Key không tạo đơn thứ hai",
+            "Có chiến lược tương thích ngược khi bổ sung hoặc đổi trường response",
+            "Triển khai xác thực, phân quyền và rate limit rõ ràng theo tài nguyên"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "sql",
+      "display_name_vi": "Truy vấn & Thiết kế SQL",
+      "skill_type": "hard_core",
+      "domain_tag": "data_backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Truy vấn quan hệ, thiết kế chuẩn hóa, transaction, window functions và tối ưu execution plan.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Xây dựng cơ sở dữ liệu bán lẻ 4 bảng (customers, orders, order_items, products) và viết 12 truy vấn SELECT/JOIN/GROUP BY.",
+          "checkpoint_criteria": [
+            "Phân biệt chính xác INNER JOIN, LEFT JOIN và xử lý giá trị NULL bằng COALESCE",
+            "Viết đúng lọc nhóm bằng WHERE trước gom nhóm và HAVING sau GROUP BY",
+            "Thiết lập khóa chính, khóa ngoại và ràng buộc CHECK/NOT NULL cơ bản"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Viết bộ truy vấn phân tích cohort & top-N theo danh mục bằng CTE và Window Functions, kèm transaction trừ tồn kho an toàn.",
+          "checkpoint_criteria": [
+            "Sử dụng thành thạo ROW_NUMBER, RANK, LAG/LEAD và running total qua OVER()",
+            "Tránh lỗi fan-out nhân đôi doanh thu khi join bảng 1-nhiều bằng pre-aggregation CTE",
+            "Dùng transaction và ràng buộc dữ liệu đảm bảo tính nhất quán khi ghi nhiều bảng"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 30.0,
+          "default_hours": 24.0,
+          "mini_project_template_vi": "Tối ưu bộ truy vấn báo cáo trên bảng 1 triệu dòng bằng EXPLAIN ANALYZE, composite index và phân tích mức cô lập transaction.",
+          "checkpoint_criteria": [
+            "Đọc được EXPLAIN ANALYZE để nhận diện Seq Scan, Hash/Nested Loop Join và bottleneck",
+            "Thiết kế composite index khớp thứ tự lọc/sắp xếp và đo tốc độ trước/sau",
+            "Giải thích và kiểm thử được hiện tượng locking/isolation (Read Committed vs Repeatable Read)"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "git",
+      "display_name_vi": "Quản lý mã nguồn Git",
+      "skill_type": "hard_core",
+      "domain_tag": "engineering_core",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Quản lý phiên bản phân tán, chiến lược nhánh, xử lý xung đột và quy trình Pull Request an toàn.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 5.0,
+          "max_hours": 9.0,
+          "default_hours": 6.0,
+          "mini_project_template_vi": "Khởi tạo repo Git hoàn chỉnh với .gitignore chuẩn, tạo 2 feature branch, tạo Pull Request và merge sạch.",
+          "checkpoint_criteria": [
+            "Thực hiện đúng luồng status, add, commit, branch, checkout/switch, push, pull",
+            "Viết commit message rõ mục đích và không commit file tạm/secret",
+            "Hiểu sự khác biệt giữa working tree, staging area và local/remote repository"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Thực hành xử lý merge conflict trên cùng file cấu hình/code, dùng rebase/cherry-pick an toàn và revert một commit lỗi.",
+          "checkpoint_criteria": [
+            "Giải quyết conflict bảo toàn logic cả hai nhánh và chạy lại test trước khi kết thúc",
+            "Phân biệt khi nào dùng git revert (nhánh chung) thay vì reset --hard",
+            "Đọc diff sạch trong Pull Request để rà soát thay đổi ngoài phạm vi"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Thiết lập quy trình Git nhánh phát hành (trunk-based/release tag), dùng git bisect truy vết regression bug và pre-commit hooks.",
+          "checkpoint_criteria": [
+            "Tìm đúng commit gây lỗi bằng git bisect tự động",
+            "Phục hồi lịch sử bằng reflog mà không làm mất code của đồng đội",
+            "Tổ chức chiến lược tag phiên bản và hotfix không làm tắc nhánh phát triển chính"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "docker",
+      "display_name_vi": "Container hóa với Docker",
+      "skill_type": "framework_tool",
+      "domain_tag": "devops_infra",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Đóng gói ứng dụng thành container tái lập, quản lý image nhiều tầng, network và biến môi trường an toàn.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Viết Dockerfile và .dockerignore chạy một dịch vụ web với biến môi trường truyền lúc runtime (không nhúng secret).",
+          "checkpoint_criteria": [
+            "Build và chạy container mở đúng port, kiểm tra health endpoint và đọc docker logs",
+            "Không COPY file .env/secret vào image layer",
+            "Phân biệt rõ image, container, volume và port mapping"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Dựng stack ứng dụng + cơ sở dữ liệu bằng Docker Compose có named volume, healthcheck và multi-stage build rút gọn image.",
+          "checkpoint_criteria": [
+            "Giảm dung lượng image đáng kể bằng multi-stage build và non-root user",
+            "Dữ liệu database bền vững sau khi docker compose down/up nhờ named volume",
+            "Cấu hình depends_on kết hợp healthcheck để khởi động đúng thứ tự"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Tối ưu cache layer BuildKit, quét lỗ hổng image, cấu hình giới hạn CPU/RAM và tín hiệu SIGTERM graceful shutdown.",
+          "checkpoint_criteria": [
+            "Tận dụng layer caching để rút ngắn thời gian rebuild khi chỉ đổi mã nguồn",
+            "Thiết lập giới hạn tài nguyên và đọc được thống kê bộ nhớ/CPU container",
+            "Đảm bảo tiến trình PID 1 nhận SIGTERM và đóng kết nối sạch khi dừng container"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "linux",
+      "display_name_vi": "Hệ điều hành & Dòng lệnh Linux",
+      "skill_type": "hard_core",
+      "domain_tag": "devops_infra",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Thao tác dòng lệnh Linux, phân quyền file, quản lý tiến trình, đọc log và kiểm tra mạng/cổng dịch vụ.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Thực hành bộ thao tác chẩn đoán dịch vụ trên Linux: kiểm tra thư mục, lọc log lỗi bằng grep/tail, kiểm tra process và cổng lắng nghe.",
+          "checkpoint_criteria": [
+            "Sử dụng thành thạo điều hướng file, pipe, redirect và lọc log bằng grep/less/tail",
+            "Kiểm tra được process đang chạy, cổng mở (ss/lsof) và dung lượng ổ đĩa (df/du)",
+            "Hiểu mô hình quyền rwx/chmod/chown và tránh dùng chmod 777 hoặc sudo bừa bãi"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Viết shell script tự động kiểm tra health dịch vụ, xoay vòng log và cấu hình systemd service chạy nền.",
+          "checkpoint_criteria": [
+            "Viết bash script an toàn với set -euo pipefail và kiểm tra mã thoát",
+            "Đọc được nhật ký dịch vụ bằng journalctl và quản lý trạng thái bằng systemctl",
+            "Thiết lập SSH key và kiểm tra kết nối mạng nội bộ cơ bản"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Phân tích sự cố CPU/RAM/I/O cao trên máy chủ Linux bằng top/vmstat/iostat và thiết lập tường lửa hạn chế cổng.",
+          "checkpoint_criteria": [
+            "Khoanh vùng đúng nghẽn cổ chai CPU, memory leak hay disk I/O wait",
+            "Kiểm soát giới hạn file descriptor (ulimit) và tài nguyên tiến trình",
+            "Cấu hình quy tắc bảo mật tối thiểu quyền (least privilege) cho user dịch vụ"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "html",
+      "display_name_vi": "HTML Ngữ nghĩa & Accessibility",
+      "skill_type": "hard_core",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Cấu trúc tài liệu web ngữ nghĩa, biểu mẫu chuẩn xác và khả năng tiếp cận (a11y) cho bàn phím & trình đọc màn hình.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 6.0,
+          "max_hours": 10.0,
+          "default_hours": 8.0,
+          "mini_project_template_vi": "Dựng trang hồ sơ & danh sách sản phẩm dùng thẻ HTML5 ngữ nghĩa (header, nav, main, article, footer) và form có label đầy đủ.",
+          "checkpoint_criteria": [
+            "Sử dụng đúng thứ bậc heading h1-h3 và thẻ landmark ngữ nghĩa",
+            "Mọi input trong form đều liên kết rõ ràng với thẻ label và thuộc tính type/required phù hợp",
+            "Mọi hình ảnh có thuộc tính alt mô tả đúng ngữ cảnh hoặc alt rỗng cho ảnh trang trí"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Xây dựng biểu mẫu đăng ký nhiều bước và bảng dữ liệu có hỗ trợ điều hướng hoàn toàn bằng bàn phím và validation gốc HTML5.",
+          "checkpoint_criteria": [
+            "Dùng đúng button/a theo hành vi thay vì gắn click vào div/span",
+            "Thứ tự tab logic, có thông báo lỗi gắn aria-describedby rõ ràng",
+            "Kiểm tra tài liệu không có lỗi cấu trúc bằng trình kiểm tra HTML validator"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Kiểm toán và sửa lỗi accessibility WCAG 2.1 AA cho trang danh mục 500 sản phẩm kèm modal dialog, live region và tối ưu SEO metadata.",
+          "checkpoint_criteria": [
+            "Áp dụng đúng aria-live cho trạng thái loading/empty/error và focus trap cho dialog",
+            "Kiểm thử thực tế bằng bàn phím và công cụ đọc màn hình / Lighthouse Accessibility >= 95",
+            "Tối ưu tải ảnh responsive (srcset/sizes, lazy loading) không gây nhảy bố cục"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "css",
+      "display_name_vi": "CSS Bố cục & Responsive",
+      "skill_type": "hard_core",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Hệ thống dàn trang Flexbox/Grid, thiết kế đáp ứng đa kích thước màn hình, tương phản và trạng thái tương tác.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Tạo giao diện thẻ sản phẩm và thanh điều hướng dùng Box Model, Flexbox và CSS Variables.",
+          "checkpoint_criteria": [
+            "Nắm chắc Box Model (box-sizing: border-box), specificity và cascade",
+            "Căn chỉnh linh hoạt thành phần bằng Flexbox không dùng margin/px cứng dễ vỡ",
+            "Tách biến màu/khoảng cách tái sử dụng qua CSS Custom Properties"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Xây dựng lưới danh sách sản phẩm responsive từ 320px đến desktop bằng CSS Grid, xử lý tên dài, ảnh lệch tỷ lệ và focus-visible.",
+          "checkpoint_criteria": [
+            "Không tràn ngang ở 320px kể cả khi tên sản phẩm dài hoặc zoom 200%",
+            "Giữ tỷ lệ khung hình ảnh ổn định bằng aspect-ratio và object-fit",
+            "Hiển thị rõ ràng trạng thái :focus-visible và đủ độ tương phản chữ"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Thiết kế hệ thống design token CSS mô-đun có dark/light theme, Container Queries và tối ưu hiệu năng render (tránh layout thrashing).",
+          "checkpoint_criteria": [
+            "Kiến trúc CSS dễ mở rộng không xung đột selector trên ứng dụng nhiều màn hình",
+            "Chỉ animate thuộc tính composite (transform/opacity) và tôn trọng prefers-reduced-motion",
+            "Đo và loại bỏ Cumulative Layout Shift (CLS) trên danh sách tải động"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "javascript",
+      "display_name_vi": "Lập trình JavaScript (ES6+)",
+      "skill_type": "hard_core",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Ngôn ngữ nền tảng của web: xử lý DOM, bất đồng bộ (Promise/async-await), closure, module và xử lý dữ liệu.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Xây dựng ứng dụng lọc/tìm kiếm danh sách chi tiêu thuần JavaScript ES6 dùng mảng (map/filter/reduce), DOM event và localStorage.",
+          "checkpoint_criteria": [
+            "Hiểu rõ phạm vi let/const, kiểu tham trị vs tham chiếu và hàm bậc cao trên mảng",
+            "Cập nhật DOM an toàn (dùng textContent tránh XSS) và xử lý sự kiện delegation",
+            "Tổ chức mã thành ES Modules rõ ràng"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 18.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Xây dựng module gọi Fetch API có debounce tìm kiếm, AbortController hủy request cũ, kiểm tra response.ok và xử lý lỗi mạng.",
+          "checkpoint_criteria": [
+            "Giải thích đúng Event Loop, microtask vs macrotask và closure",
+            "Dùng async/await + try/catch kiểm tra HTTP status (không coi 500 là thành công)",
+            "Hủy request lỗi thời bằng AbortController khi người dùng đổi bộ lọc nhanh"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 32.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Viết thư viện client-side cache & retry queue bất đồng bộ kèm bộ unit test Vitest/Jest cho lỗi race condition và memory leak.",
+          "checkpoint_criteria": [
+            "Xử lý chuẩn hóa/validate payload không đáng tin cậy ở ranh giới API",
+            "Kiểm thử tự động đủ các ca đảo thứ tự response, timeout và rò rỉ listener",
+            "Phân tích được hiệu năng chạy JS qua Chrome DevTools Performance/Memory"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "reactjs",
+      "display_name_vi": "ReactJS",
+      "skill_type": "framework_tool",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Thư viện xây dựng giao diện web theo thành phần, quản lý state, hooks và tối ưu hóa render.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Xây dựng trang danh mục sản phẩm có tìm kiếm, lọc danh mục và giỏ hàng bằng component hóa, props, useState và key ổn định.",
+          "checkpoint_criteria": [
+            "Chia component theo trách nhiệm rõ ràng, dữ liệu chảy một chiều qua props",
+            "Dùng key duy nhất theo ID dữ liệu (không dùng index khi có lọc/sắp xếp)",
+            "Cập nhật state bất biến và hiển thị đủ trạng thái loading/empty/error"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 18.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Phát triển ứng dụng đa trang dùng custom hooks gọi API có cleanup effect, Context/useReducer và kiểm thử bằng React Testing Library.",
+          "checkpoint_criteria": [
+            "Tránh lạm dụng useEffect cho dữ liệu dẫn xuất; luôn có cleanup hủy request/subscription",
+            "Tách custom hook tái sử dụng và xử lý đúng dependency array",
+            "Viết test hành vi người dùng cho lọc, sắp xếp và trạng thái lỗi API"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 32.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Tối ưu ứng dụng React xử lý bảng 5.000 dòng bằng virtualization, code splitting, Error Boundary và React Profiler.",
+          "checkpoint_criteria": [
+            "Đo re-render bằng React DevTools Profiler trước khi áp dụng memo/useMemo/useCallback",
+            "Thiết lập Error Boundary cô lập lỗi giao diện và lazy loading theo route",
+            "Đảm bảo kiến trúc state server vs client tách bạch rõ ràng"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "redux",
+      "display_name_vi": "Quản lý State với Redux Toolkit",
+      "skill_type": "framework_tool",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Quản lý state toàn cục có dự đoán cho ứng dụng React quy mô vừa và lớn bằng Redux Toolkit & selector.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Tích hợp Redux Toolkit vào ứng dụng React (configureStore, createSlice) để đồng bộ giỏ hàng và bộ lọc dùng chung giữa Header và trang danh sách.",
+          "checkpoint_criteria": [
+            "Phân biệt được state nên giữ cục bộ với state cần đưa vào Redux store",
+            "Cấu trúc slice và action rõ ràng theo feature, không mutate state ngoài Immer",
+            "Sử dụng typed hooks useAppSelector/useAppDispatch nhất quán"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng luồng tải dữ liệu bất đồng bộ bằng createAsyncThunk/RTK Query, memoized selector (createSelector) và test reducer.",
+          "checkpoint_criteria": [
+            "Quản lý đầy đủ vòng đời pending/fulfilled/rejected và hiển thị lỗi người dùng hiểu được",
+            "Tránh re-render thừa bằng memoized selector chọn đúng lát cắt dữ liệu",
+            "Viết unit test trực tiếp cho reducer và selector của feature slice"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Chuẩn hóa dữ liệu thực thể bằng createEntityAdapter, cấu hình RTK Query caching/invalidation và listener middleware cho side-effect phức tạp.",
+          "checkpoint_criteria": [
+            "Chuẩn hóa entity tránh trùng lặp dữ liệu giữa nhiều màn hình",
+            "Thiết lập cache tag invalidation và optimistic update có rollback khi API lỗi",
+            "Kiểm soát được hiệu năng store bằng Redux DevTools trace"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "typescript",
+      "display_name_vi": "TypeScript",
+      "skill_type": "hard_core",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Hệ thống kiểu tĩnh cho JavaScript giúp bắt lỗi sớm lúc biên dịch, tăng độ an toàn contract API và dễ refactor.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Chuyển đổi một mini-app React/JS sang TypeScript strict mode với interface cho props, union types và type narrowing.",
+          "checkpoint_criteria": [
+            "Bật strict: true trong tsconfig.json và không dùng any để che lỗi kiểu",
+            "Xử lý an toàn giá trị null/undefined bằng type narrowing thay vì non-null assertion (!)",
+            "Phân biệt compile-time type checking với runtime validation ở ranh giới API"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Xây dựng bộ API client generic có type guard kiểm tra payload runtime và utility types (Pick, Omit, Partial, Discriminated Union).",
+          "checkpoint_criteria": [
+            "Dùng Discriminated Union biểu diễn trạng thái tải (idle/loading/success/error) không thể rơi vào trạng thái bất hợp lệ",
+            "Viết custom type guard hoặc schema parser xác thực dữ liệu API trước khi render",
+            "Tái sử dụng generics cho component bảng/danh sách an toàn kiểu"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Thiết kế gói shared contract types giữa frontend và backend sinh tự động từ OpenAPI, kèm conditional/mapped types nâng cao.",
+          "checkpoint_criteria": [
+            "Dùng satisfies, exhaustiveness checking với never và template literal types đúng chỗ",
+            "Thiết lập kiểm tra tsc --noEmit trong CI đảm bảo 0 lỗi kiểu",
+            "Tránh over-engineering kiểu phức tạp khó đọc cho đồng đội"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "thiết kế ui ux",
+      "display_name_vi": "Thiết kế UI/UX cơ bản cho Lập trình viên",
+      "skill_type": "concept_architecture",
+      "domain_tag": "frontend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Nguyên tắc phân cấp thị giác, khả năng sử dụng (usability), luồng thao tác và phối hợp thiết kế-lập trình.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Thiết kế wireframe và prototype trang tìm kiếm sản phẩm trên Figma cho cả màn hình 320px và desktop, có đủ trạng thái rỗng và lỗi.",
+          "checkpoint_criteria": [
+            "Đảm bảo phân cấp thị giác rõ ràng (khoảng cách, cỡ chữ, độ tương phản màu >= 4.5:1)",
+            "Thiết kế đủ 4 trạng thái giao diện: bình thường, đang tải, rỗng và lỗi có hướng khắc phục",
+            "Vùng bấm trên di động đạt kích thước tối thiểu dễ thao tác"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Thực hiện kiểm thử khả dụng (usability test) với 3 người dùng trên luồng lọc/đặt hàng, tổng hợp điểm nghẽn và lặp lại thiết kế.",
+          "checkpoint_criteria": [
+            "Xác định được tác vụ đo lường cụ thể và ghi nhận bằng chứng vướng mắc thực tế",
+            "Xây dựng component library nhất quán và tài liệu handoff rõ token cho dev",
+            "Kiểm tra khả năng dùng bằng bàn phím và thông báo phản hồi tức thì"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Xây dựng Design System mini đa nền tảng, đánh giá heuristic toàn bộ sản phẩm và đo lường cải thiện tỷ lệ hoàn thành tác vụ.",
+          "checkpoint_criteria": [
+            "Áp dụng bộ tiêu chí Nielsen Heuristics chỉ ra vấn đề có mức độ ưu tiên rõ",
+            "Đồng bộ token thiết kế với mã nguồn CSS/Component không bị lệch phiên bản",
+            "Trình bày quyết định thiết kế dựa trên hành vi quan sát thay vì cảm tính"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "python",
+      "display_name_vi": "Lập trình Python",
+      "skill_type": "hard_core",
+      "domain_tag": "data_ai",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Ngôn ngữ chủ lực cho xử lý dữ liệu, tự động hóa, khoa học dữ liệu và dịch vụ backend nhẹ.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Viết script Python đọc nhiều file CSV doanh thu, làm sạch dữ liệu lỗi cơ bản và xuất báo cáo tổng hợp ra JSON/CSV.",
+          "checkpoint_criteria": [
+            "Dùng đúng cấu trúc dữ liệu (list, dict, set, tuple) và hàm tách biệt rõ ràng",
+            "Xử lý đọc/ghi file UTF-8 với context manager (with) và bắt lỗi dữ liệu sai định dạng",
+            "Quản lý môi trường ảo venv và danh sách thư viện tái lập được"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Xây dựng package Python có cấu trúc module, type hints, logging, kiểm tra schema đầu vào và bộ test pytest kiểm chứng biến đổi dữ liệu.",
+          "checkpoint_criteria": [
+            "Tách hàm thuần túy dễ kiểm thử, không viết toàn bộ logic trong một notebook rời rạc",
+            "Xác thực tên cột, kiểu dữ liệu, giá trị null/trùng và ghi log dòng lỗi minh bạch",
+            "Viết ít nhất 8 unit test pytest kiểm chứng dữ liệu biên và kết quả đối soát"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 32.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Tối ưu pipeline Python xử lý dữ liệu lớn bằng generator/chunking, profiling CPU/RAM và CLI tự động hóa có kiểm tra chất lượng.",
+          "checkpoint_criteria": [
+            "Đo được thời gian chạy và đỉnh bộ nhớ bằng cProfile/tracemalloc trước khi tối ưu",
+            "Xử lý file vượt dung lượng RAM bằng streaming/chunking",
+            "Đảm bảo code sạch đạt chuẩn lint (ruff) và dễ bảo trì theo nhóm"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "pandas",
+      "display_name_vi": "Phân tích dữ liệu với Pandas",
+      "skill_type": "framework_tool",
+      "domain_tag": "data_ai",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Thư viện Python chuẩn để thao tác bảng DataFrame, làm sạch, gộp nối, tổng hợp và chuẩn bị dữ liệu phân tích.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Dùng Pandas đọc tập dữ liệu đơn hàng bán lẻ, chuẩn hóa ngày tháng, xử lý giá trị thiếu và tính bảng thống kê mô tả theo danh mục.",
+          "checkpoint_criteria": [
+            "Sử dụng đúng .loc/.iloc thay vì chained indexing gây SettingWithCopyWarning",
+            "Chuyển đổi đúng dtype (datetime, numeric, category) và kiểm đếm null/duplicate",
+            "Tính tổng hợp cơ bản bằng groupby/agg và xuất kết quả sạch"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng quy trình làm sạch & gộp 3 bảng (orders, customers, campaigns) kiểm soát cardinality khi merge, pivot và đối soát tổng doanh thu.",
+          "checkpoint_criteria": [
+            "Dùng merge(..., validate='many_to_one') để chặn lỗi nhân dòng ngoài ý muốn",
+            "Áp dụng thao tác vector hóa thay vì vòng lặp iterrows chậm",
+            "Đối soát số dòng và tổng chỉ số trước/sau mỗi phép biến đổi"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 24.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Xử lý chuỗi thời gian (resampling/rolling window) trên dữ liệu nhiều triệu dòng, tối ưu bộ nhớ DataFrame và đóng gói thành hàm pipeline tái lập.",
+          "checkpoint_criteria": [
+            "Giảm dung lượng RAM DataFrame >= 40% bằng downcast dtype và chọn cột cần thiết",
+            "Xử lý chính xác time-series rolling/shift theo từng nhóm khách hàng",
+            "Đóng gói chuỗi biến đổi bằng .pipe() có test tự động cho dữ liệu bẩn"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "excel",
+      "display_name_vi": "Microsoft Excel Phân tích dữ liệu",
+      "skill_type": "framework_tool",
+      "domain_tag": "data_analytics",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Phân tích bảng tính chuyên nghiệp với công thức động, PivotTable, Power Query và mô hình hóa dữ liệu kinh doanh.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 6.0,
+          "max_hours": 12.0,
+          "default_hours": 8.0,
+          "mini_project_template_vi": "Tạo báo cáo doanh số tháng từ dữ liệu thô bằng Excel Table, hàm tổng hợp có điều kiện (SUMIFS, COUNTIFS, IFERROR) và biểu đồ chuẩn.",
+          "checkpoint_criteria": [
+            "Tách riêng sheet dữ liệu gốc (read-only) với sheet tính toán và trình bày",
+            "Sử dụng công thức động tham chiếu bảng cấu trúc thay vì gõ số cứng",
+            "Kiểm tra ô trống, định dạng ngày/số chuẩn trước khi tổng hợp"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 10.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Xây dựng dashboard bán hàng tương tác dùng XLOOKUP/INDEX-MATCH, PivotTable có Slicer và quy tắc kiểm tra đối soát tự động.",
+          "checkpoint_criteria": [
+            "Tra cứu chéo bảng an toàn bằng XLOOKUP hoặc INDEX-MATCH xử lý trường hợp không tìm thấy",
+            "Thiết kế PivotTable nhóm ngày/kênh đúng grain và đối soát tổng với bảng gốc",
+            "Ghi chú rõ giả định, đơn vị tiền tệ và quy tắc xử lý đơn hoàn tiền"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Tự động hóa làm sạch nhiều file CSV CRM định kỳ bằng Power Query, tạo Data Model Power Pivot và viết measure DAX cơ bản.",
+          "checkpoint_criteria": [
+            "Thiết lập pipeline Power Query refresh một chạm, xử lý dòng trùng và ngày sai định dạng",
+            "Liên kết bảng fact/dimension trong Power Pivot không cần VLOOKUP phình file",
+            "Có bảng kiểm toán (audit check) chứng minh số liệu sau refresh khớp nguồn 100%"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "power bi",
+      "display_name_vi": "Power BI & Mô hình hóa DAX",
+      "skill_type": "framework_tool",
+      "domain_tag": "data_analytics",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Xây dựng mô hình Star Schema, công thức DAX, Power Query và dashboard quản trị tương tác trên Power BI.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Kết nối dữ liệu bán hàng vào Power BI Desktop, làm sạch bằng Power Query và dựng báo cáo 2 trang có slicer lọc thời gian/kênh.",
+          "checkpoint_criteria": [
+            "Chuẩn hóa kiểu dữ liệu và tên cột rõ nghĩa trong Power Query",
+            "Chọn biểu đồ đúng mục tiêu so sánh/xu hướng, không nhồi nhét quá nhiều visual",
+            "Đối chiếu được tổng doanh thu hiển thị trên card với file nguồn"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Thiết kế mô hình Star Schema chuẩn (Fact Sales + Dim Date/Product/Campaign) và viết bộ measure DAX (CALCULATE, DIVIDE, YoY/MoM).",
+          "checkpoint_criteria": [
+            "Thiết lập quan hệ 1-nhiều một chiều từ Dimension sang Fact, tránh bi-directional bừa bãi",
+            "Phân biệt đúng khi nào dùng Measure (theo filter context) vs Calculated Column",
+            "Đối soát mọi chỉ số trên nhiều tổ hợp slicer với truy vấn SQL chuẩn"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Tối ưu hiệu năng mô hình Power BI (Performance Analyzer, query folding), thiết lập Row-Level Security và quy trình publish quản trị.",
+          "checkpoint_criteria": [
+            "Đo và tối ưu visual/DAX chậm dưới ngưỡng mục tiêu bằng Performance Analyzer",
+            "Cấu hình Role RLS kiểm thử đúng quyền xem dữ liệu theo khu vực",
+            "Duy trì query folding ở Power Query để tăng tốc độ làm mới dữ liệu"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "tableau",
+      "display_name_vi": "Trực quan hóa dữ liệu với Tableau",
+      "skill_type": "framework_tool",
+      "domain_tag": "data_analytics",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Khám phá dữ liệu trực quan, tạo biểu đồ phân tích và dashboard tương tác trên Tableau Desktop/Public.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Kết nối tệp chiến dịch marketing vào Tableau Public, dựng 3 worksheet (xu hướng, so sánh kênh, phễu) và ghép thành 1 dashboard có filter tương tác.",
+          "checkpoint_criteria": [
+            "Phân biệt chính xác Dimension vs Measure và kiểu liên tục (green) vs rời rạc (blue)",
+            "Xử lý minh bạch dòng thiếu ngày/null và gắn nhãn đơn vị rõ ràng",
+            "Đối soát số tổng trên từng trạng thái bộ lọc kênh với tệp dữ liệu nguồn"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng dashboard phân tích giữ chân khách hàng sử dụng Calculated Fields, Table Calculations, Parameters và Dashboard Actions.",
+          "checkpoint_criteria": [
+            "Sử dụng đúng thứ tự thực thi bộ lọc (Order of Operations) trong Tableau",
+            "Tạo Parameter động cho phép người xem đổi chỉ số hoặc ngưỡng phân tích",
+            "Thiết kế layout dashboard sạch, dễ đọc trên màn hình laptop chuẩn"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Áp dụng Level of Detail (LOD) expressions (FIXED/INCLUDE/EXCLUDE) cho bài toán phân khúc khách hàng và tối ưu hiệu năng workbook.",
+          "checkpoint_criteria": [
+            "Giải quyết chính xác bài toán đa mức độ tổng hợp (grain) bằng LOD expressions",
+            "Sử dụng Performance Recorder giảm thời gian tải dashboard",
+            "Ghi rõ tài liệu định nghĩa KPI và phân quyền chia sẻ cho người dùng cuối"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "thống kê",
+      "display_name_vi": "Xác suất & Thống kê ứng dụng",
+      "skill_type": "hard_core",
+      "domain_tag": "data_ai",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Thống kê mô tả, phân phối xác suất, ước lượng khoảng tin cậy, kiểm định giả thuyết và thiết kế A/B testing.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Phân tích phân phối giá trị đơn hàng và thời gian giao hàng: so sánh mean/median, IQR, ngoại lai (outlier) và tương quan cơ bản.",
+          "checkpoint_criteria": [
+            "Giải thích đúng khi nào dùng median/IQR thay cho mean/std khi dữ liệu lệch (skewed)",
+            "Nhận diện ngoại lai và phân biệt tương quan với quan hệ nhân quả",
+            "Trình bày biểu đồ histogram/boxplot kèm nhận định có căn cứ số liệu"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Thiết kế và phân tích bài toán A/B test tỷ lệ chuyển đổi landing page: tính cỡ mẫu (power analysis), khoảng tin cậy 95% và kiểm định giả thuyết.",
+          "checkpoint_criteria": [
+            "Tính được cỡ mẫu tối thiểu theo MDE, alpha, power trước khi chạy thí nghiệm",
+            "Kiểm tra thiên lệch phân nhóm (SRM) và yếu tố mùa vụ trước khi diễn giải p-value",
+            "Trình bày khoảng tin cậy và giới hạn kết luận thay vì kết luận cảm tính"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Phân tích hồi quy đa biến & xử lý đa kiểm định (multiple testing) cho dữ liệu chiến dịch marketing kèm kiểm tra giả định mô hình.",
+          "checkpoint_criteria": [
+            "Kiểm tra đa cộng tuyến, phần dư và điều chỉnh p-value khi thử nhiều biến thể cùng lúc",
+            "Phân biệt ý nghĩa thống kê (statistical significance) với ý nghĩa kinh doanh (practical impact)",
+            "Nhận diện biến nhiễu (confounder) và thiên lệch chọn mẫu trong dữ liệu quan sát"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "tư duy phân tích",
+      "display_name_vi": "Tư duy phân tích & Định nghĩa KPI",
+      "skill_type": "concept_architecture",
+      "domain_tag": "data_analytics",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Phân rã bài toán kinh doanh thành cây chỉ số, đặt giả thuyết có thể kiểm chứng, đối soát dữ liệu và đề xuất hành động.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 12.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Lập cây chỉ số (Metric Tree) cho một sản phẩm thương mại điện tử và định nghĩa rõ công thức, grain, nguồn dữ liệu cho 5 KPI chính.",
+          "checkpoint_criteria": [
+            "Viết rõ công thức tử số, mẫu số, grain và điều kiện lọc của từng KPI",
+            "Phân biệt chỉ số dẫn dắt (leading) và chỉ số kết quả (lagging)",
+            "Đặt được câu hỏi phân tích đo lường được từ yêu cầu kinh doanh mơ hồ"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 10.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Thực hiện phân tích nguyên nhân gốc (Root Cause Analysis) khi tỷ lệ chuyển đổi giảm 15% bằng phương pháp MECE phân đoạn theo kênh/thiết bị/phễu.",
+          "checkpoint_criteria": [
+            "Kiểm tra chất lượng dữ liệu và thay đổi tracking trước khi kết luận do kinh doanh",
+            "Khoanh vùng nguyên nhân theo phân đoạn không trùng lặp/bỏ sót (MECE)",
+            "Đưa ra tối thiểu 2 giả thuyết cạnh tranh và bằng chứng bác bỏ/ủng hộ từng giả thuyết"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Soạn bản ghi nhớ phân tích điều hành (Executive Decision Memo) hòa giải xung đột định nghĩa doanh thu giữa Marketing và Tài chính kèm quy trình kiểm soát hồi quy.",
+          "checkpoint_criteria": [
+            "Lượng hóa tác động của từng lựa chọn quyết định kèm mức độ bất định rõ ràng",
+            "Thống nhất bảng từ điển KPI (Metric Dictionary) dùng chung giữa các phòng ban",
+            "Thiết lập cơ chế kiểm tra tự động ngăn lệch số liệu tái diễn"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "giao tiếp",
+      "display_name_vi": "Giao tiếp kỹ thuật & Stakeholder",
+      "skill_type": "soft_meta",
+      "domain_tag": "soft_skills",
+      "is_schedulable_in_tech_dag": false,
+      "description_vi": "Trình bày rõ ràng quyết định kỹ thuật, hợp đồng API, số liệu phân tích và thống nhất kỳ vọng với các bên liên quan.",
+      "effort_tiers": []
+    },
+    {
+      "canonical_name": "làm việc nhóm",
+      "display_name_vi": "Làm việc nhóm & Phối hợp liên phòng ban",
+      "skill_type": "soft_meta",
+      "domain_tag": "soft_skills",
+      "is_schedulable_in_tech_dag": false,
+      "description_vi": "Phối hợp qua code review, thống nhất contract giữa Backend/Frontend/QA/Data và xử lý bất đồng có căn cứ.",
+      "effort_tiers": []
+    },
+    {
+      "canonical_name": "giải quyết vấn đề",
+      "display_name_vi": "Giải quyết vấn đề & Xử lý sự cố",
+      "skill_type": "soft_meta",
+      "domain_tag": "soft_skills",
+      "is_schedulable_in_tech_dag": false,
+      "description_vi": "Khoanh vùng sự cố có hệ thống, tách giảm tác động tức thời khỏi sửa nguyên nhân gốc và thiết lập phòng ngừa.",
+      "effort_tiers": []
+    }
+  ],
+  "skill_aliases": [
+    {"alias_raw": "java 17", "canonical_name": "java", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "java17", "canonical_name": "java", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "core java", "canonical_name": "java", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "jdk", "canonical_name": "java", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "jvm", "canonical_name": "java", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "springboot", "canonical_name": "spring boot", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "spring-boot", "canonical_name": "spring boot", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "spring framework", "canonical_name": "spring boot", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "spring mvc", "canonical_name": "spring boot", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "spring data jpa", "canonical_name": "spring boot", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "restful api", "canonical_name": "rest api", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "restful", "canonical_name": "rest api", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "rest apis", "canonical_name": "rest api", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "web api", "canonical_name": "rest api", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "t-sql", "canonical_name": "sql", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "tsql", "canonical_name": "sql", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "pl/sql", "canonical_name": "sql", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "ansi sql", "canonical_name": "sql", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "rdbms", "canonical_name": "sql", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "github", "canonical_name": "git", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "git/github", "canonical_name": "git", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "gitlab", "canonical_name": "git", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "version control", "canonical_name": "git", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "dockerfile", "canonical_name": "docker", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "docker compose", "canonical_name": "docker", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "docker-compose", "canonical_name": "docker", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "containerization", "canonical_name": "docker", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "linux server", "canonical_name": "linux", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "ubuntu", "canonical_name": "linux", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "bash", "canonical_name": "linux", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "linux cli", "canonical_name": "linux", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "html5", "canonical_name": "html", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "semantic html", "canonical_name": "html", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "css3", "canonical_name": "css", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "flexbox", "canonical_name": "css", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "css grid", "canonical_name": "css", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "js", "canonical_name": "javascript", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "jscript", "canonical_name": "javascript", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "es6", "canonical_name": "javascript", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "es6+", "canonical_name": "javascript", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "ecmascript", "canonical_name": "javascript", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "react", "canonical_name": "reactjs", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "react.js", "canonical_name": "reactjs", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "react.js / reactjs", "canonical_name": "reactjs", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "react hooks", "canonical_name": "reactjs", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "redux toolkit", "canonical_name": "redux", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "rtk", "canonical_name": "redux", "source": "curated_v1", "is_ambiguous": true},
+    {"alias_raw": "react-redux", "canonical_name": "redux", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "ts", "canonical_name": "typescript", "source": "curated_v1", "is_ambiguous": true},
+    {"alias_raw": "tsx", "canonical_name": "typescript", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "ui/ux", "canonical_name": "thiết kế ui ux", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "ui ux", "canonical_name": "thiết kế ui ux", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "ux design", "canonical_name": "thiết kế ui ux", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "figma", "canonical_name": "thiết kế ui ux", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "python3", "canonical_name": "python", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "py", "canonical_name": "python", "source": "curated_v1", "is_ambiguous": true},
+    {"alias_raw": "python pandas", "canonical_name": "pandas", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "dataframe", "canonical_name": "pandas", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "ms excel", "canonical_name": "excel", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "microsoft excel", "canonical_name": "excel", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "pivot table", "canonical_name": "excel", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "power query", "canonical_name": "excel", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "powerbi", "canonical_name": "power bi", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "power-bi", "canonical_name": "power bi", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "pbi", "canonical_name": "power bi", "source": "curated_v1", "is_ambiguous": true},
+    {"alias_raw": "dax", "canonical_name": "power bi", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "tableau desktop", "canonical_name": "tableau", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "tableau public", "canonical_name": "tableau", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "statistics", "canonical_name": "thống kê", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "xác suất thống kê", "canonical_name": "thống kê", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "a/b testing", "canonical_name": "thống kê", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "analytical thinking", "canonical_name": "tư duy phân tích", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "kpi analysis", "canonical_name": "tư duy phân tích", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "data storytelling", "canonical_name": "tư duy phân tích", "source": "curated_v1", "is_ambiguous": false},
+    {"alias_raw": "communication", "canonical_name": "giao tiếp", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "teamwork", "canonical_name": "làm việc nhóm", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "problem solving", "canonical_name": "giải quyết vấn đề", "source": "legacy_alias", "is_ambiguous": false},
+    {"alias_raw": "xử lý vấn đề", "canonical_name": "giải quyết vấn đề", "source": "legacy_alias", "is_ambiguous": false}
+  ],
+  "skill_prerequisites": [
+    {
+      "skill": "javascript",
+      "target_step_level": 1,
+      "prereq_skill": "html",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "frontend_developer_react",
+      "rationale_vi": "Trên lộ trình Frontend, cần hiểu cấu trúc DOM HTML trước khi viết JavaScript thao tác giao diện web."
+    },
+    {
+      "skill": "javascript",
+      "target_step_level": 1,
+      "prereq_skill": "css",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "frontend_developer_react",
+      "rationale_vi": "Trên lộ trình Frontend, hiểu CSS cơ bản giúp thao tác trạng thái và class giao diện mạch lạc hơn."
+    },
+    {
+      "skill": "typescript",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "TypeScript là lớp mở rộng kiểu tĩnh trên nền JavaScript."
+    },
+    {
+      "skill": "typescript",
+      "target_step_level": 2,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Cần nắm vững bất đồng bộ và module ES6 trước khi áp dụng TypeScript trung cấp."
+    },
+    {
+      "skill": "reactjs",
+      "target_step_level": 1,
+      "prereq_skill": "html",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "JSX ánh xạ trực tiếp sang cấu trúc phần tử HTML và ngữ nghĩa accessibility."
+    },
+    {
+      "skill": "reactjs",
+      "target_step_level": 1,
+      "prereq_skill": "css",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Cần bố cục CSS cơ bản để xây dựng và trình bày các React component."
+    },
+    {
+      "skill": "reactjs",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Component, props và xử lý mảng trong React đòi hỏi nền tảng JavaScript ES6."
+    },
+    {
+      "skill": "reactjs",
+      "target_step_level": 2,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Custom hooks, cleanup effect và gọi API đòi hỏi nắm chắc closure & async JavaScript."
+    },
+    {
+      "skill": "reactjs",
+      "target_step_level": 3,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 3,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Tối ưu render và debug rò rỉ bộ nhớ React cần nền tảng JavaScript nâng cao."
+    },
+    {
+      "skill": "redux",
+      "target_step_level": 1,
+      "prereq_skill": "reactjs",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Phải hiểu state cục bộ và props trong React trước khi đưa state lên Redux store."
+    },
+    {
+      "skill": "redux",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Reducer thuần và cập nhật bất biến đòi hỏi hiểu tham chiếu và bất đồng bộ JS."
+    },
+    {
+      "skill": "redux",
+      "target_step_level": 2,
+      "prereq_skill": "reactjs",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Tích hợp async thunk/RTK Query cần kỹ năng React trung cấp với hooks."
+    },
+    {
+      "skill": "spring boot",
+      "target_step_level": 1,
+      "prereq_skill": "java",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Spring Boot dựa trực tiếp trên OOP, interface, annotation và exception của Java."
+    },
+    {
+      "skill": "spring boot",
+      "target_step_level": 2,
+      "prereq_skill": "java",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Làm việc với Spring Data JPA và Streams yêu cầu nền Java trung cấp."
+    },
+    {
+      "skill": "spring boot",
+      "target_step_level": 2,
+      "prereq_skill": "sql",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Thiết kế entity, migration và transaction trong Spring Boot cần hiểu SQL cơ bản."
+    },
+    {
+      "skill": "spring boot",
+      "target_step_level": 3,
+      "prereq_skill": "java",
+      "min_prereq_level": 3,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Tối ưu hiệu năng và đa luồng dịch vụ Spring Boot cần hiểu sâu JVM/concurrency."
+    },
+    {
+      "skill": "spring boot",
+      "target_step_level": 3,
+      "prereq_skill": "sql",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Xử lý N+1, khóa transaction và tối ưu pool kết nối cần SQL mức trung cấp."
+    },
+    {
+      "skill": "docker",
+      "target_step_level": 1,
+      "prereq_skill": "linux",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Container chạy trên nhân Linux; cần biết dòng lệnh, tiến trình, cổng và biến môi trường."
+    },
+    {
+      "skill": "docker",
+      "target_step_level": 1,
+      "prereq_skill": "git",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Quản lý Dockerfile và mã nguồn tái lập nên kết hợp cùng Git."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "java",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "backend_developer_java",
+      "rationale_vi": "Trên lộ trình Backend Java, cần nắm Java cơ bản trước khi cài đặt REST API phía máy chủ."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "spring boot",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "backend_developer_java",
+      "rationale_vi": "Xây dựng REST API có validation, phân trang và chuẩn lỗi cần nền Spring Boot cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "sql",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "backend_developer_java",
+      "rationale_vi": "Endpoint CRUD dữ liệu bền vững đòi hỏi hiểu truy vấn và ràng buộc SQL cơ bản."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 3,
+      "prereq_skill": "spring boot",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": "backend_developer_java",
+      "rationale_vi": "Idempotency, bảo mật và kiểm thử tích hợp API nâng cao cần Spring Boot mức 2."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 3,
+      "prereq_skill": "sql",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": "backend_developer_java",
+      "rationale_vi": "Đảm bảo tính nhất quán đơn hàng và chống trùng lặp khi retry cần SQL transaction mức 2."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 1,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "frontend_developer_react",
+      "rationale_vi": "Trên lộ trình Frontend React, cần JavaScript cơ bản để gọi và đọc phản hồi JSON từ REST API."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "javascript",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": "frontend_developer_react",
+      "rationale_vi": "Xử lý retry 429, AbortController và race condition đòi hỏi JavaScript bất đồng bộ mức 2."
+    },
+    {
+      "skill": "rest api",
+      "target_step_level": 2,
+      "prereq_skill": "reactjs",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": "frontend_developer_react",
+      "rationale_vi": "Đồng bộ dữ liệu API vào trạng thái loading/empty/error trên UI cần ReactJS cơ bản."
+    },
+    {
+      "skill": "pandas",
+      "target_step_level": 1,
+      "prereq_skill": "python",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Pandas chạy trên Python nên cần nắm cú pháp hàm, list/dict và đọc file cơ bản."
+    },
+    {
+      "skill": "pandas",
+      "target_step_level": 2,
+      "prereq_skill": "python",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Xây dựng pipeline Pandas có kiểm thử và tách module đòi hỏi kỹ năng Python mức 2."
+    },
+    {
+      "skill": "power bi",
+      "target_step_level": 1,
+      "prereq_skill": "excel",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu bảng tính và PivotTable trên Excel giúp tiếp cận Power BI nhanh hơn."
+    },
+    {
+      "skill": "power bi",
+      "target_step_level": 1,
+      "prereq_skill": "sql",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Cần hiểu bảng quan hệ, khóa join và grain dữ liệu để không làm sai số trên Power BI."
+    },
+    {
+      "skill": "power bi",
+      "target_step_level": 2,
+      "prereq_skill": "sql",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Mô hình Star Schema và đối soát số liệu DAX đòi hỏi năng lực truy vấn SQL trung cấp."
+    },
+    {
+      "skill": "power bi",
+      "target_step_level": 2,
+      "prereq_skill": "tư duy phân tích",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Định nghĩa KPI và cây chỉ số rõ giúp thiết kế measure DAX đúng mục tiêu kinh doanh."
+    },
+    {
+      "skill": "tableau",
+      "target_step_level": 1,
+      "prereq_skill": "sql",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu grain dữ liệu và lọc quan hệ giúp kiểm chứng biểu đồ Tableau chính xác."
+    },
+    {
+      "skill": "tableau",
+      "target_step_level": 1,
+      "prereq_skill": "excel",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Nền tảng bảng dữ liệu sạch từ Excel giúp thao tác Dimension/Measure trên Tableau mượt hơn."
+    },
+    {
+      "skill": "tư duy phân tích",
+      "target_step_level": 2,
+      "prereq_skill": "thống kê",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Phân tích nguyên nhân gốc cần hiểu phân phối, ngoại lai và tương quan cơ bản."
+    },
+    {
+      "skill": "tư duy phân tích",
+      "target_step_level": 2,
+      "prereq_skill": "sql",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Tự truy vấn kiểm chứng giả thuyết bằng SQL giúp phân tích khách quan."
+    },
+    {
+      "skill": "tư duy phân tích",
+      "target_step_level": 3,
+      "prereq_skill": "thống kê",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Đưa ra khuyến nghị chiến lược và kiểm định tác động cần thống kê mức kiểm định giả thuyết."
+    },
+    {
+      "skill": "tư duy phân tích",
+      "target_step_level": 3,
+      "prereq_skill": "sql",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Đối soát xung đột KPI nhiều nguồn yêu cầu kỹ năng SQL mức 2."
+    }
+  ]
+}

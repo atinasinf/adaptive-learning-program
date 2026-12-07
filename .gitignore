@@ -220,3 +220,11 @@ __marimo__/
 .streamlit/secrets.toml
 # Pycache
 __pycache__/
+
+# Remaster runtime databases & local caches
+storage/*.duckdb*
+storage/*.sqlite*
+storage/*.db*
+*.duckdb
+*.duckdb.wal
+.uv-cache/

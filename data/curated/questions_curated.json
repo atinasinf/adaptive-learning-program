@@ -1,0 +1,1158 @@
+{
+  "schema_version": "1.0",
+  "scope": "slice3",
+  "questions": [
+    {
+      "question_id": "backend_developer_java_q01",
+      "role_id": "backend_developer_java",
+      "skill": "java",
+      "q_type": "technical",
+      "level": 3,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Hai khách cùng đặt sản phẩm còn một đơn vị trong kho. Bạn thiết kế luồng Java để giữ giá tiền và trạng thái đơn nhất quán, xử lý lỗi và kiểm thử cạnh tranh thế nào?",
+      "context_scenario": "Dịch vụ Java nhận hai yêu cầu đặt cùng sản phẩm gần đồng thời khi tồn kho còn một; đơn hàng, giá tiền và trạng thái phải nhất quán.",
+      "good_answer_points": [
+        "Phân tách HTTP và nghiệp vụ; dùng BigDecimal cho tiền tệ và enum/state machine rõ ràng cho trạng thái đơn.",
+        "Xác định điều kiện validation, cơ chế khóa lạc quan/bi quan và ranh giới transaction/rollback.",
+        "Viết unit test quy tắc nghiệp vụ và concurrency/integration test mô phỏng hai luồng đặt đồng thời."
+      ],
+      "red_flags": [
+        "Dùng double hoặc float để tính toán giá tiền/chiết khấu gây sai số làm tròn.",
+        "Bắt catch (Exception e) {} rồi bỏ qua hoặc kiểm tra tồn kho trong bộ nhớ Java mà không đồng bộ ở tầng lưu trữ."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận diện được nguy cơ race condition gây âm kho và rủi ro sai số khi tính tiền tệ.",
+        "level_2_criteria": "Tách rõ tầng HTTP/nghiệp vụ, chọn BigDecimal + trạng thái rõ, mô tả được transaction và khóa đồng thời.",
+        "level_3_criteria": "Đạt mức 2, bổ sung chiến lược xử lý conflict (409/retry), không lộ lỗi nội bộ, và thiết kế concurrency test tái lập hai request song song."
+      },
+      "reference_answer": "Tôi tách lớp HTTP khỏi nghiệp vụ đơn hàng, dùng BigDecimal cho tiền tệ và enum cho trạng thái thay vì float/double. Tôi kiểm tra bất biến đầu vào, đặt ranh giới transaction và dùng khóa bi quan (SELECT FOR UPDATE) hoặc optimistic locking (@Version) ở tầng DB để chỉ một đơn trừ kho thành công, đơn còn lại nhận lỗi xung đột 409 rõ ràng. Tôi viết unit test nghiệp vụ và concurrency integration test dùng ExecutorService/CountDownLatch để xác nhận không bán quá tồn kho.",
+      "follow_ups": [
+        "Nếu chọn Optimistic Locking (@Version) thay vì Pessimistic Lock, bạn xử lý OptimisticLockException và trải nghiệm người dùng thế nào?",
+        "Tại sao dùng từ khóa synchronized trên method Java trong service chạy 3 pod Kubernetes vẫn có thể gây bán âm kho?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "backend_developer_java_q02",
+      "role_id": "backend_developer_java",
+      "skill": "spring boot",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Trong dịch vụ đơn hàng Spring Boot, bạn tách controller/service/repository và inject dependency thế nào? Khi request sai dữ liệu, bạn trả lỗi và kiểm thử luồng này ra sao?",
+      "context_scenario": "Endpoint tạo đơn Spring Boot nhận request thiếu số lượng và mã sản phẩm; nhóm muốn lỗi 400 rõ ràng mà không đưa stack trace ra client.",
+      "good_answer_points": [
+        "Phân tách controller (HTTP/DTO), service (nghiệp vụ/transaction), repository (truy cập dữ liệu).",
+        "Dùng constructor injection thay vì @Autowired trên field để đảm bảo bất biến và dễ unit test.",
+        "Validate DTO bằng @Valid + @RestControllerAdvice trả 400 chuẩn hóa và kiểm thử bằng MockMvc."
+      ],
+      "red_flags": [
+        "Viết thẳng logic nghiệp vụ và truy vấn repository trong Controller hoặc trả trực tiếp JPA Entity ra response.",
+        "Dùng field injection @Autowired tràn lan và trả nguyên stack trace Java về client khi request thiếu trường."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nêu được vai trò cơ bản của Controller, Service, Repository và cần kiểm tra dữ liệu đầu vào.",
+        "level_2_criteria": "Giải thích lợi ích constructor injection, dùng @Valid trên Request DTO và xử lý lỗi tập trung qua @RestControllerAdvice.",
+        "level_3_criteria": "Đạt mức 2, thiết kế response lỗi có cấu trúc (ProblemDetail/field errors), ẩn chi tiết nội bộ và viết MockMvc/unit test phủ cả request hợp lệ lẫn thiếu trường."
+      },
+      "reference_answer": "Controller chỉ lo nhận/validate DTO và ánh xạ HTTP; Service giữ nghiệp vụ và ranh giới transaction; Repository truy cập dữ liệu. Tôi dùng constructor injection để dependency bắt buộc luôn rõ ràng và dễ mock khi test. Tôi gắn Jakarta Validation (@NotNull, @Positive) trên DTO kết hợp @RestControllerAdvice trả 400 ProblemDetail liệt kê trường lỗi mà không lộ stack trace, kèm @WebMvcTest xác nhận cả payload hợp lệ và lỗi.",
+      "follow_ups": [
+        "Điều gì xảy ra nếu bạn lộ trực tiếp JPA Entity làm request/response ở Controller thay vì dùng DTO?",
+        "Khi nào bạn nên dùng @WebMvcTest thay vì @SpringBootTest cho kiểm thử validation endpoint?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "backend_developer_java_q03",
+      "role_id": "backend_developer_java",
+      "skill": "rest api",
+      "q_type": "technical",
+      "level": 3,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Thiết kế endpoint tạo đơn hàng REST: chọn HTTP method, mã phản hồi và cơ chế chống tạo đơn trùng khi client timeout rồi thử lại. Bạn kiểm thử hợp đồng API này như thế nào?",
+      "context_scenario": "Client gửi POST tạo đơn rồi timeout và thử lại; API cần phản hồi HTTP rõ ràng và tránh ghi đơn trùng theo hợp đồng đã thống nhất.",
+      "good_answer_points": [
+        "Dùng POST /orders trả 201 Created kèm Location/body cho tạo mới, 400/422 cho dữ liệu sai và 409 cho xung đột.",
+        "Thiết kế Idempotency-Key lưu kèm unique constraint để request thử lại trả kết quả nhất quán thay vì tạo đơn thứ hai.",
+        "Kiểm thử integration cho status code, JSON contract, payload lỗi và gửi lặp cùng Idempotency-Key."
+      ],
+      "red_flags": [
+        "Dùng GET để tạo đơn hoặc trả HTTP 200 kèm chuỗi lỗi trong body cho mọi thất bại.",
+        "Tin rằng chỉ chặn nút bấm ở phía Frontend là đủ để chống tạo đơn trùng khi mạng timeout."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Chọn đúng POST và phân biệt 201 với 400 khi tạo đơn hàng.",
+        "level_2_criteria": "Đề xuất được cơ chế Idempotency-Key chống ghi trùng khi retry và chuẩn hóa cấu trúc phản hồi lỗi.",
+        "level_3_criteria": "Đạt mức 2, xử lý trường hợp cùng Idempotency-Key nhưng khác payload (409/422), lưu trạng thái khóa nguyên tử ở DB và có contract/integration test cho retry."
+      },
+      "reference_answer": "Tôi dùng POST /orders trả 201 Created cùng header Location và mã đơn. Để chống tạo trùng khi client timeout và retry, API yêu cầu header Idempotency-Key gắn unique constraint ở DB: nếu key đã xử lý thành công với cùng fingerprint payload, trả lại kết quả cũ; nếu khác payload, trả 409 Conflict. Integration test kiểm tra 201, 400 validation, và gửi lặp 2 lần cùng Idempotency-Key chỉ sinh đúng 1 bản ghi đơn hàng.",
+      "follow_ups": [
+        "Nếu hai request trùng Idempotency-Key đến song song trong cùng 50ms trước khi request đầu ghi xong, bạn xử lý ra sao?",
+        "Bạn nên lưu bản ghi Idempotency-Key trong bao lâu và làm sao tránh bảng này phình to vô hạn?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "backend_developer_java_q04",
+      "role_id": "backend_developer_java",
+      "skill": "sql",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Hai request đồng thời trừ tồn kho cuối cùng và bước lưu đơn có thể lỗi. Bạn dùng SQL, ràng buộc và transaction nào; kiểm tra rollback và query plan ra sao?",
+      "context_scenario": "Hai request đồng thời trừ cùng một đơn vị tồn kho; bảng đơn và tồn kho phải đồng bộ nếu ghi dữ liệu thất bại giữa chừng.",
+      "good_answer_points": [
+        "Dùng PreparedStatement/query có tham số chống SQL Injection và ràng buộc CHECK (stock >= 0).",
+        "Gom bước trừ kho và tạo đơn trong 1 transaction nguyên tử, dùng UPDATE có điều kiện stock >= qty hoặc khóa hàng.",
+        "Kiểm tra EXPLAIN ANALYZE trước khi thêm index và test rollback khi bước thứ hai thất bại."
+      ],
+      "red_flags": [
+        "Ghép chuỗi trực tiếp tham số người dùng vào câu lệnh SQL.",
+        "Tách trừ kho và tạo đơn thành hai transaction rời hoặc thêm index lên mọi cột mà không xem execution plan."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Biết dùng truy vấn có tham số và bọc thao tác trừ kho + lưu đơn trong transaction.",
+        "level_2_criteria": "Kết hợp ràng buộc CHECK (stock >= 0) với cập nhật nguyên tử (UPDATE ... WHERE stock >= ?) hoặc FOR UPDATE để tránh âm kho.",
+        "level_3_criteria": "Đạt mức 2, mô tả cách kiểm thử rollback khi lỗi giữa chừng và đối chiếu EXPLAIN ANALYZE để tối ưu truy vấn có căn cứ."
+      },
+      "reference_answer": "Tôi đặt ràng buộc CHECK (stock >= 0) ở bảng tồn kho và dùng PreparedStatement cho mọi tham số. Trong một transaction duy nhất, tôi thực hiện UPDATE inventory SET stock = stock - ? WHERE product_id = ? AND stock >= ? (kiểm tra rows_affected == 1) rồi INSERT đơn hàng; nếu INSERT lỗi thì rollback toàn bộ transaction. Tôi kiểm tra EXPLAIN ANALYZE trên dữ liệu đại diện và viết integration test xác nhận rollback + 2 luồng cạnh tranh.",
+      "follow_ups": [
+        "So với SELECT FOR UPDATE, cách dùng UPDATE ... WHERE stock >= qty khác gì về nguy cơ deadlock?",
+        "Khi đọc EXPLAIN ANALYZE thấy Seq Scan trên bảng 200 dòng, bạn có nên tạo thêm index ngay không?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "backend_developer_java_q05",
+      "role_id": "backend_developer_java",
+      "skill": "git",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 2,
+      "time_minutes": 4,
+      "question_text": "Hai pull request cùng đổi contract tạo đơn và file migration nên conflict; CI báo integration test lỗi. Bạn tổ chức commit, resolve conflict và xác minh trước merge thế nào?",
+      "context_scenario": "Hai pull request cùng sửa contract tạo đơn và file migration; trước merge xuất hiện conflict và CI báo một integration test lỗi.",
+      "good_answer_points": [
+        "Kiểm tra lịch sử cả hai nhánh và sắp xếp lại số thứ tự migration tránh trùng version.",
+        "Resolve conflict từng hunk theo contract đã thống nhất, rà soát git diff tránh sót secret hoặc mất logic nhánh kia.",
+        "Chạy lại migration từ DB sạch + integration test local và CI xanh trước khi merge; biết dùng git revert nếu phát hành lỗi."
+      ],
+      "red_flags": [
+        "Chọn bừa 'Accept Current/Incoming' cho toàn bộ file hoặc chạy git push --force lên nhánh main dùng chung.",
+        "Sửa trực tiếp file migration đã từng chạy trên production thay vì tạo migration mới hoặc đánh lại version trước merge."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận ra cần đọc kỹ cả hai nhánh khi conflict và chạy lại test sau khi resolve.",
+        "level_2_criteria": "Xử lý xung đột đúng cả code contract lẫn version file migration, rà diff loại thay đổi thừa/secret trước khi push.",
+        "level_3_criteria": "Đạt mức 2, kiểm thử migration trên DB sạch, phối hợp owner PR kia xác nhận contract và nêu phương án rollback an toàn (git revert + forward-fix migration)."
+      },
+      "reference_answer": "Tôi kiểm tra diff của cả hai PR và thống nhất contract cuối với tác giả nhánh kia. Với file migration trùng số thứ tự, tôi đổi version migration của nhánh chưa merge để giữ tuyến tính sạch. Sau khi resolve từng hunk và rà soát diff không lọt secret, tôi chạy migration trên DB trắng và toàn bộ integration test cho đến khi CI xanh. Nếu sau merge phát sinh sự cố, tôi dùng git revert thay vì viết lại lịch sử nhánh chính.",
+      "follow_ups": [
+        "Tại sao sửa lại nội dung một file migration Flyway/Liquibase đã áp dụng lên staging/production lại gây lỗi checksum?",
+        "Trong tình huống nào bạn nên dùng git merge thay vì git rebase khi cập nhật nhánh PR đang có nhiều người cùng làm?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "backend_developer_java_q06",
+      "role_id": "backend_developer_java",
+      "skill": "giải quyết vấn đề",
+      "q_type": "scenario",
+      "level": 2,
+      "weight": 2,
+      "time_minutes": 4,
+      "question_text": "Sau triển khai, lỗi 5xx ở API tạo đơn tăng và có request đã ghi đơn trước khi lỗi. Bạn giảm ảnh hưởng, thu thập bằng chứng và kiểm tra bản sửa thế nào?",
+      "context_scenario": "Tỷ lệ 5xx của endpoint tạo đơn tăng sau triển khai, một số request đã ghi đơn trước khi lỗi; nhóm cần giảm ảnh hưởng rồi tìm nguyên nhân.",
+      "good_answer_points": [
+        "Ưu tiên giảm tác động tức thời (rollback release hoặc tắt feature flag) và thông báo rõ phạm vi ảnh hưởng.",
+        "Thu thập bằng chứng có đối chiếu (error log, trace ID, danh sách đơn ghi dở dang) để khoanh vùng nguyên nhân gốc.",
+        "Kiểm chứng bản sửa bằng test tái hiện lỗi, đối soát dữ liệu đơn bị ảnh hưởng và ghi hành động phòng ngừa."
+      ],
+      "red_flags": [
+        "Vừa thấy lỗi 5xx đã lao vào sửa nóng trên production mà không khoanh vùng hay kiểm tra ảnh hưởng dữ liệu đơn đã ghi.",
+        "Bỏ qua việc rà soát các đơn hàng đã ghi một phần trước khi trả 500, khiến khách bị trừ tiền hoặc tạo đơn lặp."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nêu được trình tự kiểm tra log và giảm tác động sự cố trước khi sửa sâu.",
+        "level_2_criteria": "Tách rõ bước giảm ảnh hưởng (rollback/feature toggle) với điều tra RCA qua log/metric và kiểm tra bản ghi đơn dở dang.",
+        "level_3_criteria": "Đạt mức 2, đưa ra quy trình đối soát đơn hàng lỗi, viết regression test tái hiện đúng bug và hành động phòng ngừa (canary/alert) có người phụ trách."
+      },
+      "reference_answer": "Trước tiên tôi kiểm tra mức độ tác động và thực hiện giảm ảnh hưởng nhanh bằng rollback bản phát hành hoặc tắt feature flag nếu tương thích DB. Song song, tôi thu thập log lỗi theo correlation ID, metric 5xx và truy vấn các đơn đã ghi nhưng trạng thái chưa hoàn tất để đối soát. Sau khi tái hiện được nguyên nhân gốc ở môi trường test, tôi sửa mã, bổ sung regression test và ghi post-mortem kèm hành động phòng ngừa có owner.",
+      "follow_ups": [
+        "Nếu bản phát hành vừa rồi có kèm migration đổi schema không tương thích ngược, bạn xử lý bước giảm ảnh hưởng thế nào?",
+        "Bạn đối soát các đơn hàng đã ghi vào DB trước khi API trả 500 bằng dữ liệu nào để tránh xử lý sót hoặc lặp?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "backend_developer_java_q07",
+      "role_id": "backend_developer_java",
+      "skill": "giao tiếp",
+      "q_type": "scenario",
+      "level": 2,
+      "weight": 1,
+      "time_minutes": 4,
+      "question_text": "Frontend hiểu lỗi 409 là 400, QA dùng contract cũ. Bạn dẫn dắt trao đổi để chốt phản hồi API, test và thông báo thay đổi trước phát hành ra sao?",
+      "context_scenario": "Frontend hiểu phản hồi lỗi 409 là 400 trong khi QA dùng contract cũ; bạn phải thống nhất request/response trước bản phát hành.",
+      "good_answer_points": [
+        "Đặt ví dụ payload request/response cụ thể để chỉ rõ khác biệt giữa 400 (dữ liệu sai) và 409 (xung đột trạng thái/tồn kho).",
+        "Thống nhất hợp đồng API, tiêu chí nghiệm thu và mốc thời gian cập nhật giữa Backend, Frontend và QA.",
+        "Lưu quyết định thành tài liệu OpenAPI/changelog kèm contract test để cả nhóm dùng chung một nguồn chuẩn."
+      ],
+      "red_flags": [
+        "Đổ lỗi cho Frontend hoặc QA tự đọc lại code backend mà không cung cấp đặc tả và ví dụ mẫu.",
+        "Tự ý đổi mã lỗi backend về 400 cho qua buổi họp mà không thảo luận tác động tới nghiệp vụ retry và theo dõi lỗi."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận diện được nguyên nhân hiểu lệch giữa các bên và chủ động trao đổi trực tiếp.",
+        "level_2_criteria": "Dùng ví dụ request/response cụ thể để thống nhất nghĩa từng mã lỗi và phân chia rõ việc cập nhật với FE/QA.",
+        "level_3_criteria": "Đạt mức 2, cập nhật nguồn sự thật duy nhất (OpenAPI/PR notes), chạy kiểm thử chung xác nhận hiểu đúng và thiết lập quy ước thông báo breaking change."
+      },
+      "reference_answer": "Tôi mời đại diện Frontend và QA trao đổi ngắn dựa trên hai ví dụ JSON cụ thể: 400 cho lỗi nhập liệu từ form và 409 cho xung đột tồn kho/trạng thái. Ba bên thống nhất schema lỗi, hành vi hiển thị UI và test case QA, sau đó tôi cập nhật đặc tả OpenAPI, gửi thông báo thay đổi trên kênh chung và chạy integration test xác nhận cả FE lẫn QA đều khớp trước ngày phát hành.",
+      "follow_ups": [
+        "Nếu Frontend đã sát giờ release và chưa kịp xử lý mã 409 riêng, bạn sẽ thương lượng phương án trung gian an toàn nào?",
+        "Bạn làm gì để những lần thay đổi API sau không lặp lại tình trạng QA vẫn chạy theo contract cũ?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "backend_developer_java_q08",
+      "role_id": "backend_developer_java",
+      "skill": "docker",
+      "q_type": "technical",
+      "level": 1,
+      "weight": 2,
+      "time_minutes": 5,
+      "question_text": "Dịch vụ Spring Boot chạy trên máy lập trình nhưng container không khởi động vì thiếu biến môi trường; image cần chia sẻ cho QA thử. Bạn viết Dockerfile, truyền cấu hình an toàn và kiểm tra lỗi thế nào?",
+      "context_scenario": "Dịch vụ Spring Boot chạy trên máy lập trình nhưng container không khởi động vì thiếu biến môi trường; image cần được chia sẻ để QA thử.",
+      "good_answer_points": [
+        "Viết Dockerfile sạch (multi-stage build JAR + JRE gọn), dùng .dockerignore và khai báo EXPOSE/ENTRYPOINT rõ.",
+        "Truyền cấu hình và secret lúc runtime (-e / --env-file / secret manager), tuyệt đối không COPY file secret vào image.",
+        "Chẩn đoán qua docker logs, exit code, port mapping và health endpoint; bàn giao cho QA tệp .env.example và lệnh chạy mẫu."
+      ],
+      "red_flags": [
+        "COPY thẳng file .env chứa mật khẩu DB hoặc hardcode ENV DB_PASSWORD ngay trong Dockerfile.",
+        "Chỉ thử chạy trên máy cá nhân mà không kiểm tra container exit code, docker logs hay cổng publish cho QA."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Phân biệt được image và container, biết xem docker logs để thấy lỗi thiếu biến môi trường.",
+        "level_2_criteria": "Thiết kế Dockerfile tối giản không chứa secret, truyền biến môi trường lúc chạy và xác minh cổng + healthcheck.",
+        "level_3_criteria": "Đạt mức 2, kiểm tra lớp image (docker history) bảo đảm không rò secret, dùng non-root user và bàn giao lệnh tái hiện + .env.example chuẩn cho QA."
+      },
+      "reference_answer": "Tôi dùng Dockerfile multi-stage build file JAR rồi copy sang base image JRE gọn nhẹ kèm .dockerignore loại trừ .env và thư mục build tạm. Mọi biến môi trường như DB_URL/DB_PASSWORD được truyền lúc docker run qua --env-file chứ không nhúng vào image. Khi container lỗi, tôi kiểm tra docker logs và exit code, xác nhận port mapping (-p) và gọi /actuator/health, sau đó gửi QA file .env.example đã ẩn secret cùng lệnh chạy tái lập.",
+      "follow_ups": [
+        "Vì sao xóa file secret ở bước RUN rm .env trong cùng Dockerfile vẫn chưa đảm bảo secret biến mất khỏi Docker image?",
+        "Container chạy lên nhưng QA gọi localhost:8080 bị connection refused — bạn kiểm tra 3 nguyên nhân nào trước tiên?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "backend_developer_java_q09",
+      "role_id": "backend_developer_java",
+      "skill": "làm việc nhóm",
+      "q_type": "scenario",
+      "level": 2,
+      "weight": 1,
+      "time_minutes": 5,
+      "question_text": "Frontend nhận API tạo đơn khác contract, QA viết test theo mẫu cũ và backend phải chốt thay đổi trong sprint. Bạn phân chia việc và xử lý bất đồng về mã lỗi/trường dữ liệu ra sao để tích hợp không bị chặn?",
+      "context_scenario": "Frontend nhận API tạo đơn khác contract, QA viết test theo mẫu cũ và backend phải chốt thay đổi trong sprint.",
+      "good_answer_points": [
+        "Làm rõ sai khác cụ thể giữa contract hiện tại và yêu cầu sản phẩm trên tinh thần giải quyết vấn đề, không đổ lỗi.",
+        "Phân công rõ đầu việc, owner và mốc hoàn thành cho Backend, Frontend, QA với phương án tương thích tạm thời nếu cần.",
+        "Nghiệm thu tích hợp trên cùng bộ fixture/contract test và lưu quyết định ngay trong PR/ticket."
+      ],
+      "red_flags": [
+        "Quy kết lỗi hoàn toàn cho một bộ phận hoặc tự ý merge code backend làm gãy toàn bộ nhánh tích hợp của Frontend và QA.",
+        "Chốt miệng trong cuộc họp mà không xác định người phụ trách cập nhật test và mốc thời gian tích hợp lại."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận diện được các bên liên quan và nhu cầu chốt lại một contract thống nhất thay vì làm rời rạc.",
+        "level_2_criteria": "Tổ chức đối chiếu ví dụ dữ liệu cụ thể, chia rõ trách nhiệm và thời hạn cập nhật cho từng nhóm.",
+        "level_3_criteria": "Đạt mức 2, đề xuất cơ chế tương thích ngược tạm thời để không chặn sprint, chạy integration test chung và ghi lại quyết định vào quy trình PR."
+      },
+      "reference_answer": "Tôi đối chiếu hai mẫu payload thực tế với Frontend và QA dựa trên tiêu chí sản phẩm, thống nhất giữ tương thích ngược tạm thời nếu cần để không chặn tiến độ sprint. Chúng tôi phân rõ owner và hạn cập nhật cho từng bên (backend cập nhật OpenAPI + endpoint, FE cập nhật parser, QA cập nhật fixture), chạy contract test chung trên staging và ghi lại quyết định ngay trong ticket.",
+      "follow_ups": [
+        "Nếu Frontend và Backend đều giữ quan điểm thiết kế trường JSON khác nhau, bạn dùng tiêu chí nào để phân xử khách quan?",
+        "Làm sao để phát hiện sớm lệch contract giữa Backend và Frontend trước khi bước vào cuối sprint?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "backend_developer_java_q10",
+      "role_id": "backend_developer_java",
+      "skill": "linux",
+      "q_type": "technical",
+      "level": 1,
+      "weight": 1,
+      "time_minutes": 5,
+      "question_text": "Dịch vụ Java trên máy thử nghiệm không mở cổng; process có vẻ đang chạy nhưng health endpoint trả lỗi. Bạn dùng lệnh Linux cơ bản nào để kiểm tra process, log và cổng trước khi chuyển cấp? Nêu điều không nên làm trên máy dùng chung.",
+      "context_scenario": "Dịch vụ Java trong môi trường thử nghiệm không mở cổng; process có vẻ đang chạy nhưng health endpoint trả lỗi.",
+      "good_answer_points": [
+        "Kiểm tra trạng thái service/process (ps/systemctl status), đọc log (journalctl/tail/grep) và cổng lắng nghe (ss -tulpn).",
+        "Kiểm tra tài nguyên cơ bản (df -h đầy đĩa, free -m) và gọi curl cục bộ tới health endpoint để cô lập lỗi mạng vs ứng dụng.",
+        "Tuân thủ an toàn trên máy dùng chung: không chmod 777, không kill -9 bừa bãi, không xóa log hay in secret ra terminal chung."
+      ],
+      "red_flags": [
+        "Chạy chmod -R 777 hoặc sudo rm log để thử khắc phục lỗi quyền trên máy dùng chung.",
+        "Khởi động lại toàn bộ máy chủ ngay lập tức mà chưa thu thập log lỗi và bằng chứng trạng thái process."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Biết dùng các lệnh cơ bản để kiểm tra process và đọc log ứng dụng trên Linux.",
+        "level_2_criteria": "Kết hợp kiểm tra process, cổng lắng nghe (ss), log (journalctl/tail) và curl cục bộ để khoanh vùng đúng nguyên nhân.",
+        "level_3_criteria": "Đạt mức 2, kiểm tra thêm đĩa/RAM, ghi lại timestamp và lệnh bằng chứng để bàn giao vận hành, đồng thời nêu rõ ranh giới thao tác cấm trên máy dùng chung."
+      },
+      "reference_answer": "Tôi kiểm tra process/service bằng ps aux | grep java hoặc systemctl status, xem log gần nhất qua journalctl -u <service> -n 100 hoặc tail/grep tìm exception. Tiếp theo tôi kiểm tra cổng lắng nghe bằng ss -tlnp, kiểm tra dung lượng đĩa df -h và thử curl -i http://127.0.0.1:<port>/actuator/health. Tôi ghi lại timestamp và log lỗi gửi đội vận hành nếu cần quyền root; tuyệt đối không chmod 777, không xóa log hay chạy lệnh phá hủy trên máy dùng chung.",
+      "follow_ups": [
+        "Nếu ss -tlnp cho thấy ứng dụng đang lắng nghe trên 127.0.0.1:8080 thay vì 0.0.0.0:8080, điều đó giải thích hiện tượng gì?",
+        "Khi ổ đĩa chứa thư mục log bị đầy 100%, hành vi ứng dụng Java và thao tác kiểm tra bạn cần làm là gì?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "backend_developer_java_q11",
+      "role_id": "backend_developer_java",
+      "skill": "java",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Tác vụ đối soát cuối ngày phải tổng hợp 200.000 bản ghi đơn hàng bằng Java; code hiện tại ném NullPointerException ngẫu nhiên và tốn RAM bất thường. Bạn cấu trúc xử lý với Streams, Optional và quản lý bộ nhớ ra sao?",
+      "context_scenario": "Batch job Java đọc 200.000 bản ghi đơn hàng từ DB/CSV có một số trường chiết khấu null; job thỉnh thoảng crash NPE và tăng heap mạnh.",
+      "good_answer_points": [
+        "Xử lý null tường minh bằng Optional/kiểm tra đầu vào và chuẩn hóa mô hình dữ liệu trước khi tổng hợp.",
+        "Tránh nạp toàn bộ 200.000 entity vào một List khổng lồ hoặc dùng parallelStream() bừa bãi gây tranh chấp tài nguyên.",
+        "Dùng phân trang/streaming theo batch kết hợp đo bộ nhớ và unit test các bản ghi có trường null/biên."
+      ],
+      "red_flags": [
+        "Dùng Optional.get() không kiểm tra hoặc gói toàn bộ vòng lặp trong try/catch (NullPointerException) để bỏ qua lỗi.",
+        "Chuyển sang .parallelStream() theo cảm tính mà không kiểm tra thread-safety của collector và mức tiêu thụ heap."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận diện được nguyên nhân NPE từ trường null và rủi ro nạp quá nhiều đối tượng vào heap.",
+        "level_2_criteria": "Sử dụng an toàn Optional/Objects.requireNonNull, tách DTO gọn và đọc/xử lý theo từng lô (chunk/stream).",
+        "level_3_criteria": "Đạt mức 2, giải thích rủi ro của parallelStream() với shared ForkJoinPool/side-effect, kiểm chứng bằng unit test dữ liệu null và đo heap trước/sau."
+      },
+      "reference_answer": "Tôi lọc và chuẩn hóa dữ liệu ngay ở ranh giới đọc: các trường tùy chọn như discount được gán mặc định BigDecimal.ZERO thay vì để null trôi vào phép tính, và không gọi Optional.get() trần. Để tránh phình heap, tôi đọc dữ liệu theo chunk/cursor (ví dụ 1.000 dòng mỗi lô) bằng DTO gọn thay vì tải 200.000 entity đầy đủ vào bộ nhớ, đồng thời chỉ cộng dồn kết quả theo nhóm và viết test cho bản ghi null/rỗng.",
+      "follow_ups": [
+        "Khi nào dùng Java Stream API trở nên kém hiệu quả hoặc khó debug hơn vòng lặp for truyền thống?",
+        "Tại sao dùng Optional làm kiểu trường (field) của Entity hoặc tham số hàm lại bị xem là anti-pattern trong Java?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "remaster_phase1a_curated"}
+    },
+    {
+      "question_id": "backend_developer_java_q12",
+      "role_id": "backend_developer_java",
+      "skill": "spring boot",
+      "q_type": "technical",
+      "level": 3,
+      "weight": 3,
+      "time_minutes": 5,
+      "question_text": "Endpoint GET /orders?page=0&size=50 trong Spring Boot mất 4 giây khi dữ liệu tăng, log SQL cho thấy hơn 50 câu SELECT lặp lại. Bạn chẩn đoán và khắc phục bài toán N+1 cùng cấu hình @Transactional thế nào?",
+      "context_scenario": "Endpoint liệt kê 50 đơn hàng kèm danh sách sản phẩm trong Spring Data JPA sinh ra 51 câu SELECT và làm chậm API lên 4 giây.",
+      "good_answer_points": [
+        "Nhận diện bài toán N+1 do lazy loading quan hệ OneToMany trong vòng lặp chuyển đổi Entity sang DTO.",
+        "Khắc phục đúng cách khi có phân trang: tách 2 truy vấn (lấy ID trang rồi JOIN FETCH/BatchSize) hoặc dùng DTO projection, tránh JOIN FETCH trực tiếp với Pageable gây phân trang trong RAM.",
+        "Đặt @Transactional(readOnly = true) cho luồng đọc và viết test đếm số lượng SQL thực thi."
+      ],
+      "red_flags": [
+        "Đổi toàn bộ quan hệ sang FetchType.EAGER để chữa cháy khiến mọi truy vấn khác kéo theo dữ liệu thừa.",
+        "Dùng JOIN FETCH trên collection kết hợp Pageable mà bỏ qua cảnh báo HHH90003004 (phân trang trên bộ nhớ)."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận diện được hiện tượng N+1 query từ log SQL khi truy cập collection lazy của mỗi đơn hàng.",
+        "level_2_criteria": "Đề xuất giải pháp JOIN FETCH, @EntityGraph, @BatchSize hoặc DTO projection kèm @Transactional(readOnly = true).",
+        "level_3_criteria": "Đạt mức 2, chỉ ra bẫy phân trang trong bộ nhớ khi JOIN FETCH collection với Pageable và đề xuất truy vấn 2 bước (ID page -> fetch details) kèm test kiểm chứng số query."
+      },
+      "reference_answer": "Nguyên nhân là N+1 query: truy vấn đầu lấy 50 Order rồi khi map sang DTO, truy cập order.getItems() (LAZY) kích hoạt thêm 50 câu SELECT. Vì endpoint có phân trang, tôi tránh JOIN FETCH trực tiếp collection với Pageable (dễ bị Hibernate phân trang trên RAM), mà dùng truy vấn 2 bước (lấy danh sách 50 order_id theo trang, sau đó fetch chi tiết bằng IN/EntityGraph hoặc @BatchSize) kết hợp @Transactional(readOnly = true) và kiểm chứng bằng log/test đếm số query.",
+      "follow_ups": [
+        "Cờ @Transactional(readOnly = true) mang lại lợi ích cụ thể gì cho Hibernate dirty checking và connection pool?",
+        "Nếu Open Session In View (spring.jpa.open-in-view) đang bật mặc định, nó che giấu rủi ro hiệu năng nào?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "remaster_phase1a_curated"}
+    },
+    {
+      "question_id": "frontend_developer_react_q01",
+      "role_id": "frontend_developer_react",
+      "skill": "html",
+      "q_type": "technical",
+      "level": 3,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Danh sách 500 sản phẩm có ảnh thiếu và phải dùng được bằng bàn phím. Bạn sẽ chọn cấu trúc HTML, nhãn và trạng thái rỗng/lỗi nào? Nêu cách kiểm tra với trình đọc màn hình và dữ liệu biên.",
+      "context_scenario": "Trang React liệt kê 500 sản phẩm, có ảnh thiếu, dữ liệu rỗng và người dùng điều hướng bằng bàn phím; bạn chịu trách nhiệm cấu trúc HTML.",
+      "good_answer_points": [
+        "Dùng cấu trúc ngữ nghĩa (<main>, <ul>/<li>, heading đúng bậc, <button>/<a> đúng mục đích) và alt phù hợp cho ảnh.",
+        "Thể hiện rõ trạng thái loading, empty, error bằng vùng thông báo aria-live không cướp focus đột ngột.",
+        "Kiểm tra thực tế bằng phím Tab/Enter/Space, screen reader cơ bản và ca thiếu ảnh/danh sách rỗng."
+      ],
+      "red_flags": [
+        "Dùng thẻ <div onClick=...> thay cho <button>/<a> khiến người dùng bàn phím không thể Tab và kích hoạt.",
+        "Bỏ trống thuộc tính alt hoặc nhét tên file/URL vào alt khi ảnh lỗi."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Chọn được thẻ HTML ngữ nghĩa cơ bản cho danh sách sản phẩm và gắn alt cho hình ảnh.",
+        "level_2_criteria": "Phân biệt đúng button vs link, đảm bảo điều hướng bàn phím mượt và thiết kế rõ các trạng thái loading/empty/error.",
+        "level_3_criteria": "Đạt mức 2, áp dụng aria-live/aria-busy đúng ngữ cảnh, xử lý fallback ảnh thiếu không vỡ DOM và kiểm thử thực tế với bàn phím + trình đọc màn hình."
+      },
+      "reference_answer": "Tôi dựng cấu trúc ngữ nghĩa bằng <main>, tiêu đề phân cấp rõ, danh sách <ul>/<li> và dùng <a> cho điều hướng chi tiết, <button> cho hành động thêm giỏ hàng. Ảnh sản phẩm có alt mô tả sản phẩm và fallback gọn khi lỗi tải ảnh. Các trạng thái loading, rỗng và lỗi được đặt trong vùng aria-live='polite'. Tôi kiểm tra bằng điều hướng bàn phím hoàn toàn, kiểm tra cây accessibility/screen reader và test giao diện với mảng rỗng/thiếu ảnh.",
+      "follow_ups": [
+        "Khi nào thuộc tính alt của ảnh nên để chuỗi rỗng alt='' thay vì mô tả chi tiết?",
+        "Nếu trang tải thêm kết quả sau khi bấm lọc, làm thế nào để người dùng screen reader biết danh sách đã thay đổi mà không bị mất vị trí focus?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "frontend_developer_react_q02",
+      "role_id": "frontend_developer_react",
+      "skill": "css",
+      "q_type": "technical",
+      "level": 3,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Thẻ sản phẩm tràn ở màn hình 320 px khi tên dài và focus khó thấy. Bạn sẽ tổ chức CSS grid/flex, breakpoint, xử lý ảnh và focus ra sao? Kiểm tra ở các độ rộng nào?",
+      "context_scenario": "Danh sách sản phẩm phải dùng được từ màn hình 320 px đến desktop; tên sản phẩm dài, ảnh không đồng nhất và trạng thái focus phải nhìn thấy.",
+      "good_answer_points": [
+        "Dùng CSS Grid auto-fill/minmax linh hoạt (min(100%, ...)) và min-width: 0 để chống tràn ngang ở 320px.",
+        "Xử lý chữ dài (overflow-wrap / line-clamp), cố định khung ảnh bằng aspect-ratio + object-fit và hiện rõ :focus-visible.",
+        "Kiểm tra ở các mốc 320px, 375px, 768px, 1280px, zoom 200% và dữ liệu biên (tên rất dài/rỗng)."
+      ],
+      "red_flags": [
+        "Đặt outline: none trên nút/thẻ để đẹp hơn mà không có kiểu thay thế :focus-visible.",
+        "Gán chiều rộng cố định bằng pixel (như width: 360px) gây thanh cuộn ngang trên màn hình 320px."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Biết dùng Flexbox/Grid và media query để điều chỉnh số cột theo màn hình.",
+        "level_2_criteria": "Xử lý được tràn chữ dài, cố định tỷ lệ ảnh bằng aspect-ratio/object-fit và thiết lập trạng thái :focus-visible rõ tương phản.",
+        "level_3_criteria": "Đạt mức 2, hiểu bẫy minmax(300px, 1fr)/min-width: 0 ở 320px, kiểm tra ở nhiều độ rộng + zoom 200% và loại bỏ nhảy bố cục (CLS)."
+      },
+      "reference_answer": "Tôi xây dựng lưới responsive với CSS Grid dùng repeat(auto-fill, minmax(min(100%, 240px), 1fr)) và đặt min-width: 0 trên phần tử con để không tràn ở 320px. Tên dài dùng overflow-wrap: anywhere hoặc line-clamp có tooltip/trang chi tiết; ảnh cố định khung bằng aspect-ratio và object-fit: cover để không nhảy bố cục. Trạng thái tương tác dùng :focus-visible đủ tương phản. Tôi kiểm thử ở 320px, 768px, 1440px và phóng to 200%.",
+      "follow_ups": [
+        "Vì sao một flex/grid item chứa chuỗi dài không có khoảng trắng vẫn làm phình cột vượt 320px dù đã đặt overflow: hidden?",
+        "Sự khác biệt giữa :focus và :focus-visible khi thiết kế trải nghiệm cho cả người dùng chuột lẫn bàn phím là gì?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "frontend_developer_react_q03",
+      "role_id": "frontend_developer_react",
+      "skill": "javascript",
+      "q_type": "technical",
+      "level": 3,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Người dùng đổi bộ lọc liên tiếp, response cũ tới sau và đôi khi API trả 500 hoặc thiếu giá. Bạn xử lý request, state và dữ liệu lỗi thế nào để danh sách không hiển thị kết quả sai?",
+      "context_scenario": "Người dùng đổi bộ lọc hai lần liên tiếp; API trả lời lần đầu sau lần thứ hai, đôi lúc trả HTTP 500 hoặc dữ liệu thiếu trường giá.",
+      "good_answer_points": [
+        "Kiểm tra response.ok tường minh vì fetch() không reject Promise với HTTP 4xx/5xx.",
+        "Dùng AbortController (hoặc request sequence token) hủy/bỏ qua response cũ để tránh race condition ghi đè kết quả mới.",
+        "Validate shape từng item trước khi render và viết test mô phỏng response đảo thứ tự, 500 và thiếu trường."
+      ],
+      "red_flags": [
+        "Tin rằng khối catch() của fetch() tự bắt được HTTP 500 mà không kiểm tra response.ok.",
+        "Không hủy hoặc kiểm tra thứ tự request khiến phản hồi chậm của bộ lọc trước ghi đè lên bộ lọc hiện tại."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Biết kiểm tra lỗi mạng/HTTP status và hiển thị trạng thái loading/error riêng.",
+        "level_2_criteria": "Dùng AbortController hoặc cờ request mới nhất để chặn race condition và xử lý item thiếu giá an toàn.",
+        "level_3_criteria": "Đạt mức 2, phân biệt AbortError với lỗi mạng thật, validate schema ở ranh giới API và viết test kiểm chứng thứ tự phản hồi đảo ngược."
+      },
+      "reference_answer": "Tôi tách hàm gọi API kiểm tra if (!response.ok) throw lỗi rõ ràng, sau đó validate từng sản phẩm (gắn fallback hiển thị 'Liên hệ' nếu thiếu price thay vì NaN). Mỗi lần đổi bộ lọc, tôi hủy request trước bằng AbortController.abort() và bỏ qua AbortError trong catch, đồng thời đối chiếu requestId để chắc chắn response cũ không ghi đè state mới. Unit test mô phỏng promise giải quyết đảo thứ tự, 500 và payload thiếu trường.",
+      "follow_ups": [
+        "Nếu người dùng gõ ô tìm kiếm rất nhanh (10 ký tự trong 1 giây), bạn kết hợp debounce với AbortController thế nào?",
+        "Khi catch bắt được AbortError do chính ta hủy request cũ, điều gì sai nếu code vẫn setError('Có lỗi xảy ra')?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "frontend_developer_react_q04",
+      "role_id": "frontend_developer_react",
+      "skill": "reactjs",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Sau khi sắp xếp 500 sản phẩm, state của thẻ bị gắn sang sản phẩm khác. Bạn chia component, đặt state và key thế nào; sẽ viết test gì để bắt lỗi này?",
+      "context_scenario": "Danh sách 500 sản phẩm có lọc và sắp xếp; một sản phẩm thay đổi vị trí sau cập nhật và giao diện phải giữ đúng state của từng thẻ.",
+      "good_answer_points": [
+        "Xác định ngay nguyên nhân phổ biến là dùng array index (hoặc Math.random()) làm React key khi danh sách thay đổi thứ tự.",
+        "Dùng key duy nhất, ổn định từ product.id và cân nhắc nâng state cần giữ bền vững lên cha nếu thẻ có thể bị lọc ẩn.",
+        "Viết test với React Testing Library thao tác đánh dấu/nhập liệu trên sản phẩm A, sắp xếp lại và kiểm tra state vẫn đi theo sản phẩm A."
+      ],
+      "red_flags": [
+        "Đề xuất dùng Math.random() hoặc crypto.randomUUID() ngay trong render làm key, làm React unmount/remount toàn bộ 500 thẻ mỗi lần render.",
+        "Không giải thích được mối liên hệ giữa Reconciliation theo key và việc giữ local state của component."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Chỉ ra lỗi dùng index làm key khi render mảng bị sắp xếp lại.",
+        "level_2_criteria": "Đổi sang key ổn định theo ID dữ liệu, phân định rõ nơi đặt state giữa danh sách và thẻ con.",
+        "level_3_criteria": "Đạt mức 2, phân tích trường hợp thẻ bị ẩn bởi bộ lọc rồi hiện lại (lifting state) và viết test tái hiện đúng thao tác sort/filter."
+      },
+      "reference_answer": "Lỗi state nhảy sang sản phẩm khác xảy ra khi dùng index mảng làm key vì React tái sử dụng instance component theo vị trí. Tôi đổi sang key={product.id} duy nhất và ổn định; nếu state như 'đã chọn so sánh' cần giữ nguyên cả khi bộ lọc tạm ẩn sản phẩm đó, tôi nâng state lên component cha lưu theo Map/Set ID. Tôi viết test RTL tương tác trên thẻ cụ thể, kích hoạt sort/filter và xác nhận state đi đúng theo sản phẩm.",
+      "follow_ups": [
+        "Nếu backend trả về một danh sách có 2 item vô tình trùng product.id, React sẽ hành xử thế nào?",
+        "Khi nào dùng index làm key vẫn có thể chấp nhận được?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "frontend_developer_react_q05",
+      "role_id": "frontend_developer_react",
+      "skill": "redux",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 2,
+      "time_minutes": 4,
+      "question_text": "Bộ lọc được dùng ở hai khu vực và request có trạng thái tải/lỗi. Trường hợp nào cần Redux Toolkit, trường hợp nào chỉ cần state cục bộ? Nêu slice, selector và phép thử cụ thể.",
+      "context_scenario": "Bộ lọc sản phẩm được dùng ở danh sách và thanh điều hướng; nhóm đang cân nhắc Redux Toolkit so với state cục bộ khi API có trạng thái tải và lỗi.",
+      "good_answer_points": [
+        "Phân tách hợp lý: state chỉ một form/modal dùng để cục bộ; state chia sẻ nhiều nhánh cây hoặc cần đồng bộ/cache mới đưa vào Redux/URL.",
+        "Tổ chức feature slice (createSlice), luồng bất đồng bộ (createAsyncThunk/RTK Query) với pending/fulfilled/rejected và memoized selector.",
+        "Viết unit test trực tiếp cho pure reducer, selector và trạng thái lỗi/tải của thunk."
+      ],
+      "red_flags": [
+        "Đưa cả giá trị gõ từng ký tự của mọi input hoặc trạng thái đóng/mở tooltip vào Redux global store.",
+        "Mutate trực tiếp object state bên ngoài Immer hoặc không xử lý nhánh rejected của async request."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Phân biệt cơ bản giữa state cục bộ và state dùng chung toàn ứng dụng.",
+        "level_2_criteria": "Thiết kế slice, action, selector theo feature với RTK và quản lý đầy đủ trạng thái pending/fulfilled/rejected.",
+        "level_3_criteria": "Đạt mức 2, cân nhắc cả URL query params cho bộ lọc chia sẻ được, tránh re-render thừa bằng selector chuẩn và viết unit test reducer/selector."
+      },
+      "reference_answer": "State chỉ thuộc một component (như trạng thái mở dropdown) nên giữ cục bộ; nếu bộ lọc cần chia sẻ giữa Header và trang danh sách (và lưu được link chia sẻ thì nên cân nhắc URL search params hoặc Redux store). Với Redux Toolkit, tôi tạo productsFilterSlice + createAsyncThunk/RTK Query quản lý rõ pending/fulfilled/rejected và dùng createSelector tránh tính lại không cần thiết. Unit test kiểm tra chuyển trạng thái reducer và kết quả selector.",
+      "follow_ups": [
+        "Nếu một selector trả về mảng mới qua .filter() mỗi lần store thay đổi bất kỳ field nào, hậu quả hiệu năng là gì và sửa ra sao?",
+        "Khi nào bạn nên dùng RTK Query thay vì tự viết createAsyncThunk + reducer lưu loading/error thủ công?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "frontend_developer_react_q06",
+      "role_id": "frontend_developer_react",
+      "skill": "làm việc nhóm",
+      "q_type": "scenario",
+      "level": 2,
+      "weight": 1,
+      "time_minutes": 4,
+      "question_text": "API sản phẩm đổi tên trường giữa sprint khi phần frontend đang review. Bạn sẽ chia trách nhiệm, xử lý bất đồng với backend/QA và lưu quyết định để kịp nghiệm thu như thế nào?",
+      "context_scenario": "Frontend, thiết kế và backend cùng sửa trang sản phẩm trong một sprint; response API đổi tên trường khi pull request giao diện đang chờ review.",
+      "good_answer_points": [
+        "Làm rõ phạm vi ảnh hưởng ngay khi phát hiện đổi tên trường thay vì âm thầm tự vá ở giao diện.",
+        "Thống nhất nhanh với Backend & QA về adapter/tương thích ngược tạm thời, phân công cập nhật mock/test và mốc kiểm tra chung.",
+        "Ghi chú rõ quyết định trong PR và cập nhật shared schema/type để cả nhóm không bị lệch tiếp."
+      ],
+      "red_flags": [
+        "Merge PR Frontend với tên trường cũ rồi để lên staging mới phát hiện vỡ giao diện.",
+        "Nhận hết thành tích hoặc trách nhiệm mơ hồ mà không nêu rõ hành động phối hợp cụ thể của bản thân."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Chủ động báo cho Backend và QA khi thấy trường API thay đổi trong lúc review PR.",
+        "level_2_criteria": "Đề xuất cách phối hợp cụ thể (adapter tạm/đồng bộ mock, chia việc có hạn) để không làm tắc buổi nghiệm thu.",
+        "level_3_criteria": "Đạt mức 2, thiết lập kiểm tra chung trên cùng fixture, lưu quyết định trong PR và đề xuất cơ chế đồng bộ type/contract cho sprint sau."
+      },
+      "reference_answer": "Tôi lập tức ping Backend và QA trong luồng PR, chỉ rõ tên trường cũ/mới ảnh hưởng những component nào. Nếu Backend chưa thể giữ song song cả hai trường, tôi tách một adapter ánh xạ duy nhất ở tầng API client, cập nhật type và mock test tương ứng, còn QA cập nhật test case staging theo lịch thống nhất. Sau khi kiểm thử tích hợp cùng nhau, tôi ghi quyết định vào PR và đề xuất sinh TypeScript type từ OpenAPI.",
+      "follow_ups": [
+        "Nếu Designer cũng yêu cầu thêm thay đổi giao diện nhỏ ngay lúc đó, bạn xử lý phạm vi PR hiện tại như thế nào?",
+        "Bạn đánh giá thế nào về việc tách tầng mapper/adapter API ở Frontend để giảm số file phải sửa khi đổi tên trường?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "frontend_developer_react_q07",
+      "role_id": "frontend_developer_react",
+      "skill": "giao tiếp",
+      "q_type": "scenario",
+      "level": 2,
+      "weight": 1,
+      "time_minutes": 4,
+      "question_text": "Designer muốn cả thẻ sản phẩm bấm được nhưng QA phát hiện không dùng được bằng bàn phím. Bạn trao đổi với hai bên và xác nhận tiêu chí chấp nhận ra sao? Nêu bản thử sẽ dùng.",
+      "context_scenario": "Thiết kế yêu cầu thẻ sản phẩm bấm được, QA báo điều hướng bàn phím không hoạt động; bạn cần thống nhất lại tiêu chí chấp nhận với designer và QA.",
+      "good_answer_points": [
+        "Giải thích rõ mâu thuẫn kỹ thuật bằng ngôn ngữ không quá hàn lâm (vì sao bọc toàn bộ thẻ có nút phụ bên trong làm hỏng bàn phím/screen reader).",
+        "Đề xuất giải pháp vừa đạt mục tiêu thẩm mỹ của Designer vừa đạt accessibility của QA (pseudo-element stretched link trên tiêu đề <a>).",
+        "Demo nhanh prototype/Storybook cho hai bên bấm thử bằng chuột và phím Tab rồi cập nhật tiêu chí nghiệm thu."
+      ],
+      "red_flags": [
+        "Bỏ qua cảnh báo accessibility của QA vì cho rằng ít người dùng bàn phím.",
+        "Từ chối thẳng yêu cầu của Designer mà không đưa ra giải pháp kỹ thuật thay thế."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Hiểu mục tiêu của cả Designer lẫn QA và chủ động ngồi lại trao đổi.",
+        "level_2_criteria": "Trình bày giải pháp dung hòa bằng ví dụ trực quan/prototype để hai bên thấy cả vùng bấm lớn lẫn bàn phím đều hoạt động.",
+        "level_3_criteria": "Đạt mức 2, thống nhất tiêu chí nghiệm thu đo được (Tab order, focus ring, click target) và ghi vào checklist UI dùng chung."
+      },
+      "reference_answer": "Tôi giải thích ngắn gọn với Designer rằng bọc cả thẻ chứa nút 'Thêm giỏ' vào một thẻ <a> hoặc <div onClick> gây lồng phần tử tương tác và chặn bàn phím. Tôi đề xuất giải pháp stretched-link (đặt <a> ở tiêu đề sản phẩm và mở rộng vùng bấm phủ thẻ qua CSS ::after, giữ nút phụ nổi lên bằng z-index), demo nhanh trên bản thử để Designer kiểm tra trải nghiệm bấm chuột và QA kiểm tra Tab/Enter, rồi chốt lại tiêu chí chấp nhận trên ticket.",
+      "follow_ups": [
+        "Giải pháp stretched-link có nhược điểm nhỏ nào khi người dùng muốn bôi đen copy tên sản phẩm không, và bạn có báo trước cho Designer không?",
+        "Bạn ghi tiêu chí chấp nhận accessibility thế nào để QA có thể tự kiểm tra nhanh trong 2 phút?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "frontend_developer_react_q08",
+      "role_id": "frontend_developer_react",
+      "skill": "git",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 2,
+      "time_minutes": 5,
+      "question_text": "Hai nhánh cùng sửa component sản phẩm và hợp đồng API; khi merge có conflict, CI báo test danh sách thất bại. Bạn xử lý conflict, kiểm tra diff và đưa thay đổi lên pull request ra sao để không mất logic của nhánh kia?",
+      "context_scenario": "Hai nhánh cùng sửa component sản phẩm và hợp đồng API; khi merge có conflict, CI báo test danh sách thất bại.",
+      "good_answer_points": [
+        "Đọc kỹ commit của cả hai nhánh trước khi resolve để hiểu mục đích từng thay đổi.",
+        "Hợp nhất đúng logic cả hai phía, chạy lại unit/component test và kiểm tra git diff để tránh lọt mã thừa hoặc xóa mất nhánh kia.",
+        "Ghi chú vùng conflict đã giải quyết trong PR, nhờ tác giả nhánh kia review và nắm cách git revert an toàn nếu lỗi sau merge."
+      ],
+      "red_flags": [
+        "Bấm 'Accept Mine' đè toàn bộ component làm mất tính năng vừa merge của đồng đội.",
+        "Tắt hoặc xóa test danh sách đang đỏ trên CI để PR có thể merge kịp giờ."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Biết mở file conflict xem cả hai phiên bản và chạy lại test sau khi sửa.",
+        "level_2_criteria": "Bảo toàn logic hai nhánh theo contract thống nhất, rà lại toàn bộ git diff và đảm bảo CI pass thực chất.",
+        "level_3_criteria": "Đạt mức 2, chia commit mạch lạc, mời tác giả nhánh kia đối chiếu vùng conflict trong PR và biết dùng git revert nếu phát sinh regression."
+      },
+      "reference_answer": "Tôi xem git log/diff của nhánh kia để nắm ý định thay đổi component và contract API, không chọn một phía máy móc. Sau khi resolve từng vùng conflict, tôi chạy kiểm tra TypeScript (tsc), lint và bộ test danh sách sản phẩm, rà lại toàn bộ diff để bảo đảm không mất logic hay lọt biến môi trường. Trong mô tả PR, tôi ghi rõ vùng conflict đã ghép và tag đồng đội xác nhận trước khi merge.",
+      "follow_ups": [
+        "Sau khi resolve conflict trên nhánh cá nhân, công cụ hoặc lệnh Git nào giúp bạn xem lại riêng những chỗ mình vừa ghép?",
+        "Nếu file lock (package-lock.json/pnpm-lock.yaml) cũng bị conflict, bạn xử lý thế nào thay vì sửa tay từng dòng?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "frontend_developer_react_q09",
+      "role_id": "frontend_developer_react",
+      "skill": "rest api",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 2,
+      "time_minutes": 5,
+      "question_text": "Trang sản phẩm gọi GET /products, đôi khi nhận 429, 500 hoặc item thiếu giá; người dùng có thể đổi bộ lọc trong lúc tải. Bạn xử lý status, dữ liệu và request cũ thế nào? Nêu trạng thái giao diện và test cho từng trường hợp.",
+      "context_scenario": "Trang sản phẩm gọi GET /products, đôi khi nhận 429, 500 hoặc item thiếu giá; người dùng có thể đổi bộ lọc trong lúc tải.",
+      "good_answer_points": [
+        "Phân biệt 200 hợp lệ, 429 (tôn trọng Retry-After / backoff có giới hạn số lần), 500 (báo lỗi thân thiện + nút thử lại).",
+        "Validate shape item ở client, hủy request cũ bằng AbortController khi đổi bộ lọc và tách rõ UI loading/empty/error.",
+        "Viết mock test (MSW/fetch mock) phủ đủ 200, 429, 500, item thiếu giá và phản hồi đảo thứ tự."
+      ],
+      "red_flags": [
+        "Retry vô hạn ngay lập tức trong vòng lặp khi gặp 429 hoặc 500 khiến backend càng quá tải.",
+        "Hiển thị nguyên chuỗi lỗi kỹ thuật hoặc 'NaN đ' lên thẻ sản phẩm khi API thiếu trường price."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận diện cần xử lý khác nhau giữa 200, 429, 500 và kiểm tra dữ liệu thiếu trước khi hiển thị.",
+        "level_2_criteria": "Tôn trọng Retry-After/backoff có trần cho 429, hủy request cũ khi đổi bộ lọc và tách đủ trạng thái giao diện.",
+        "level_3_criteria": "Đạt mức 2, tránh vòng lặp retry vô hạn, có fallback hiển thị sạch cho item thiếu giá và viết test mock đầy đủ 5 tình huống."
+      },
+      "reference_answer": "Tôi kiểm tra response.ok và nhánh riêng cho mã 429: đọc header Retry-After hoặc dùng exponential backoff tối đa 2 lần; với 500 tôi báo lỗi rõ ràng kèm nút 'Thử lại'. Mọi item được parse qua hàm chuẩn hóa để item thiếu price không gây crash hay hiện NaN. Khi người dùng đổi bộ lọc, AbortController hủy request cũ ngay. Tôi kiểm thử bằng MSW mô phỏng 200, 429, 500, payload thiếu trường và response trả đảo thứ tự.",
+      "follow_ups": [
+        "Vì sao nên thêm jitter (độ lệch ngẫu nhiên) vào thời gian chờ exponential backoff khi nhiều client cùng dính 429?",
+        "Nếu GET /products trả 200 nhưng mảng items rỗng, bạn phân biệt hiển thị thế nào so với trường hợp lỗi 500?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "frontend_developer_react_q10",
+      "role_id": "frontend_developer_react",
+      "skill": "typescript",
+      "q_type": "technical",
+      "level": 1,
+      "weight": 2,
+      "time_minutes": 5,
+      "question_text": "Payload sản phẩm có id/name bắt buộc nhưng price có thể null; một item test thiếu cả id. Bạn khai báo type và kiểm tra dữ liệu ở ranh giới API thế nào để thẻ sản phẩm không lỗi hoặc hiển thị giá sai?",
+      "context_scenario": "Payload sản phẩm từ API có id/name bắt buộc nhưng price có thể null; một item kiểm thử bị thiếu cả id.",
+      "good_answer_points": [
+        "Khai báo type rõ ràng (`price: number | null`) và dùng `unknown` cho dữ liệu JSON thô thay vì `any`.",
+        "Hiểu TypeScript chỉ kiểm tra lúc biên dịch nên phải viết runtime type guard (hoặc Zod/validator) lọc/báo lỗi item thiếu `id` ở ranh giới API.",
+        "Kiểm thử cả kiểm tra kiểu (compile) lẫn runtime test cho item hợp lệ, `price: null` và item thiếu `id`."
+      ],
+      "red_flags": [
+        "Ép kiểu `response.json() as Product[]` và tin rằng TypeScript sẽ chặn item thiếu `id` lúc chạy.",
+        "Dùng `any` hoặc toán tử `!` (`product.price!.toLocaleString()`) làm ứng dụng crash runtime khi `price` là `null`."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Khai báo được interface với `price: number | null` và tránh dùng `any`.",
+        "level_2_criteria": "Phân biệt rõ compile-time type với runtime validation; viết được type guard kiểm tra `id`/`name` trước khi đưa vào UI.",
+        "level_3_criteria": "Đạt mức 2, xử lý sạch item lỗi (log cảnh báo + bỏ qua hoặc hiển thị trạng thái lỗi rõ) và viết test cho cả `price: null` lẫn thiếu `id`."
+      },
+      "reference_answer": "Tôi khai báo `interface Product { id: string; name: string; price: number | null; }` và nhận dữ liệu JSON thô dưới kiểu `unknown`. Vì TypeScript bị xóa khi biên dịch, tôi viết type guard `isValidProduct(raw: unknown)` kiểm tra `id` và `name` là chuỗi không rỗng, còn `price` là số hợp lệ hoặc `null`; item thiếu `id` bị loại kèm log cảnh báo. Ở UI, tôi narrow `price !== null` trước khi định dạng tiền tệ và viết unit test đủ 3 ca dữ liệu.",
+      "follow_ups": [
+        "Sự khác biệt cốt lõi giữa `unknown` và `any` khi nhận dữ liệu từ `JSON.parse` hoặc API ngoài là gì?",
+        "Nếu `price` có giá trị `0` (miễn phí), điều kiện `if (product.price)` sẽ gây ra lỗi hiển thị gì?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "frontend_developer_react_q11",
+      "role_id": "frontend_developer_react",
+      "skill": "thiết kế ui ux",
+      "q_type": "scenario",
+      "level": 1,
+      "weight": 1,
+      "time_minutes": 5,
+      "question_text": "Trên màn hình 320 px, bộ lọc che sản phẩm; QA báo nút áp dụng khó dùng bằng bàn phím và trạng thái rỗng thiếu hướng dẫn. Bạn kiểm tra luồng tìm sản phẩm và đề xuất điều chỉnh đầu tiên nào? Bạn xác nhận với người dùng/QA ra sao?",
+      "context_scenario": "Trên màn hình 320 px, bộ lọc che sản phẩm; QA báo nút áp dụng khó dùng bằng bàn phím và trạng thái rỗng thiếu hướng dẫn.",
+      "good_answer_points": [
+        "Xác định 3 điểm nghẽn khả dụng: bộ lọc chiếm hết viewport 320px, thiếu hỗ trợ bàn phím/focus và trạng thái rỗng cụt lủn.",
+        "Đề xuất đóng gói bộ lọc thành nút mở drawer/panel gọn có nút Áp dụng & Đóng cố định, trả focus đúng vị trí và thêm nút 'Xóa bộ lọc' ở trạng thái rỗng.",
+        "Thử nghiệm lại cùng QA/người dùng theo tác vụ cụ thể trên màn hình 320px và bàn phím."
+      ],
+      "red_flags": [
+        "Chỉ thu nhỏ cỡ chữ xuống 9px để cố nhồi toàn bộ bộ lọc lên màn hình 320px gây khó đọc và khó bấm.",
+        "Thiết kế lại hoàn toàn giao diện theo sở thích cá nhân mà không kiểm thử lại tác vụ tìm sản phẩm với QA."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận diện đủ 3 vấn đề khả dụng: che nội dung ở 320px, khó dùng bàn phím và trạng thái rỗng thiếu hướng đi tiếp.",
+        "level_2_criteria": "Đề xuất bố cục drawer/collapsible filter hợp lý, vùng bấm đủ lớn, nhãn rõ và nút xóa bộ lọc ở empty state.",
+        "level_3_criteria": "Đạt mức 2, chú ý thứ tự focus/phím Esc đóng bộ lọc và xác nhận bằng bài thử tác vụ cụ thể cùng QA trên 320px."
+      },
+      "reference_answer": "Tôi tự đi qua tác vụ 'lọc theo giá rồi tìm 1 sản phẩm' ở 320px bằng cả chạm và bàn phím. Đề xuất ưu tiên là gom bộ lọc vào nút 'Bộ lọc (số đang chọn)' mở thành drawer cuộn được với nút 'Áp dụng' luôn thấy ở chân drawer, hỗ trợ phím Tab/Esc trả focus về nút mở. Với trạng thái rỗng, tôi thêm giải thích ngắn và nút 'Đặt lại bộ lọc'. Sau đó tôi test prototype cùng QA theo đúng tác vụ trên.",
+      "follow_ups": [
+        "Khi người dùng đã chọn 3 bộ lọc rồi đóng drawer trên mobile, làm sao họ biết danh sách đang bị lọc mà không cần mở lại drawer?",
+        "Kích thước tối thiểu của vùng bấm (touch target) trên màn hình di động nên là bao nhiêu để tránh bấm nhầm?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_01_software.json upgraded"}
+    },
+    {
+      "question_id": "frontend_developer_react_q12",
+      "role_id": "frontend_developer_react",
+      "skill": "reactjs",
+      "q_type": "technical",
+      "level": 3,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Trang quản trị React bị giật mỗi khi gõ vào ô tìm kiếm; code dùng nhiều useEffect để đồng bộ state danh sách đã lọc và thiếu dependency trong một effect gọi API. Bạn chuẩn đoán và tái cấu trúc ra sao?",
+      "context_scenario": "Component React dùng useEffect để tính danh sách filteredItems từ items + query và chứa effect gọi API bị cảnh báo exhaustive-deps.",
+      "good_answer_points": [
+        "Loại bỏ useEffect và state thừa cho dữ liệu dẫn xuất (`filteredItems` nên tính trực tiếp trong render, chỉ bọc `useMemo` khi đo thấy tốn CPU).",
+        "Không tắt cảnh báo `exhaustive-deps`; sửa đúng dependency + hàm cleanup (`AbortController`/cờ ignore) để tránh stale closure.",
+        "Dùng React DevTools Profiler đo thời gian commit trước và sau tối ưu; tách input hoặc dùng `useDeferredValue` nếu danh sách lớn."
+      ],
+      "red_flags": [
+        "Thêm `// eslint-disable-next-line react-hooks/exhaustive-deps` để giấu cảnh báo stale closure.",
+        "Bọc `useMemo`/`useCallback` lên mọi dòng code mà không loại bỏ vòng lặp `useEffect -> setState` thừa."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận ra việc dùng useEffect để đồng bộ state dẫn xuất gây thêm vòng render thừa.",
+        "level_2_criteria": "Chuyển `filteredItems` sang tính toán trực tiếp trong render và sửa đúng dependency array + cleanup của effect gọi API.",
+        "level_3_criteria": "Đạt mức 2, sử dụng React Profiler đo điểm nghẽn thực tế và đề xuất cô lập state input hoặc `useDeferredValue`/virtualization cho danh sách lớn."
+      },
+      "reference_answer": "Tôi xóa state `filteredItems` và `useEffect` đồng bộ thừa vì đó là dữ liệu dẫn xuất: tính thẳng trong render (kèm `useMemo` nếu danh sách lớn sau khi đo bằng React Profiler). Với effect gọi API, tôi tuyệt đối không disable `exhaustive-deps` mà đưa đủ dependency và thêm hàm cleanup hủy request cũ tránh stale closure. Nếu gõ tìm kiếm vẫn chậm do render danh sách dài, tôi dùng `useDeferredValue` hoặc virtualization.",
+      "follow_ups": [
+        "Tại sao dùng `useEffect` để tính `filteredItems` không chỉ gây render thừa mà còn tạo ra một khung hình hiển thị dữ liệu cũ?",
+        "Khi nào `useMemo` thực sự giúp cải thiện hiệu năng và khi nào nó chỉ làm code phức tạp thêm?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "remaster_phase1a_curated"}
+    },
+    {
+      "question_id": "data_analyst_q01",
+      "role_id": "data_analyst",
+      "skill": "sql",
+      "q_type": "technical",
+      "level": 3,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Báo cáo doanh thu theo chiến dịch bị tăng gấp đôi sau khi join orders với campaign_events. Bạn xác định grain/khóa join, xử lý quan hệ nhiều dòng và đối soát kết quả như thế nào?",
+      "context_scenario": "Bảng orders có một dòng mỗi đơn, campaign_events có nhiều dòng mỗi đơn; sau join, doanh thu chiến dịch tăng gấp đôi so với nguồn.",
+      "good_answer_points": [
+        "Kiểm tra grain và cardinality (1-nhiều) bằng COUNT(*) vs COUNT(DISTINCT order_id) trên từng bảng trước khi join.",
+        "Xử lý fan-out bằng CTE tổng hợp/khử trùng campaign_events (chọn quy tắc attribution rõ như first-touch/last-touch bằng ROW_NUMBER) trước khi join với orders.",
+        "Đối soát tổng doanh thu và số đơn trước/sau join, kiểm tra cả đơn không có campaign_event (LEFT JOIN) và khóa NULL."
+      ],
+      "red_flags": [
+        "Dùng SELECT DISTINCT hoặc chia đôi doanh thu một cách máy móc để ép số khớp mà không sửa quan hệ 1-nhiều.",
+        "Dùng INNER JOIN âm thầm làm rơi các đơn hàng không gắn sự kiện chiến dịch khiến tổng doanh thu toàn công ty bị hụt."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận ra lỗi nhân dòng (fan-out) do một đơn hàng khớp nhiều dòng trong campaign_events.",
+        "level_2_criteria": "Kiểm tra cardinality và dùng CTE pre-aggregate hoặc ROW_NUMBER() đưa campaign_events về grain 1 dòng/đơn trước khi join.",
+        "level_3_criteria": "Đạt mức 2, làm rõ quy tắc phân bổ chiến dịch (attribution), giữ đơn không gắn chiến dịch bằng LEFT JOIN và đối soát tổng doanh thu khớp 100% bảng orders gốc."
+      },
+      "reference_answer": "Tôi kiểm tra grain từng bảng bằng so sánh COUNT(*) và COUNT(DISTINCT order_id) để xác nhận quan hệ 1-nhiều gây nhân dòng. Sau đó tôi thống nhất quy tắc ghi nhận chiến dịch (ví dụ last-touch trước thời điểm đặt đơn), viết CTE dùng ROW_NUMBER() PARTITION BY order_id để đưa campaign_events về đúng 1 dòng mỗi đơn trước khi LEFT JOIN với orders. Cuối cùng tôi đối soát SUM(revenue) và COUNT(order_id) khớp hoàn toàn bảng orders gốc.",
+      "follow_ups": [
+        "Tại sao dùng SUM(DISTINCT order_amount) để sửa lỗi nhân dòng lại là một cái bẫy cực kỳ nguy hiểm?",
+        "Nếu một đơn hàng hợp lệ thuộc nhiều chiến dịch (multi-touch attribution), bạn phân bổ doanh thu thế nào để tổng toàn công ty không vượt 100%?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_02_data_ai.json upgraded"}
+    },
+    {
+      "question_id": "data_analyst_q02",
+      "role_id": "data_analyst",
+      "skill": "power bi",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Dashboard Power BI về chiến dịch thay đổi tổng doanh thu bất thường khi lọc ngày. Bạn mô hình hóa fact/dimension, lựa chọn measure/calculated column và xác minh filter context ra sao?",
+      "context_scenario": "Dashboard chiến dịch đổi tổng doanh thu khi lọc ngày dù bảng nguồn chưa đổi; nhóm cần phân biệt ngày đặt hàng và ngày sự kiện.",
+      "good_answer_points": [
+        "Thiết kế Star Schema chuẩn với DimDate riêng nối 1-nhiều một chiều tới Fact; dùng 1 quan hệ active (order_date) và quan hệ inactive cho event_date kích hoạt qua USERELATIONSHIP khi cần.",
+        "Phân biệt Measure (tính động theo filter context, dùng cho tỷ lệ/tổng) với Calculated Column (tính theo dòng, lưu trong RAM).",
+        "Kiểm tra hướng lọc quan hệ (tránh bi-directional bừa bãi) và đối chiếu số liệu theo từng slicer ngày với truy vấn SQL gốc."
+      ],
+      "red_flags": [
+        "Bật lọc hai chiều (bi-directional cross-filtering) trên mọi quan hệ hoặc nối trực tiếp hai bảng Fact với nhau gây mơ hồ đường lọc.",
+        "Tạo Calculated Column cho tỷ lệ chuyển đổi (Conversion Rate) rồi lấy trung bình cột đó trên visual."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận diện được sai khác do nối nhầm cột ngày hoặc hướng lọc giữa bảng ngày và bảng dữ liệu.",
+        "level_2_criteria": "Xây dựng Star Schema với DimDate, phân biệt đúng Measure vs Calculated Column và xử lý hai cột ngày rõ ràng (USERELATIONSHIP/role-playing).",
+        "level_3_criteria": "Đạt mức 2, giải thích rủi ro của lọc hai chiều/nhiều-nhiều và đối soát kết quả trên nhiều tổ hợp slicer với truy vấn SQL gốc."
+      },
+      "reference_answer": "Tôi chuẩn hóa mô hình về Star Schema với một bảng DimDate duy nhất nối 1-nhiều một chiều sang bảng Fact: đặt quan hệ active theo order_date và quan hệ inactive cho event_date (gọi qua CALCULATE(..., USERELATIONSHIP(...)) cho các measure theo ngày sự kiện), tránh lọc hai chiều. Mọi tổng và tỷ lệ được viết bằng Measure chịu filter context đúng chuẩn thay vì Calculated Column. Cuối cùng tôi đối chiếu kết quả trên từng mức lọc ngày với SQL nguồn.",
+      "follow_ups": [
+        "Nếu bảng Fact có một số đơn hàng bị thiếu (blank) khóa ngày hoặc khóa chiến dịch, điều gì sẽ xuất hiện trên slicer/visual Power BI?",
+        "Sự khác nhau giữa SUM(Fact[Revenue]) và SUMX(Fact, Fact[Qty] * Fact[Price]) về cách tính và mức dùng tài nguyên là gì?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_02_data_ai.json upgraded"}
+    },
+    {
+      "question_id": "data_analyst_q03",
+      "role_id": "data_analyst",
+      "skill": "tư duy phân tích",
+      "q_type": "scenario",
+      "level": 3,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Báo cáo tuần và dashboard có hai định nghĩa conversion khác nhau, cuộc họp marketing diễn ra ngày mai. Bạn xác minh khác biệt, trao đổi với owner và quyết định trình bày chỉ số nào thế nào?",
+      "context_scenario": "Báo cáo tuần và dashboard dùng hai định nghĩa conversion khác nhau; marketing cần công bố một chỉ số trước cuộc họp ngày mai.",
+      "good_answer_points": [
+        "Tách công thức từng bên thành tử số, mẫu số (session vs unique user), grain, cửa sổ thời gian và điều kiện lọc (đơn hủy/bot).",
+        "Truy ngược truy vấn/pipeline của cả hai báo cáo để lượng hóa chính xác phần chênh lệch đến từ đâu.",
+        "Thống nhất chỉ số chính với owner trước cuộc họp, trình bày rõ bảng cầu nối (bridge) hai con số và cập nhật Metric Dictionary + kiểm tra hồi quy."
+      ],
+      "red_flags": [
+        "Chọn bừa con số cao hơn để làm đẹp báo cáo cuộc họp marketing mà không giải thích phần chênh lệch.",
+        "Báo cáo cả hai con số cạnh nhau dưới cùng một tên 'Conversion Rate' khiến lãnh đạo hiểu sai."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Kiểm tra công thức tử số/mẫu số và nguồn dữ liệu của cả hai báo cáo để tìm chỗ khác nhau.",
+        "level_2_criteria": "Lượng hóa từng nguyên nhân lệch (lọc bot, đơn hủy, user vs session) và thống nhất định nghĩa với owner trước giờ họp.",
+        "level_3_criteria": "Đạt mức 2, chuẩn bị bảng cầu nối minh bạch cho cuộc họp, chuẩn hóa từ điển KPI dùng chung và đề xuất test tự động ngăn lệch định nghĩa tái diễn."
+      },
+      "reference_answer": "Tôi đối chiếu công thức tử số, mẫu số, grain (theo phiên hay theo người dùng duy nhất), múi giờ và quy tắc lọc bot/đơn hoàn của cả hai nguồn, sau đó chạy truy vấn đối soát tách riêng từng khoản chênh lệch. Trước cuộc họp, tôi làm việc với owner chỉ số để chốt một định nghĩa chuẩn khớp mục tiêu quyết định của marketing, gắn nhãn rõ trên slide kèm chú thích ngắn phần chênh với báo cáo cũ, rồi đưa vào từ điển KPI chung.",
+      "follow_ups": [
+        "Nếu phát hiện dashboard đúng nhưng báo cáo tuần cũ đã dùng sai suốt 3 tháng qua, bạn truyền đạt điều chỉnh lịch sử số liệu thế nào?",
+        "Khi xây Metric Dictionary cho công ty, 4 trường thông tin bắt buộc nào phải có cho mỗi KPI?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_02_data_ai.json upgraded"}
+    },
+    {
+      "question_id": "data_analyst_q04",
+      "role_id": "data_analyst",
+      "skill": "python",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 2,
+      "time_minutes": 4,
+      "question_text": "Hai tệp CSV chiến dịch có định dạng ngày khác nhau, cột khách hàng chứa null và có dòng trùng. Bạn tổ chức script Python thành hàm/module, kiểm tra schema, xử lý lỗi và kiểm thử tái lập ra sao?",
+      "context_scenario": "Hai tệp CSV chiến dịch có kiểu ngày khác nhau, cột khách hàng có null và dữ liệu trùng; script Python phải chạy lại với kết quả đối soát được.",
+      "good_answer_points": [
+        "Tách rõ hàm đọc, kiểm tra schema, chuẩn hóa ngày/khử trùng và tổng hợp thay vì viết script tuyến tính dài.",
+        "Xác thực tên cột bắt buộc, parse ngày tường minh (không đoán bừa ngày/tháng), tách và ghi log dòng lỗi (quarantine) thay vì dropna() âm thầm.",
+        "Viết unit test pytest trên fixture nhỏ chứa đủ ca bẩn (lệch định dạng ngày, null, trùng) và đối soát tổng số dòng vào/ra."
+      ],
+      "red_flags": [
+        "Gọi `dropna()` trên toàn bộ bảng ngay đầu script làm mất cả những đơn hợp lệ chỉ thiếu cột phụ.",
+        "Dùng suy đoán ngày tự động không rõ định dạng (nhầm lẫn dd/mm/yyyy với mm/dd/yyyy) mà không kiểm tra."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận diện cần kiểm tra cột, định dạng ngày, null và trùng trước khi phân tích.",
+        "level_2_criteria": "Chia code thành hàm rõ trách nhiệm, parse ngày tường minh, ghi log/tách dòng lỗi và kiểm soát tổng số dòng đối soát.",
+        "level_3_criteria": "Đạt mức 2, thiết kế pipeline có thể chạy lại idempotent, viết unit test pytest cho các ca dữ liệu biên và kiểm tra thời gian/bộ nhớ trên mẫu đại diện."
+      },
+      "reference_answer": "Tôi tách script thành các hàm thuần túy: `load_csv`, `validate_schema`, `normalize_dates`, `deduplicate_records` và `summarize`. Với ngày khác định dạng, tôi áp dụng parser theo định dạng tường minh của từng nguồn (tránh đảo ngày/tháng) và đẩy các bản ghi thiếu `customer_id` hoặc lỗi parse vào file quarantine kèm báo cáo đếm dòng thay vì âm thầm xóa. Tôi viết bộ pytest trên fixture nhỏ và kiểm chứng tổng dòng sạch + dòng lỗi bằng đúng tổng dòng nguồn.",
+      "follow_ups": [
+        "Nếu tệp nguồn có ngày '03/04/2026', bạn dựa vào dấu hiệu dữ liệu nào để kiểm chứng đó là ngày 3 tháng 4 hay ngày 4 tháng 3?",
+        "Tại sao nên lưu bản ghi bị loại vào tệp quarantine thay vì chỉ ghi dòng log số lượng bị xóa?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_02_data_ai.json upgraded"}
+    },
+    {
+      "question_id": "data_analyst_q05",
+      "role_id": "data_analyst",
+      "skill": "excel",
+      "q_type": "technical",
+      "level": 3,
+      "weight": 2,
+      "time_minutes": 4,
+      "question_text": "Bảng Excel xuất từ CRM có dòng trùng, ngày dạng text và doanh thu âm do hoàn tiền. Bạn làm sạch, chọn PivotTable/Power Query và đối soát số liệu thế nào để người khác kiểm tra lại được?",
+      "context_scenario": "Bảng Excel xuất từ CRM có dòng trùng, ngày dạng text và doanh thu âm do hoàn tiền; cần lập pivot theo chiến dịch có thể tái kiểm tra.",
+      "good_answer_points": [
+        "Giữ nguyên sheet dữ liệu thô read-only; dùng Power Query (hoặc bảng biến đổi có công thức rõ) để chuẩn hóa ngày theo locale và khử trùng có quy tắc.",
+        "Xử lý minh bạch doanh thu âm (tách cột Gross Revenue vs Refund/Net Revenue thay vì xóa dòng hoàn tiền).",
+        "Dựng PivotTable theo đúng grain kèm sheet đối soát (check sum) so sánh tổng trước/sau làm sạch và ghi rõ giả định."
+      ],
+      "red_flags": [
+        "Sửa tay trực tiếp trên dữ liệu thô rồi xóa luôn các dòng doanh thu âm khiến báo cáo mất dấu vết hoàn tiền.",
+        "Dùng công thức tham chiếu ô cứng (như A2:A500) khiến khi thêm dữ liệu mới Pivot/tổng bị thiếu dòng âm thầm."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Biết giữ bản dữ liệu gốc, chuẩn hóa ngày dạng text và dựng PivotTable cơ bản.",
+        "level_2_criteria": "Dùng Excel Table/Power Query khử trùng có căn cứ, tách bạch doanh thu gộp và hoàn tiền, kiểm tra tổng đối soát.",
+        "level_3_criteria": "Đạt mức 2, thiết kế luồng refresh tái lập được trong Power Query, có ô kiểm toán tự động (Control Check = 0) và tài liệu hóa giả định bộ lọc."
+      },
+      "reference_answer": "Tôi giữ nguyên bản xuất CRM ở sheet Raw không chỉnh sửa tay, sau đó đưa qua Power Query để ép kiểu ngày theo locale nguồn, khử dòng trùng theo khóa giao dịch và giữ lại dòng hoàn tiền kèm cờ phân loại Gross/Refund để tính cả Gross lẫn Net Revenue. Từ bảng sạch, tôi dựng PivotTable theo chiến dịch và tạo bảng Control Check đối chiếu tổng trước/sau khử trùng, tổng hoàn tiền và số dòng để bất kỳ ai cũng kiểm tra lại được.",
+      "follow_ups": [
+        "Khi xuất dữ liệu CRM tháng mới có thêm 5.000 dòng, Power Query giúp bạn tiết kiệm rủi ro nào so với dùng Remove Duplicates thủ công?",
+        "Nếu một ngày dạng text bị dính khoảng trắng ẩn hoặc định dạng MM/DD/YYYY trên máy dùng DD/MM/YYYY, bạn xử lý trong Excel/Power Query thế nào?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_02_data_ai.json upgraded"}
+    },
+    {
+      "question_id": "data_analyst_q06",
+      "role_id": "data_analyst",
+      "skill": "giải quyết vấn đề",
+      "q_type": "scenario",
+      "level": 2,
+      "weight": 2,
+      "time_minutes": 4,
+      "question_text": "Marketing và tài chính bất đồng về doanh thu vì một bên loại đơn hoàn tiền, bên kia không. Bạn thu thập bằng chứng, kiểm tra giả thuyết và thống nhất cách sửa báo cáo ra sao?",
+      "context_scenario": "Marketing và tài chính bất đồng về doanh thu chiến dịch vì một nhóm tính đơn đã hoàn; bạn phải khoanh vùng nguyên nhân trước khi sửa dashboard.",
+      "good_answer_points": [
+        "Kiểm tra bằng chứng dữ liệu cụ thể (mẫu đơn hoàn tiền, chênh lệch theo ngày ghi nhận đơn vs ngày hoàn tiền) trước khi sửa báo cáo.",
+        "Phân tích mục đích sử dụng của hai phòng ban (Marketing đánh giá nhu cầu/chuyển đổi ban đầu vs Tài chính ghi nhận doanh thu thực thu).",
+        "Đề xuất hiển thị tách bạch Gross Booking và Net Revenue có định nghĩa chuẩn, được cả hai owner xác nhận."
+      ],
+      "red_flags": [
+        "Đứng về phía một phòng ban theo cấp bậc mà không kiểm tra chênh lệch dữ liệu hoàn tiền thực tế.",
+        "Sửa âm thầm công thức trên dashboard làm lệch chuỗi số liệu lịch sử mà không thông báo cho người dùng báo cáo."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận diện được bất đồng đến từ quy tắc tính đơn hoàn tiền và cần đối chiếu dữ liệu mẫu.",
+        "level_2_criteria": "Lượng hóa phần chênh do đơn hoàn tiền, hiểu nhu cầu báo cáo khác nhau của hai phòng ban và đề xuất tách hai chỉ số rõ tên.",
+        "level_3_criteria": "Đạt mức 2, kiểm tra thêm lệch thời điểm ghi nhận hoàn tiền (cutoff date), xin xác nhận cả hai owner và ghi chú phiên bản thay đổi trên dashboard."
+      },
+      "reference_answer": "Tôi đối soát trên dữ liệu giao dịch để lượng hóa chính xác phần chênh lệch từ đơn hoàn tiền (và kiểm tra xem có lệch ngày đặt vs ngày hoàn không). Thay vì ép hai phòng ban dùng một con số mơ hồ, tôi trao đổi với cả Marketing và Tài chính để thống nhất hiển thị rõ hai chỉ số riêng tên: Gross Order Value (đo hiệu quả thu hút) và Net Revenue (đã trừ hoàn tiền, khớp sổ tài chính), kèm nhãn định nghĩa ngay trên dashboard.",
+      "follow_ups": [
+        "Nếu một đơn đặt trong tháng 1 nhưng bị hoàn tiền sang tháng 2, báo cáo tháng 1 sẽ thay đổi ra sao theo hai cách hạch toán khác nhau?",
+        "Khi sửa công thức dashboard, bạn thông báo thay đổi thế nào để lãnh đạo không nhầm rằng doanh thu đột ngột tụt?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_02_data_ai.json upgraded"}
+    },
+    {
+      "question_id": "data_analyst_q07",
+      "role_id": "data_analyst",
+      "skill": "thống kê",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 2,
+      "time_minutes": 5,
+      "question_text": "Hai biến thể landing page có tỷ lệ chuyển đổi quan sát 4,8% và 5,2%; số phiên và thời gian chạy chưa được cung cấp, chiến dịch có thể trùng mùa vụ. Bạn hỏi thêm dữ liệu gì và phân tích thế nào trước khi kết luận B tốt hơn A?",
+      "context_scenario": "Hai biến thể landing page có tỷ lệ chuyển đổi quan sát 4,8% và 5,2%; số phiên và thời gian chạy chưa được cung cấp, chiến dịch có thể trùng mùa vụ.",
+      "good_answer_points": [
+        "Yêu cầu cỡ mẫu (số user/session mỗi nhánh), thời gian chạy (đủ chu kỳ tuần chưa), đơn vị ngẫu nhiên hóa và định nghĩa conversion.",
+        "Kiểm tra Sample Ratio Mismatch (SRM), biến động theo ngày/mùa vụ và chọn phép kiểm định phù hợp (two-proportion z-test / chi-square) kèm khoảng tin cậy 95%.",
+        "Không tuyên bố B thắng khi chưa đủ cỡ mẫu hoặc có nhiễu phân bổ; trình bày mức bất định và bước tiếp theo."
+      ],
+      "red_flags": [
+        "Kết luận ngay B tốt hơn A 8,3% tương đối chỉ từ hai tỷ lệ 4,8% và 5,2% mà không biết cỡ mẫu.",
+        "Dừng thí nghiệm ngay ngày đầu tiên thấy p-value < 0.05 (peeking problem) dù chưa đủ chu kỳ tuần."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận ra mức chênh 0,4 điểm phần trăm chưa đủ kết luận nếu thiếu cỡ mẫu và thời gian chạy.",
+        "level_2_criteria": "Hỏi đủ dữ kiện về phân bổ ngẫu nhiên, cỡ mẫu, chu kỳ mùa vụ và nêu đúng kiểm định tỷ lệ + khoảng tin cậy.",
+        "level_3_criteria": "Đạt mức 2, kiểm tra thêm SRM (lệch tỷ lệ chia traffic), phân biệt ý nghĩa thống kê với tác động kinh doanh và tránh lỗi peeking."
+      },
+      "reference_answer": "Tôi yêu cầu số lượng đơn vị ngẫu nhiên hóa và số chuyển đổi của mỗi nhánh, thời gian chạy (tối thiểu 1–2 chu kỳ tuần để cân bằng ngày trong tuần), và cách chia traffic. Trước khi tính two-proportion z-test và khoảng tin cậy 95%, tôi kiểm tra Sample Ratio Mismatch và nhiễu mùa vụ/kênh quảng cáo. Nếu chưa đủ cỡ mẫu theo power analysis, tôi báo chênh lệch 0,4 điểm phần trăm mới là quan sát ban đầu và đề xuất chạy đủ mẫu thay vì rollout vội.",
+      "follow_ups": [
+        "Sample Ratio Mismatch (ví dụ chia 50/50 nhưng thực tế nhận 54/46) cảnh báo vấn đề nghiêm trọng gì trong thí nghiệm?",
+        "Nếu phép thử đạt p-value = 0.02 nhưng mức tăng chuyển đổi thực tế chỉ +0.05%, bạn khuyên team kinh doanh thế nào?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_02_data_ai.json upgraded"}
+    },
+    {
+      "question_id": "data_analyst_q08",
+      "role_id": "data_analyst",
+      "skill": "giao tiếp",
+      "q_type": "scenario",
+      "level": 2,
+      "weight": 1,
+      "time_minutes": 5,
+      "question_text": "Marketing muốn báo tăng doanh thu chiến dịch, tài chính dùng số đã trừ hoàn tiền nên thấp hơn; cuộc họp điều hành trong ngày. Bạn giải thích khác biệt cho hai bên và chốt cách trình bày số liệu thế nào để người nghe không hiểu sai?",
+      "context_scenario": "Marketing muốn báo tăng doanh thu chiến dịch, tài chính dùng số đã trừ hoàn tiền nên thấp hơn; cuộc họp điều hành trong ngày.",
+      "good_answer_points": [
+        "Đặt hai công thức cạnh nhau bằng bảng cầu nối (Gross -> trừ Hoàn tiền -> Net) kèm một ví dụ cụ thể để lãnh đạo hiểu trong 30 giây.",
+        "Xác nhận trước với cả hai trưởng bộ phận về tên gọi phân biệt và nguồn/kỳ dữ liệu dùng trong slide.",
+        "Trình bày trung thực, gắn nhãn rõ phạm vi/kỳ số liệu và không đánh đồng hai con số dưới cùng một nhãn."
+      ],
+      "red_flags": [
+        "Dùng thuật ngữ SQL/schema phức tạp trong buổi họp điều hành thay vì giải thích theo ngôn ngữ kinh doanh.",
+        "Giấu bớt số liệu hoàn tiền để tránh căng thẳng giữa Marketing và Tài chính."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Chỉ ra rõ hai bên đang dùng hai định nghĩa khác nhau trước cuộc họp.",
+        "level_2_criteria": "Tạo bảng cầu nối minh bạch (Gross - Hoàn tiền = Net) và xác nhận cách gắn nhãn với cả hai bộ phận trước khi trình bày.",
+        "level_3_criteria": "Đạt mức 2, điều chỉnh thông điệp gọn gàng cho cấp điều hành, chỉ rõ tỷ lệ hoàn tiền ảnh hưởng thế nào đến quyết định ngân sách chiến dịch."
+      },
+      "reference_answer": "Tôi chuẩn bị một bảng cầu nối ngắn 3 dòng (Doanh thu gộp theo đơn đặt -> Trừ đơn hoàn/hủy -> Doanh thu thuần thực thu) kèm nguồn và kỳ chốt dữ liệu, trao đổi nhanh với cả Marketing và Tài chính trước giờ họp để thống nhất tên gọi. Trong buổi họp điều hành, tôi trình bày rõ cả hai góc nhìn: chiến dịch tăng trưởng tốt về đơn đặt nhưng cần theo dõi tỷ lệ hoàn tiền để tối ưu hiệu quả thực thu.",
+      "follow_ups": [
+        "Nếu trong buổi họp một lãnh đạo hỏi nhanh 'Vậy rốt cuộc ta lấy số nào để tính ROI chiến dịch?', bạn trả lời thế nào?",
+        "Bạn thiết kế chú thích trên slide/dashboard thế nào để người đọc xem lại sau 1 tháng không bị hiểu nhầm?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_02_data_ai.json upgraded"}
+    },
+    {
+      "question_id": "data_analyst_q09",
+      "role_id": "data_analyst",
+      "skill": "làm việc nhóm",
+      "q_type": "scenario",
+      "level": 2,
+      "weight": 1,
+      "time_minutes": 5,
+      "question_text": "Nhà phân tích, kỹ sư dữ liệu và marketing cùng xây dashboard; cột campaign_id đổi kiểu khi pipeline cập nhật trước buổi nghiệm thu. Bạn phối hợp ba bên để sửa lỗi và bảo đảm mọi người kiểm tra cùng một định nghĩa dữ liệu thế nào?",
+      "context_scenario": "Nhà phân tích, kỹ sư dữ liệu và marketing cùng xây dashboard; cột campaign_id đổi kiểu khi pipeline cập nhật trước buổi nghiệm thu.",
+      "good_answer_points": [
+        "Báo sớm cho Data Engineer và Marketing kèm ví dụ dòng bị lỗi join/kiểu dữ liệu (`int` vs `string` có số 0 ở đầu).",
+        "Thống nhất schema contract cố định (ví dụ `campaign_id` dạng chuỗi chuẩn hóa), phân chia việc sửa pipeline/model BI và chạy đối soát số bản ghi không khớp.",
+        "Nghiệm thu trên cùng một bảng kiểm chuẩn và bổ sung schema test ở pipeline để lỗi không tái diễn."
+      ],
+      "red_flags": [
+        "Tự viết ép kiểu tạm trong dashboard mà không báo cho Data Engineer khiến các báo cáo khác vẫn hỏng ngầm.",
+        "Hoãn báo lỗi cho Marketing sát giờ nghiệm thu làm mất thời gian kiểm chứng chung."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận diện tác động của việc đổi kiểu cột lên phép join/dashboard và báo sớm cho các bên.",
+        "level_2_criteria": "Phối hợp rõ vai trò giữa DE, DA và Marketing để chốt schema chuẩn, sửa và đối soát số dòng lỗi join.",
+        "level_3_criteria": "Đạt mức 2, kiểm tra rủi ro mất số 0 đầu hoặc null khi ép kiểu, thống nhất bảng nghiệm thu chung và đề xuất data contract/schema test tự động."
+      },
+      "reference_answer": "Tôi gửi ngay mẫu bản ghi `campaign_id` bị lỗi join cho Data Engineer và báo sớm cho Marketing phạm vi ảnh hưởng. Ba bên chốt một kiểu chuẩn duy nhất (ưu tiên VARCHAR nếu mã có tiền tố hoặc số 0 đầu), DE chuẩn hóa ở tầng Silver/Gold còn tôi cập nhật model dashboard và đo số dòng unmatched về 0. Trước nghiệm thu, nhóm đối chiếu cùng một bảng tổng kiểm và thêm kiểm tra schema tự động vào pipeline.",
+      "follow_ups": [
+        "Nếu `campaign_id` từng là chuỗi `'00123'` rồi bị ép sang số nguyên `123`, lỗi âm thầm nào dễ xảy ra nhất khi join?",
+        "Bạn và Data Engineer có thể đặt kiểm tra tự động gì ở pipeline để bắt lỗi đổi kiểu cột trước khi dữ liệu lên dashboard?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_02_data_ai.json upgraded"}
+    },
+    {
+      "question_id": "data_analyst_q10",
+      "role_id": "data_analyst",
+      "skill": "tableau",
+      "q_type": "technical",
+      "level": 1,
+      "weight": 1,
+      "time_minutes": 5,
+      "question_text": "Tệp chiến dịch có ngày, kênh, spend và conversion; người xem cần lọc theo kênh, nhưng một dòng thiếu ngày. Bạn tạo biểu đồ Tableau nhập môn thế nào và kiểm tra bộ lọc, dữ liệu thiếu trước khi chia sẻ?",
+      "context_scenario": "Tệp chiến dịch có ngày, kênh, spend và conversion; người xem cần lọc theo kênh, nhưng một dòng thiếu ngày.",
+      "good_answer_points": [
+        "Kiểm tra kiểu dữ liệu (Date, Dimension `channel`, Measure `spend`/`conversion`) và xác định cách xử lý rõ ràng dòng thiếu ngày (không âm thầm ẩn mà không ghi chú).",
+        "Dựng biểu đồ phù hợp (xu hướng theo ngày + so sánh theo kênh), gắn bộ lọc kênh tương tác, nhãn đơn vị và tooltip rõ nghĩa.",
+        "Đối soát tổng spend/conversion trên từng lựa chọn lọc với tệp gốc và kiểm tra quyền chia sẻ (không đăng dữ liệu nội bộ lên Tableau Public)."
+      ],
+      "red_flags": [
+        "Đăng dữ liệu chiến dịch nội bộ nhạy cảm lên Tableau Public công khai mà không kiểm tra quyền bảo mật.",
+        "Để dòng thiếu ngày bị lọc mất trên biểu đồ thời gian khiến tổng chi phí ở biểu đồ xu hướng không khớp tổng thẻ KPI mà không giải thích."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Phân biệt được Dimension và Measure cơ bản, tạo được biểu đồ có bộ lọc kênh.",
+        "level_2_criteria": "Xử lý minh bạch dòng thiếu ngày, trình bày đơn vị/nhãn rõ ràng và đối soát tổng theo từng bộ lọc với file nguồn.",
+        "level_3_criteria": "Đạt mức 2, kiểm tra lệch tổng giữa biểu đồ thời gian và bảng tổng hợp do dòng null, đồng thời chú ý quyền riêng tư khi chia sẻ workbook."
+      },
+      "reference_answer": "Tôi kiểm tra kiểu Date/Dimension/Measure trong Data Source tab và đánh dấu rõ dòng thiếu ngày để biết nó đóng góp bao nhiêu spend/conversion. Tôi dựng biểu đồ xu hướng theo ngày kèm bảng tổng theo kênh, thêm bộ lọc kênh áp dụng đồng bộ cho các worksheet, định dạng đơn vị tiền tệ và chú thích rõ dòng thiếu ngày. Trước khi chia sẻ, tôi đối chiếu tổng từng kênh với file gốc và chỉ chia sẻ trong không gian nội bộ được cấp quyền.",
+      "follow_ups": [
+        "Trong Tableau, biểu đồ đường theo ngày tự động xử lý giá trị Date bị NULL như thế nào và làm sao tránh lệch tổng với thẻ KPI?",
+        "Sự khác nhau giữa kéo trường Ngày ở dạng xanh dương (Discrete) và xanh lá (Continuous) trên trục ngang là gì?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 part_02_data_ai.json upgraded"}
+    },
+    {
+      "question_id": "data_analyst_q11",
+      "role_id": "data_analyst",
+      "skill": "pandas",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 2,
+      "time_minutes": 4,
+      "question_text": "Khi gộp bảng 500.000 đơn hàng với bảng chiến dịch trong Pandas, số dòng kết quả tăng bất thường và code báo SettingWithCopyWarning. Bạn chẩn đoán, sửa phép merge và tối ưu xử lý trên DataFrame thế nào?",
+      "context_scenario": "Notebook Pandas thực hiện `orders.merge(campaigns, on='campaign_id')` làm số dòng tăng từ 500.000 lên 620.000 và xuất hiện SettingWithCopyWarning khi gán cột mới.",
+      "good_answer_points": [
+        "Nhận diện bảng `campaigns` bị trùng khóa `campaign_id`; dùng `merge(..., how='left', validate='many_to_one')` để bắt lỗi cardinality ngay lập tức.",
+        "Khắc phục SettingWithCopyWarning bằng `.copy()` tường minh khi cắt lát và gán qua `.loc[mask, 'col'] = ...` thay vì chained indexing.",
+        "Ưu tiên thao tác vector hóa thay vì `iterrows()`/`apply(axis=1)` trên 500.000 dòng và đối soát tổng doanh thu trước/sau merge."
+      ],
+      "red_flags": [
+        "Tắt cảnh báo bằng `pd.options.mode.chained_assignment = None` mà không sửa lỗi gán trên slice.",
+        "Dùng vòng lặp `for _, row in df.iterrows():` trên 500.000 dòng và bỏ qua nguyên nhân nhân dòng sau merge."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Nhận diện được trùng khóa ở bảng phải gây tăng dòng sau merge và biết `.loc` để gán giá trị.",
+        "level_2_criteria": "Dùng `validate='many_to_one'` trong `pd.merge`, khử trùng bảng dimension có quy tắc và sửa triệt để SettingWithCopyWarning.",
+        "level_3_criteria": "Đạt mức 2, kiểm tra thêm khóa null/indicator `_merge`, vector hóa phép tính cho 500k dòng và kiểm chứng bằng assert tổng doanh thu + số dòng."
+      },
+      "reference_answer": "Số dòng tăng từ 500k lên 620k chứng tỏ bảng `campaigns` có `campaign_id` bị trùng. Tôi kiểm tra bằng `campaigns['campaign_id'].duplicated().sum()`, khử trùng theo quy tắc nghiệp vụ rồi gộp bằng `orders.merge(campaigns, on='campaign_id', how='left', validate='many_to_one', indicator=True)` để ép kiểm tra 1-nhiều và xem tỷ lệ khớp. Để hết SettingWithCopyWarning, tôi dùng `.copy()` khi tạo bảng con và gán bằng `.loc[...]`, đồng thời vector hóa phép tính và assert `len(merged) == len(orders)`.",
+      "follow_ups": [
+        "Tham số `indicator=True` trong `pd.merge()` giúp bạn phát hiện vấn đề chất lượng dữ liệu nào ngay sau khi nối bảng?",
+        "Vì sao `df.apply(..., axis=1)` trên 500.000 dòng chậm hơn rất nhiều so với dùng `np.where` hoặc biểu thức vector hóa của Pandas?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "remaster_phase1a_curated"}
+    },
+    {
+      "question_id": "data_analyst_q12",
+      "role_id": "data_analyst",
+      "skill": "sql",
+      "q_type": "technical",
+      "level": 2,
+      "weight": 3,
+      "time_minutes": 4,
+      "question_text": "Hãy thiết kế truy vấn SQL tính doanh thu lũy kế 7 ngày gần nhất theo từng kênh bán hàng, trong đó có những ngày không phát sinh đơn hàng. Bạn dùng CTE và Window Function ra sao để cửa sổ 7 ngày không bị sai?",
+      "context_scenario": "Bảng `daily_orders` chỉ có dòng cho những ngày có đơn hàng; yêu cầu tính 7-day rolling revenue theo từng kênh bán hàng mà không trượt nhầm sang ngày cũ hơn 7 ngày.",
+      "good_answer_points": [
+        "Nhận ra cái bẫy dùng `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW` trực tiếp trên bảng khuyết ngày (sẽ gom 7 dòng có đơn thay vì 7 ngày lịch).",
+        "Dựng lịch ngày liên tục (calendar spine / `generate_series`) cross-join kênh rồi LEFT JOIN doanh thu (COALESCE 0), hoặc dùng `RANGE BETWEEN INTERVAL '6 days' PRECEDING AND CURRENT ROW`.",
+        "Tổng hợp về đúng grain `(channel, order_date)` trong CTE trước khi áp dụng Window Function và kiểm thử trên chuỗi có 2 ngày trống liên tiếp."
+      ],
+      "red_flags": [
+        "Dùng `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW` thẳng lên bảng bị thiếu ngày và khẳng định đó là 7 ngày gần nhất.",
+        "Quên `PARTITION BY channel` khiến doanh thu của kênh này cộng dồn sang kênh kia."
+      ],
+      "evaluation_rubric": {
+        "level_1_criteria": "Biết dùng `SUM(...) OVER (PARTITION BY channel ORDER BY order_date ...)` để tính tổng trượt.",
+        "level_2_criteria": "Phát hiện được lỗi khuyết ngày của `ROWS BETWEEN` và xử lý bằng calendar spine + LEFT JOIN hoặc khung cửa sổ `RANGE` theo khoảng thời gian.",
+        "level_3_criteria": "Đạt mức 2, đảm bảo pre-aggregate về 1 dòng mỗi `(channel, date)` trước window function và kiểm chứng bằng ví dụ dữ liệu có ngày trống."
+      },
+      "reference_answer": "Nếu dùng `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW` trên bảng bị thiếu ngày, SQL sẽ cộng 7 ngày có đơn gần nhất (có thể kéo dài 15 ngày lịch). Tôi tạo CTE tổng hợp về đúng grain `(channel, order_date)`, sau đó nối với bảng lịch ngày liên tục (calendar spine) + `COALESCE(revenue, 0)` rồi mới chạy `SUM(revenue) OVER (PARTITION BY channel ORDER BY cal_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)` (hoặc dùng `RANGE BETWEEN INTERVAL '6 days' PRECEDING AND CURRENT ROW` trên DB hỗ trợ). Cuối cùng kiểm tra tay trên một kênh có 2 ngày trống liên tiếp.",
+      "follow_ups": [
+        "Nếu một kênh có nhiều đơn hàng trong cùng một ngày mà bạn không pre-aggregate về grain ngày trước khi dùng `ROWS BETWEEN 6 PRECEDING`, kết quả sai thế nào?",
+        "Sự khác biệt giữa `ROW_NUMBER()`, `RANK()` và `DENSE_RANK()` khi tìm top 3 sản phẩm bán chạy có đồng hạng doanh thu là gì?"
+      ],
+      "quality_status": "curated",
+      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "source_basis": "remaster_phase1a_curated"}
+    }
+  ]
+}

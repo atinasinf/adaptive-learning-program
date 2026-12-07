@@ -1,0 +1,654 @@
+{
+  "started_at": "2026-12-07T05:24:00.591185+00:00",
+  "finished_at": "2026-12-07T05:24:19.420314+00:00",
+  "timeout_seconds": 20,
+  "workers": 4,
+  "note": "HTTP reachability is not content suitability. Blocked URLs remain unverified; this command does not edit resources.json.",
+  "summary": {
+    "redirect": 19,
+    "reachable": 45
+  },
+  "unique_urls": 64,
+  "results": [
+    {
+      "url": "https://aws.amazon.com/vi/compare/the-difference-between-apt-and-apt-get/",
+      "checked_at": "2026-12-07T05:24:00.592185+00:00",
+      "status_code": 200,
+      "final_url": "https://aws.amazon.com/vi/compare/the-difference-between-apt-and-apt-get/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 1.0
+    },
+    {
+      "url": "https://aws.amazon.com/vi/docker/",
+      "checked_at": "2026-12-07T05:24:00.593186+00:00",
+      "status_code": 200,
+      "final_url": "https://aws.amazon.com/vi/docker/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.782
+    },
+    {
+      "url": "https://dev.java/learn/api/collections-and-streams/streams/",
+      "checked_at": "2026-12-07T05:24:00.594191+00:00",
+      "status_code": 200,
+      "final_url": "https://dev.java/learn/api/collections-and-streams/streams/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.704
+    },
+    {
+      "url": "https://dev.java/learn/language-basics/",
+      "checked_at": "2026-12-07T05:24:00.594701+00:00",
+      "status_code": 200,
+      "final_url": "https://dev.java/learn/language-basics/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.547
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/CSS_and_JavaScript",
+      "checked_at": "2026-12-07T05:24:01.145928+00:00",
+      "status_code": 200,
+      "final_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/CSS_and_JavaScript",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.875
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML",
+      "checked_at": "2026-12-07T05:24:01.301247+00:00",
+      "status_code": 200,
+      "final_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 1.343
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids",
+      "checked_at": "2026-12-07T05:24:01.373778+00:00",
+      "status_code": 200,
+      "final_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.187
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms",
+      "checked_at": "2026-12-07T05:24:01.568939+00:00",
+      "status_code": 200,
+      "final_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.219
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction",
+      "checked_at": "2026-12-07T05:24:01.595216+00:00",
+      "status_code": 200,
+      "final_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.204
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "checked_at": "2026-12-07T05:24:01.788096+00:00",
+      "status_code": 200,
+      "final_url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.203
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+      "checked_at": "2026-12-07T05:24:01.801509+00:00",
+      "status_code": 200,
+      "final_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.156
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+      "checked_at": "2026-12-07T05:24:01.963054+00:00",
+      "status_code": 200,
+      "final_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.265
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+      "checked_at": "2026-12-07T05:24:01.996605+00:00",
+      "status_code": 200,
+      "final_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.219
+    },
+    {
+      "url": "https://docs.docker.com/build/building/multi-stage/",
+      "checked_at": "2026-12-07T05:24:02.018335+00:00",
+      "status_code": 200,
+      "final_url": "https://docs.docker.com/build/building/multi-stage",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.203
+    },
+    {
+      "url": "https://docs.docker.com/learn/content/write-your-first-dockerfile/",
+      "checked_at": "2026-12-07T05:24:02.213218+00:00",
+      "status_code": 200,
+      "final_url": "https://docs.docker.com/learn/content/write-your-first-dockerfile/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.125
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/",
+      "checked_at": "2026-12-07T05:24:02.216459+00:00",
+      "status_code": 200,
+      "final_url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.141
+    },
+    {
+      "url": "https://docs.pytest.org/en/stable/getting-started.html",
+      "checked_at": "2026-12-07T05:24:02.229364+00:00",
+      "status_code": 200,
+      "final_url": "https://docs.pytest.org/en/stable/getting-started.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.454
+    },
+    {
+      "url": "https://docs.python.org/3/tutorial/introduction.html",
+      "checked_at": "2026-12-07T05:24:02.330106+00:00",
+      "status_code": 200,
+      "final_url": "https://docs.python.org/3/tutorial/introduction.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.453
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/reference/data/sql.html",
+      "checked_at": "2026-12-07T05:24:02.363192+00:00",
+      "status_code": 200,
+      "final_url": "https://docs.spring.io/spring-boot/reference/data/sql.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.266
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html",
+      "checked_at": "2026-12-07T05:24:02.631597+00:00",
+      "status_code": 200,
+      "final_url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.25
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+      "checked_at": "2026-12-07T05:24:02.638145+00:00",
+      "status_code": 200,
+      "final_url": "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.203
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/tutorial/first-application/index.html",
+      "checked_at": "2026-12-07T05:24:02.684225+00:00",
+      "status_code": 200,
+      "final_url": "https://docs.spring.io/spring-boot/tutorial/first-application/index.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.234
+    },
+    {
+      "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+      "checked_at": "2026-12-07T05:24:02.783817+00:00",
+      "status_code": 200,
+      "final_url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.203
+    },
+    {
+      "url": "https://git-scm.com/book/en/v2/Git-Tools-Debugging-with-Git",
+      "checked_at": "2026-12-07T05:24:02.843787+00:00",
+      "status_code": 200,
+      "final_url": "https://git-scm.com/book/en/v2/Git-Tools-Debugging-with-Git",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.219
+    },
+    {
+      "url": "https://help.tableau.com/current/guides/get-started-tutorial/en-us/get-started-tutorial-home.htm",
+      "checked_at": "2026-12-07T05:24:02.877759+00:00",
+      "status_code": 200,
+      "final_url": "https://help.tableau.com/current/guides/get-started-tutorial/en-us/get-started-tutorial-home.htm",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.156
+    },
+    {
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/filtering.htm",
+      "checked_at": "2026-12-07T05:24:02.916088+00:00",
+      "status_code": 200,
+      "final_url": "https://help.tableau.com/current/pro/desktop/en-us/filtering.htm",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.187
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+      "checked_at": "2026-12-07T05:24:02.984086+00:00",
+      "status_code": 200,
+      "final_url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.156
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/data-analytics-microsoft/",
+      "checked_at": "2026-12-07T05:24:03.042081+00:00",
+      "status_code": 200,
+      "final_url": "https://learn.microsoft.com/en-us/training/modules/data-analytics-microsoft/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.156
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/modules/use-css-styles/",
+      "checked_at": "2026-12-07T05:24:03.063993+00:00",
+      "status_code": 200,
+      "final_url": "https://learn.microsoft.com/en-us/training/modules/use-css-styles/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.219
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/paths/dax-power-bi/",
+      "checked_at": "2026-12-07T05:24:03.101069+00:00",
+      "status_code": 200,
+      "final_url": "https://learn.microsoft.com/en-us/training/paths/dax-power-bi/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 1.094
+    },
+    {
+      "url": "https://learn.microsoft.com/vi-vn/training/modules/build-first-html-webpage/",
+      "checked_at": "2026-12-07T05:24:03.141935+00:00",
+      "status_code": 200,
+      "final_url": "https://learn.microsoft.com/vi-vn/training/modules/build-first-html-webpage/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.11
+    },
+    {
+      "url": "https://learn.microsoft.com/vi-vn/training/modules/explore-analyze-data-with-python/",
+      "checked_at": "2026-12-07T05:24:03.191083+00:00",
+      "status_code": 200,
+      "final_url": "https://learn.microsoft.com/vi-vn/training/modules/explore-analyze-data-with-python/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.672
+    },
+    {
+      "url": "https://learn.microsoft.com/vi-vn/training/modules/get-started-data-concepts/",
+      "checked_at": "2026-12-07T05:24:03.257983+00:00",
+      "status_code": 200,
+      "final_url": "https://learn.microsoft.com/vi-vn/training/modules/get-started-data-concepts/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.203
+    },
+    {
+      "url": "https://learn.microsoft.com/vi-vn/training/modules/get-started-with-power-bi/",
+      "checked_at": "2026-12-07T05:24:03.278888+00:00",
+      "status_code": 200,
+      "final_url": "https://learn.microsoft.com/vi-vn/training/modules/get-started-with-power-bi/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.187
+    },
+    {
+      "url": "https://learn.microsoft.com/vi-vn/training/modules/intro-to-git/",
+      "checked_at": "2026-12-07T05:24:03.454681+00:00",
+      "status_code": 200,
+      "final_url": "https://learn.microsoft.com/vi-vn/training/modules/intro-to-git/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.14
+    },
+    {
+      "url": "https://learn.microsoft.com/vi-vn/training/modules/introduction-to-transact-sql/",
+      "checked_at": "2026-12-07T05:24:03.467335+00:00",
+      "status_code": 200,
+      "final_url": "https://learn.microsoft.com/vi-vn/training/modules/introduction-to-transact-sql/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.157
+    },
+    {
+      "url": "https://openstax.org/books/college-success/pages/7-5-problem-solving",
+      "checked_at": "2026-12-07T05:24:03.598001+00:00",
+      "status_code": 200,
+      "final_url": "https://openstax.org/books/college-success/pages/7-5-problem-solving",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.079
+    },
+    {
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/10-introduction",
+      "checked_at": "2026-12-07T05:24:03.636369+00:00",
+      "status_code": 200,
+      "final_url": "https://openstax.org/books/introductory-statistics-2e/pages/10-introduction",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.062
+    },
+    {
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-introduction",
+      "checked_at": "2026-12-07T05:24:03.674831+00:00",
+      "status_code": 200,
+      "final_url": "https://openstax.org/books/introductory-statistics-2e/pages/2-introduction",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.093
+    },
+    {
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/9-introduction",
+      "checked_at": "2026-12-07T05:24:03.695039+00:00",
+      "status_code": 200,
+      "final_url": "https://openstax.org/books/introductory-statistics-2e/pages/9-introduction",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.078
+    },
+    {
+      "url": "https://openstax.org/books/principles-data-science/pages/1-introduction",
+      "checked_at": "2026-12-07T05:24:03.770439+00:00",
+      "status_code": 200,
+      "final_url": "https://openstax.org/books/principles-data-science/pages/1-introduction",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.563
+    },
+    {
+      "url": "https://openstax.org/books/principles-management/pages/15-1-teamwork-in-the-workplace",
+      "checked_at": "2026-12-07T05:24:03.773933+00:00",
+      "status_code": 200,
+      "final_url": "https://openstax.org/books/principles-management/pages/15-1-teamwork-in-the-workplace",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.61
+    },
+    {
+      "url": "https://openstax.org/books/principles-management/pages/16-5-the-major-channels-of-management-communication-are-talking-listening-reading-and-writing",
+      "checked_at": "2026-12-07T05:24:03.857645+00:00",
+      "status_code": 200,
+      "final_url": "https://openstax.org/books/principles-management/pages/16-5-the-major-channels-of-management-communication-are-talking-listening-reading-and-writing",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.594
+    },
+    {
+      "url": "https://openstax.org/books/principles-management/pages/2-5-improving-the-quality-of-decision-making",
+      "checked_at": "2026-12-07T05:24:04.187362+00:00",
+      "status_code": 200,
+      "final_url": "https://openstax.org/books/principles-management/pages/2-5-improving-the-quality-of-decision-making",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.094
+    },
+    {
+      "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+      "checked_at": "2026-12-07T05:24:04.281678+00:00",
+      "status_code": 200,
+      "final_url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.234
+    },
+    {
+      "url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+      "checked_at": "2026-12-07T05:24:04.335975+00:00",
+      "status_code": 200,
+      "final_url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.531
+    },
+    {
+      "url": "https://pandas.pydata.org/docs/user_guide/merging.html",
+      "checked_at": "2026-12-07T05:24:04.372875+00:00",
+      "status_code": 200,
+      "final_url": "https://pandas.pydata.org/docs/user_guide/merging.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.468
+    },
+    {
+      "url": "https://react.dev/learn",
+      "checked_at": "2026-12-07T05:24:04.465440+00:00",
+      "status_code": 200,
+      "final_url": "https://react.dev/learn",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.265
+    },
+    {
+      "url": "https://react.dev/learn/escape-hatches",
+      "checked_at": "2026-12-07T05:24:04.521780+00:00",
+      "status_code": 200,
+      "final_url": "https://react.dev/learn/escape-hatches",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.235
+    },
+    {
+      "url": "https://react.dev/learn/managing-state",
+      "checked_at": "2026-12-07T05:24:04.721644+00:00",
+      "status_code": 200,
+      "final_url": "https://react.dev/learn/managing-state",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.219
+    },
+    {
+      "url": "https://redux.js.org/toolkit/usage/usage-guide",
+      "checked_at": "2026-12-07T05:24:04.759214+00:00",
+      "status_code": 200,
+      "final_url": "https://redux.js.org/toolkit/usage/usage-guide",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.312
+    },
+    {
+      "url": "https://redux.js.org/tutorials/essentials/part-1-overview-concepts",
+      "checked_at": "2026-12-07T05:24:04.842388+00:00",
+      "status_code": 200,
+      "final_url": "https://redux.js.org/tutorials/essentials/part-1-overview-concepts",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.282
+    },
+    {
+      "url": "https://redux.js.org/tutorials/quick-start",
+      "checked_at": "2026-12-07T05:24:04.864245+00:00",
+      "status_code": 200,
+      "final_url": "https://redux.js.org/tutorials/quick-start",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.75
+    },
+    {
+      "url": "https://spring.io/guides/gs/rest-service",
+      "checked_at": "2026-12-07T05:24:04.946526+00:00",
+      "status_code": 200,
+      "final_url": "https://spring.io/guides/gs/rest-service/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.422
+    },
+    {
+      "url": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
+      "checked_at": "2026-12-07T05:24:05.064577+00:00",
+      "status_code": 200,
+      "final_url": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.281
+    },
+    {
+      "url": "https://support.microsoft.com/en-us/excel/learn-to-use-power-query-and-power-pivot-in-excel",
+      "checked_at": "2026-12-07T05:24:05.128211+00:00",
+      "status_code": 200,
+      "final_url": "https://support.microsoft.com/en-us/excel/learn-to-use-power-query-and-power-pivot-in-excel",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.468
+    },
+    {
+      "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/",
+      "checked_at": "2026-12-07T05:24:05.355255+00:00",
+      "status_code": 200,
+      "final_url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 14.063
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "checked_at": "2026-12-07T05:24:05.358316+00:00",
+      "status_code": 200,
+      "final_url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 1.063
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+      "checked_at": "2026-12-07T05:24:05.597132+00:00",
+      "status_code": 200,
+      "final_url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 1.079
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/using-explain.html",
+      "checked_at": "2026-12-07T05:24:05.616386+00:00",
+      "status_code": 200,
+      "final_url": "https://www.postgresql.org/docs/current/using-explain.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 1.063
+    },
+    {
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "checked_at": "2026-12-07T05:24:06.421085+00:00",
+      "status_code": 200,
+      "final_url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.468
+    },
+    {
+      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "checked_at": "2026-12-07T05:24:06.669940+00:00",
+      "status_code": 200,
+      "final_url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "redirects": 0,
+      "status": "reachable",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.156
+    },
+    {
+      "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/",
+      "checked_at": "2026-12-07T05:24:06.674453+00:00",
+      "status_code": 200,
+      "final_url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.328
+    },
+    {
+      "url": "https://www.w3.org/WAI/tips/designing/",
+      "checked_at": "2026-12-07T05:24:06.840294+00:00",
+      "status_code": 200,
+      "final_url": "https://www.w3.org/WAI/tips/designing/",
+      "redirects": 1,
+      "status": "redirect",
+      "verification": "transport_only",
+      "elapsed_seconds": 0.64
+    }
+  ]
+}

@@ -1,0 +1,982 @@
+{
+  "baseline_label": "legacy_modules_v0.4.0_baseline",
+  "evaluated_git_sha": "2b855dd40ba1",
+  "evaluated_git_ref": "remaster",
+  "evaluated_at": "2026-12-07T05:25:20.747727+00:00",
+  "cases_path": "C:\\Users\\letrungtanh\\Videos\\NVIDIA\\Gemini\\fold_Ai-Career-Coach\\evals\\sample_inputs\\benchmark_cases.json",
+  "summary": {
+    "in_target_clusters": {
+      "case_count": 15,
+      "cv_extraction": {
+        "tp": 85,
+        "fp": 3,
+        "fn": 14,
+        "precision": 0.9659,
+        "recall": 0.8586,
+        "f1": 0.9091
+      },
+      "jd_all_extraction": {
+        "tp": 104,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_have_extraction": {
+        "tp": 73,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.9359,
+        "recall": 1.0,
+        "f1": 0.9669
+      },
+      "role_top1_accuracy": 0.8667,
+      "role_top3_accuracy": 0.8667,
+      "role_top1_in_target22_accuracy": 0.8667,
+      "timed_roadmap_non_null_rate": 0.0
+    },
+    "slice3": {
+      "case_count": 9,
+      "cv_extraction": {
+        "tp": 43,
+        "fp": 2,
+        "fn": 14,
+        "precision": 0.9556,
+        "recall": 0.7544,
+        "f1": 0.8431
+      },
+      "jd_all_extraction": {
+        "tp": 62,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_have_extraction": {
+        "tp": 42,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.9545,
+        "recall": 1.0,
+        "f1": 0.9767
+      },
+      "role_top1_accuracy": 0.7778,
+      "role_top3_accuracy": 0.7778,
+      "role_top1_in_target22_accuracy": 0.7778,
+      "timed_roadmap_non_null_rate": 0.0
+    },
+    "out_of_scope": {
+      "case_count": 3,
+      "cv_extraction": {
+        "tp": 8,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889
+      },
+      "jd_all_extraction": {
+        "tp": 9,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8182,
+        "recall": 1.0,
+        "f1": 0.9
+      },
+      "jd_must_have_extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5
+      },
+      "misassigned_to_target_cluster_rate": 0.3333
+    },
+    "edge_cases": {
+      "negated_skill_mentions": 7,
+      "negation_false_positives": 0,
+      "negation_fp_rate": 0.0,
+      "special_token_mentions": 7,
+      "special_token_hits": 7,
+      "special_token_recall": 1.0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "java_be_01",
+      "in_target_clusters": true,
+      "slice": "slice3",
+      "expected_role_id": "backend_developer_java",
+      "predicted_top3_roles": [
+        "backend_developer_java",
+        "devops_engineer",
+        "mlops_engineer"
+      ],
+      "predicted_top3_in_target22": [
+        "backend_developer_java",
+        "mlops_engineer",
+        "backend_developer_nodejs"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "java_be_02",
+      "in_target_clusters": true,
+      "slice": "slice3",
+      "expected_role_id": "backend_developer_java",
+      "predicted_top3_roles": [
+        "backend_developer_java",
+        "mobile_developer_flutter",
+        "mobile_developer_react_native"
+      ],
+      "predicted_top3_in_target22": [
+        "backend_developer_java",
+        "mobile_developer_flutter",
+        "mobile_developer_react_native"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714
+      },
+      "cv_missed": [
+        "java",
+        "spring boot",
+        "sql"
+      ],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "java_be_03",
+      "in_target_clusters": true,
+      "slice": "slice3",
+      "expected_role_id": "backend_developer_java",
+      "predicted_top3_roles": [
+        "backend_developer_java",
+        "backend_developer_nodejs",
+        "automation_tester"
+      ],
+      "predicted_top3_in_target22": [
+        "backend_developer_java",
+        "backend_developer_nodejs",
+        "mobile_developer_flutter"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "react_fe_01",
+      "in_target_clusters": true,
+      "slice": "slice3",
+      "expected_role_id": "frontend_developer_react",
+      "predicted_top3_roles": [
+        "frontend_developer_react",
+        "mobile_developer_react_native",
+        "frontend_developer_vue"
+      ],
+      "predicted_top3_in_target22": [
+        "frontend_developer_react",
+        "mobile_developer_react_native",
+        "frontend_developer_vue"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "react_fe_02",
+      "in_target_clusters": true,
+      "slice": "slice3",
+      "expected_role_id": "frontend_developer_react",
+      "predicted_top3_roles": [],
+      "predicted_top3_in_target22": [],
+      "role_top1_hit": false,
+      "role_top3_hit": false,
+      "role_top1_in_target22_hit": false,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "cv_missed": [
+        "css",
+        "html",
+        "javascript",
+        "reactjs",
+        "rest api",
+        "typescript"
+      ],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "react_fe_03",
+      "in_target_clusters": true,
+      "slice": "slice3",
+      "expected_role_id": "frontend_developer_react",
+      "predicted_top3_roles": [
+        "frontend_developer_react",
+        "mobile_developer_react_native",
+        "fullstack_developer_mern"
+      ],
+      "predicted_top3_in_target22": [
+        "frontend_developer_react",
+        "mobile_developer_react_native",
+        "fullstack_developer_mern"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.7143,
+        "recall": 1.0,
+        "f1": 0.8333
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "da_01",
+      "in_target_clusters": true,
+      "slice": "slice3",
+      "expected_role_id": "data_analyst",
+      "predicted_top3_roles": [
+        "data_analyst",
+        "data_scientist",
+        "marketing_analyst"
+      ],
+      "predicted_top3_in_target22": [
+        "data_analyst",
+        "data_scientist",
+        "business_intelligence_analyst"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231
+      },
+      "cv_missed": [],
+      "cv_extra": [
+        "phân tích dữ liệu"
+      ],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "da_02",
+      "in_target_clusters": true,
+      "slice": "slice3",
+      "expected_role_id": "data_analyst",
+      "predicted_top3_roles": [
+        "retail_store_manager"
+      ],
+      "predicted_top3_in_target22": [],
+      "role_top1_hit": false,
+      "role_top3_hit": false,
+      "role_top1_in_target22_hit": false,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "cv_missed": [
+        "excel",
+        "pandas",
+        "power bi",
+        "python",
+        "sql"
+      ],
+      "cv_extra": [
+        "báo cáo doanh thu"
+      ],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "da_03",
+      "in_target_clusters": true,
+      "slice": "slice3",
+      "expected_role_id": "data_analyst",
+      "predicted_top3_roles": [
+        "data_analyst",
+        "business_intelligence_analyst",
+        "data_scientist"
+      ],
+      "predicted_top3_in_target22": [
+        "data_analyst",
+        "business_intelligence_analyst",
+        "data_scientist"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "dotnet_be_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "backend_developer_net",
+      "predicted_top3_roles": [
+        "backend_developer_net",
+        "fullstack_developer_net_angular",
+        "backend_developer_java"
+      ],
+      "predicted_top3_in_target22": [
+        "backend_developer_net",
+        "fullstack_developer_net_angular",
+        "backend_developer_java"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "dotnet_be_02",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "fullstack_developer_net_angular",
+      "predicted_top3_roles": [
+        "fullstack_developer_net_angular",
+        "backend_developer_net",
+        "frontend_developer_angular"
+      ],
+      "predicted_top3_in_target22": [
+        "fullstack_developer_net_angular",
+        "backend_developer_net",
+        "frontend_developer_angular"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "cv_eng_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "computer_vision_engineer",
+      "predicted_top3_roles": [
+        "computer_vision_engineer",
+        "ai_engineer",
+        "machine_learning_engineer"
+      ],
+      "predicted_top3_in_target22": [
+        "computer_vision_engineer",
+        "ai_engineer",
+        "machine_learning_engineer"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.7143,
+        "recall": 1.0,
+        "f1": 0.8333
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "node_be_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "backend_developer_nodejs",
+      "predicted_top3_roles": [
+        "backend_developer_nodejs",
+        "fullstack_developer_mern",
+        "mobile_developer_react_native"
+      ],
+      "predicted_top3_in_target22": [
+        "backend_developer_nodejs",
+        "fullstack_developer_mern",
+        "mobile_developer_react_native"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "de_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "data_engineer",
+      "predicted_top3_roles": [
+        "data_engineer",
+        "data_architect",
+        "mlops_engineer"
+      ],
+      "predicted_top3_in_target22": [
+        "data_engineer",
+        "data_architect",
+        "mlops_engineer"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "mlops_01",
+      "in_target_clusters": true,
+      "slice": "phase1b",
+      "expected_role_id": "mlops_engineer",
+      "predicted_top3_roles": [
+        "mlops_engineer",
+        "devops_engineer",
+        "sre_engineer"
+      ],
+      "predicted_top3_in_target22": [
+        "mlops_engineer",
+        "machine_learning_engineer",
+        "data_scientist"
+      ],
+      "role_top1_hit": true,
+      "role_top3_hit": true,
+      "role_top1_in_target22_hit": true,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231
+      },
+      "cv_missed": [],
+      "cv_extra": [
+        "thuật toán học máy"
+      ],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1": 0.9091
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "oos_marketing_01",
+      "in_target_clusters": false,
+      "slice": "out_of_scope",
+      "expected_role_id": null,
+      "predicted_top3_roles": [
+        "copywriter",
+        "digital_marketing_executive",
+        "content_marketing_executive"
+      ],
+      "predicted_top3_in_target22": [],
+      "role_top1_hit": false,
+      "role_top3_hit": false,
+      "role_top1_in_target22_hit": false,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571
+      },
+      "cv_missed": [],
+      "cv_extra": [
+        "digital marketing"
+      ],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571
+      },
+      "jd_must_metrics": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "oos_hr_01",
+      "in_target_clusters": false,
+      "slice": "out_of_scope",
+      "expected_role_id": null,
+      "predicted_top3_roles": [
+        "hr_executive",
+        "recruitment_specialist",
+        "logistics_coordinator"
+      ],
+      "predicted_top3_in_target22": [
+        "business_intelligence_analyst",
+        "data_analyst",
+        "backend_developer_java"
+      ],
+      "role_top1_hit": false,
+      "role_top3_hit": false,
+      "role_top1_in_target22_hit": false,
+      "oos_misassigned_to_target_cluster": false,
+      "cv_metrics": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571
+      },
+      "cv_missed": [],
+      "cv_extra": [
+        "tuyển dụng"
+      ],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571
+      },
+      "jd_must_metrics": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "timed_roadmap_total_weeks": null
+    },
+    {
+      "case_id": "oos_finance_01",
+      "in_target_clusters": false,
+      "slice": "out_of_scope",
+      "expected_role_id": null,
+      "predicted_top3_roles": [
+        "data_analyst",
+        "business_intelligence_analyst",
+        "financial_analyst"
+      ],
+      "predicted_top3_in_target22": [
+        "data_analyst",
+        "business_intelligence_analyst",
+        "data_scientist"
+      ],
+      "role_top1_hit": false,
+      "role_top3_hit": false,
+      "role_top1_in_target22_hit": false,
+      "oos_misassigned_to_target_cluster": true,
+      "cv_metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cv_missed": [],
+      "cv_extra": [],
+      "negation_false_positives": [],
+      "jd_all_metrics": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "jd_must_metrics": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "timed_roadmap_total_weeks": null
+    }
+  ]
+}

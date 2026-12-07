@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "scope_note": "2 flagship domain clusters (22 deeply curated roles) narrowing baseline v0.4.0 (131 roles). Slice 3 marks Phase 1A vertical-slice roles.",
+  "clusters": [
+    {
+      "cluster_id": "software_engineering",
+      "name": "Software Engineering (Web, Backend & Mobile)",
+      "name_vi": "Kỹ thuật Phần mềm (Web, Backend & Mobile)",
+      "description_vi": "Cụm phát triển phần mềm chuyên sâu cho hệ thống Backend, Frontend, Fullstack và ứng dụng di động.",
+      "riasec_vector": [0.14, 0.68, 0.22, 0.12, 0.14, 0.65]
+    },
+    {
+      "cluster_id": "data_ai",
+      "name": "Data & AI",
+      "name_vi": "Dữ liệu & Trí tuệ Nhân tạo",
+      "description_vi": "Cụm phân tích dữ liệu, Business Intelligence, kỹ thuật dữ liệu và học máy / AI ứng dụng.",
+      "riasec_vector": [0.08, 0.90, 0.12, 0.08, 0.08, 0.40]
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "backend_developer_java",
+      "cluster_id": "software_engineering",
+      "sub_track": "backend",
+      "slice": "slice3",
+      "riasec_vector": [0.16, 0.72, 0.10, 0.10, 0.12, 0.65],
+      "summary_vi": "Thiết kế, xây dựng và vận hành dịch vụ backend, REST API và cơ sở dữ liệu với hệ sinh thái Java & Spring Boot.",
+      "supplemental_skills": [],
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "review_tier": "curated_v1",
+        "reviewed_at": "2026-12-07",
+        "source_basis": "v0.4.0 roles.json + industry backend Java competency matrix"
+      }
+    },
+    {
+      "role_id": "frontend_developer_react",
+      "cluster_id": "software_engineering",
+      "sub_track": "frontend",
+      "slice": "slice3",
+      "riasec_vector": [0.10, 0.62, 0.45, 0.18, 0.12, 0.59],
+      "summary_vi": "Xây dựng giao diện web tương tác, tối ưu khả năng truy cập, quản lý state và tích hợp API với ReactJS & TypeScript.",
+      "supplemental_skills": [],
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "review_tier": "curated_v1",
+        "reviewed_at": "2026-12-07",
+        "source_basis": "v0.4.0 roles.json + modern React frontend competency matrix"
+      }
+    },
+    {
+      "role_id": "data_analyst",
+      "cluster_id": "data_ai",
+      "sub_track": "data_analytics",
+      "slice": "slice3",
+      "riasec_vector": [0.05, 0.88, 0.14, 0.16, 0.14, 0.40],
+      "summary_vi": "Khai thác, làm sạch, phân tích dữ liệu kinh doanh bằng SQL, Python/Pandas, Excel và trực quan hóa trên Power BI/Tableau.",
+      "supplemental_skills": [
+        {
+          "name": "pandas",
+          "required_level": 2,
+          "weight": 2,
+          "is_core": false
+        }
+      ],
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "review_tier": "curated_v1",
+        "reviewed_at": "2026-12-07",
+        "source_basis": "v0.4.0 roles.json + pandas supplement from skill_catalog.json"
+      }
+    },
+    {
+      "role_id": "backend_developer_nodejs",
+      "cluster_id": "software_engineering",
+      "sub_track": "backend",
+      "slice": "phase1b",
+      "riasec_vector": [0.14, 0.71, 0.12, 0.10, 0.14, 0.66],
+      "summary_vi": "Phát triển API bất đồng bộ và dịch vụ backend hiệu năng cao bằng Node.js, ExpressJS và cơ sở dữ liệu.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "backend_developer_net",
+      "cluster_id": "software_engineering",
+      "sub_track": "backend",
+      "slice": "phase1b",
+      "riasec_vector": [0.15, 0.71, 0.10, 0.10, 0.12, 0.66],
+      "summary_vi": "Phát triển hệ thống backend doanh nghiệp trên nền tảng C#, ASP.NET Core, Entity Framework và SQL Server.",
+      "supplemental_skills": [{"name": ".net core", "required_level": 2, "weight": 2, "is_core": false}],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "frontend_developer_vue",
+      "cluster_id": "software_engineering",
+      "sub_track": "frontend",
+      "slice": "phase1b",
+      "riasec_vector": [0.10, 0.62, 0.45, 0.18, 0.12, 0.59],
+      "summary_vi": "Xây dựng ứng dụng web SPA và hệ thống giao diện linh hoạt với Vue.js, Vuex và Tailwind CSS.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "frontend_developer_angular",
+      "cluster_id": "software_engineering",
+      "sub_track": "frontend",
+      "slice": "phase1b",
+      "riasec_vector": [0.10, 0.65, 0.36, 0.14, 0.12, 0.64],
+      "summary_vi": "Phát triển ứng dụng web quy mô lớn với Angular, TypeScript, RxJS và kiến trúc module chặt chẽ.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "fullstack_developer_mern",
+      "cluster_id": "software_engineering",
+      "sub_track": "fullstack",
+      "slice": "phase1b",
+      "riasec_vector": [0.14, 0.68, 0.30, 0.14, 0.16, 0.62],
+      "summary_vi": "Phát triển trọn gói ứng dụng web từ giao diện React đến backend Node.js/Express và cơ sở dữ liệu MongoDB.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "fullstack_developer_net_angular",
+      "cluster_id": "software_engineering",
+      "sub_track": "fullstack",
+      "slice": "phase1b",
+      "riasec_vector": [0.14, 0.69, 0.24, 0.14, 0.14, 0.64],
+      "summary_vi": "Phát triển giải pháp doanh nghiệp fullstack kết hợp backend ASP.NET Core/SQL Server và frontend Angular.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "mobile_developer_ios",
+      "cluster_id": "software_engineering",
+      "sub_track": "mobile",
+      "slice": "phase1b",
+      "riasec_vector": [0.16, 0.66, 0.34, 0.12, 0.12, 0.62],
+      "summary_vi": "Xây dựng ứng dụng di động gốc trên hệ sinh thái Apple với Swift, iOS SDK, Xcode và Core Data.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "mobile_developer_android",
+      "cluster_id": "software_engineering",
+      "sub_track": "mobile",
+      "slice": "phase1b",
+      "riasec_vector": [0.16, 0.67, 0.30, 0.12, 0.12, 0.63],
+      "summary_vi": "Phát triển ứng dụng Android gốc bằng Kotlin, Android SDK, MVVM và tối ưu lưu trữ cục bộ SQLite.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "mobile_developer_flutter",
+      "cluster_id": "software_engineering",
+      "sub_track": "mobile",
+      "slice": "phase1b",
+      "riasec_vector": [0.14, 0.64, 0.38, 0.14, 0.14, 0.60],
+      "summary_vi": "Phát triển ứng dụng đa nền tảng iOS/Android với Dart, Flutter Framework và kiến trúc quản lý state.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "mobile_developer_react_native",
+      "cluster_id": "software_engineering",
+      "sub_track": "mobile",
+      "slice": "phase1b",
+      "riasec_vector": [0.14, 0.64, 0.38, 0.14, 0.14, 0.60],
+      "summary_vi": "Xây dựng ứng dụng di động đa nền tảng bằng React Native, JavaScript/TypeScript và tích hợp module gốc.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "business_intelligence_analyst",
+      "cluster_id": "data_ai",
+      "sub_track": "data_analytics",
+      "slice": "phase1b",
+      "riasec_vector": [0.05, 0.84, 0.16, 0.18, 0.20, 0.45],
+      "summary_vi": "Thiết kế mô hình dữ liệu BI, Data Warehouse nhẹ và hệ thống dashboard quản trị trên Power BI/Tableau.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "data_scientist",
+      "cluster_id": "data_ai",
+      "sub_track": "data_analytics",
+      "slice": "phase1b",
+      "riasec_vector": [0.06, 0.94, 0.14, 0.10, 0.10, 0.28],
+      "summary_vi": "Xây dựng mô hình thống kê, học máy và thử nghiệm dự báo từ dữ liệu lớn để giải bài toán kinh doanh.",
+      "supplemental_skills": [{"name": "pandas", "required_level": 3, "weight": 2, "is_core": false}],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "data_engineer",
+      "cluster_id": "data_ai",
+      "sub_track": "data_ai_platform",
+      "slice": "phase1b",
+      "riasec_vector": [0.14, 0.82, 0.08, 0.08, 0.08, 0.54],
+      "summary_vi": "Xây dựng và vận hành pipeline ETL/ELT, Data Warehouse và xử lý dữ liệu phân tán với Python, SQL, Spark và Airflow.",
+      "supplemental_skills": [{"name": "postgresql", "required_level": 2, "weight": 2, "is_core": false}],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "machine_learning_engineer",
+      "cluster_id": "data_ai",
+      "sub_track": "data_ai_platform",
+      "slice": "phase1b",
+      "riasec_vector": [0.12, 0.88, 0.12, 0.06, 0.08, 0.44],
+      "summary_vi": "Huấn luyện, tối ưu và triển khai mô hình học máy vào production với Python, PyTorch/TensorFlow và Docker.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "ai_engineer",
+      "cluster_id": "data_ai",
+      "sub_track": "data_ai_platform",
+      "slice": "phase1b",
+      "riasec_vector": [0.10, 0.88, 0.18, 0.08, 0.10, 0.40],
+      "summary_vi": "Thiết kế và tích hợp hệ thống AI ứng dụng, mô hình học sâu và dịch vụ suy luận vào sản phẩm phần mềm.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "nlp_engineer",
+      "cluster_id": "data_ai",
+      "sub_track": "data_ai_platform",
+      "slice": "phase1b",
+      "riasec_vector": [0.06, 0.92, 0.18, 0.08, 0.06, 0.34],
+      "summary_vi": "Xây dựng hệ thống xử lý ngôn ngữ tự nhiên, tìm kiếm ngữ nghĩa và tinh chỉnh mô hình Transformer.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "computer_vision_engineer",
+      "cluster_id": "data_ai",
+      "sub_track": "data_ai_platform",
+      "slice": "phase1b",
+      "riasec_vector": [0.16, 0.90, 0.16, 0.06, 0.06, 0.36],
+      "summary_vi": "Phát triển thuật toán và pipeline thị giác máy tính thời gian thực với OpenCV, PyTorch và C++/Python.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "mlops_engineer",
+      "cluster_id": "data_ai",
+      "sub_track": "data_ai_platform",
+      "slice": "phase1b",
+      "riasec_vector": [0.22, 0.80, 0.08, 0.08, 0.10, 0.54],
+      "summary_vi": "Tự động hóa vòng đời ML, đóng gói Docker/Kubernetes, CI/CD và giám sát drift mô hình trên cloud.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    },
+    {
+      "role_id": "data_architect",
+      "cluster_id": "data_ai",
+      "sub_track": "data_ai_platform",
+      "slice": "phase1b",
+      "riasec_vector": [0.10, 0.86, 0.14, 0.14, 0.18, 0.44],
+      "summary_vi": "Hoạch định kiến trúc dữ liệu cấp doanh nghiệp, quản trị bảo mật, Data Warehouse và chiến lược nền tảng dữ liệu.",
+      "supplemental_skills": [],
+      "provenance": {"curated_by": "remaster_manifest", "review_tier": "manifest_v1", "reviewed_at": "2026-12-07", "source_basis": "v0.4.0 roles.json"}
+    }
+  ]
+}
