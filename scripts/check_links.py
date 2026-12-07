@@ -3,21 +3,26 @@
 from __future__ import annotations
 
 import argparse
+import json
+import math
+import sys
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timezone
-import json
-import math
 from pathlib import Path
-import time
 from typing import Callable
-from urllib.parse import urlsplit, urlunsplit
 
 import requests
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from pipeline.text_norm import normalize_url
+
 BLOCK_MARKERS = ("cf-chl-", "verify you are human", "just a moment...", "access denied", "captcha", "automated access")
 
 
@@ -42,13 +47,6 @@ def http_get(url: str, timeout: float) -> LinkResponse:
             content_type = response.headers.get("Content-Type", "").lower()
             sample = response.raw.read(8192, decode_content=True) if "html" in content_type else b""
             return LinkResponse(response.status_code, response.url, len(response.history), sample.decode("utf-8", errors="replace"))
-
-
-def normalize_url(url: str) -> str:
-    parsed = urlsplit(url.strip())
-    if parsed.scheme.lower() not in {"http", "https"} or not parsed.netloc:
-        raise ValueError("URL must use HTTP(S) and include a hostname")
-    return urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path.rstrip("/"), parsed.query, ""))
 
 
 def check_url(url: str, *, timeout: float = 10, transport: Callable = http_get) -> dict:
@@ -112,8 +110,18 @@ def main(argv=None) -> int:
     if isinstance(args.workers, bool) or not 1 <= args.workers <= 8 or not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("use workers 1..8 and a positive finite timeout")
     resources = json.loads(args.resources.read_text(encoding="utf-8"))
-    report = check_urls([r["url"] for group in resources.values() for r in group["resources"]], timeout=args.timeout, workers=args.workers)
-    report["source"] = str(args.resources.resolve())
+    urls = (
+        [r["url"] for r in resources["resources"]]
+        if isinstance(resources.get("resources"), list)
+        else [r["url"] for group in resources.values() for r in group["resources"]]
+    )
+    report = check_urls(urls, timeout=args.timeout, workers=args.workers)
+    resolved_src = args.resources.resolve()
+    report["source"] = (
+        resolved_src.relative_to(ROOT).as_posix()
+        if resolved_src.is_relative_to(ROOT)
+        else str(resolved_src)
+    )
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"report": str(output), "unique_urls": report["unique_urls"], "summary": report["summary"]}, ensure_ascii=False))

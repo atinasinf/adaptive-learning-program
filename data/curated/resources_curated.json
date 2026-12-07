@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "scope": "slice3",
+  "scope": "slice3_plus_data_ai",
   "resources": [
     {
       "resource_id": "res_java_l0_l1_devjava_basics",
@@ -17,7 +17,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_java_l1_l2_devjava_streams",
@@ -34,7 +38,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_java_l2_l3_oracle_concurrency",
@@ -51,7 +59,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.93,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_springboot_l0_l1_first_app",
@@ -68,7 +80,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_springboot_l1_l2_data_sql",
@@ -85,7 +101,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_springboot_l2_l3_testing_apps",
@@ -102,7 +122,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.93,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_rest_l0_l1_mdn_apis",
@@ -119,7 +143,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.92,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_rest_l1_l2_spring_rest",
@@ -136,7 +164,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_rest_l1_l2_mdn_fetch",
@@ -153,7 +185,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_rest_l2_l3_spring_web_servlet",
@@ -170,7 +206,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_sql_l0_l1_mslearn_tsql",
@@ -187,7 +227,11 @@
       "duration_basis": "official_syllabus",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_sql_l1_l2_pg_window_tx",
@@ -204,7 +248,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_sql_l1_l2_pg_transactions",
@@ -221,7 +269,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_sql_l2_l3_pg_explain",
@@ -238,7 +290,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.96,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_git_l0_l1_mslearn_intro",
@@ -255,7 +311,11 @@
       "duration_basis": "official_syllabus",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_git_l1_l2_progit_branching",
@@ -272,7 +332,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_git_l2_l3_progit_debugging",
@@ -289,7 +353,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.93,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_docker_l0_l1_dockerfile",
@@ -306,7 +374,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_docker_l0_l1_aws_vi",
@@ -322,8 +394,12 @@
       "duration_hours": 2.0,
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
-      "quality_score": 0.90,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "quality_score": 0.9,
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_docker_l1_l3_multistage",
@@ -340,7 +416,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.93,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_linux_l0_l1_ubuntu_cli",
@@ -357,7 +437,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_linux_l1_l3_aws_apt",
@@ -374,7 +458,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.89,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_html_l0_l1_mslearn_first",
@@ -391,7 +479,11 @@
       "duration_basis": "official_syllabus",
       "content_review_status": "reviewed",
       "quality_score": 0.93,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_html_l1_l2_mdn_forms",
@@ -408,7 +500,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_html_l2_l3_mdn_a11y",
@@ -425,7 +521,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.96,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_css_l0_l1_mslearn_styles",
@@ -442,7 +542,11 @@
       "duration_basis": "official_syllabus",
       "content_review_status": "reviewed",
       "quality_score": 0.92,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_css_l1_l2_mdn_grids",
@@ -459,7 +563,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_css_l2_l3_mdn_a11y_css",
@@ -476,7 +584,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_js_l0_l1_mdn_guide",
@@ -493,7 +605,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_js_l1_l2_mdn_promises",
@@ -510,7 +626,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.96,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_js_l2_l3_mdn_eventloop",
@@ -527,7 +647,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_react_l0_l1_quickstart",
@@ -544,7 +668,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.97,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_react_l1_l2_managing_state",
@@ -561,7 +689,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.97,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_react_l2_l3_escape_hatches",
@@ -578,7 +710,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.96,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_redux_l0_l1_quickstart",
@@ -595,7 +731,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_redux_l1_l2_essentials",
@@ -612,7 +752,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.96,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_redux_l2_l3_rtk_usage",
@@ -629,7 +773,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_ts_l0_l1_everyday_types",
@@ -646,7 +794,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.96,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_ts_l1_l3_narrowing",
@@ -663,7 +815,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_uiux_l0_l1_w3c_designing",
@@ -680,7 +836,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_uiux_l1_l3_w3c_intro",
@@ -697,7 +857,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.92,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_python_l0_l1_official_tutorial",
@@ -714,7 +878,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_python_l1_l2_mslearn_data",
@@ -731,7 +899,11 @@
       "duration_basis": "official_syllabus",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_python_l2_l3_pytest",
@@ -748,7 +920,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_pandas_l0_l1_10min",
@@ -765,7 +941,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.96,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_pandas_l1_l2_merging",
@@ -782,7 +962,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_pandas_l2_l3_groupby",
@@ -799,7 +983,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_excel_l0_l1_mslearn_data",
@@ -816,7 +1004,11 @@
       "duration_basis": "official_syllabus",
       "content_review_status": "reviewed",
       "quality_score": 0.92,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_excel_l1_l2_pivottable",
@@ -833,7 +1025,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_excel_l2_l3_powerquery",
@@ -850,7 +1046,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_pbi_l0_l1_mslearn_start",
@@ -867,7 +1067,11 @@
       "duration_basis": "official_syllabus",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_pbi_l1_l2_star_schema",
@@ -884,7 +1088,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.96,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_pbi_l2_l3_dax_path",
@@ -901,7 +1109,11 @@
       "duration_basis": "official_syllabus",
       "content_review_status": "reviewed",
       "quality_score": 0.96,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_tableau_l0_l1_getstarted",
@@ -918,7 +1130,11 @@
       "duration_basis": "official_syllabus",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_tableau_l1_l3_filtering",
@@ -935,7 +1151,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.93,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_stats_l0_l1_openstax_ch2",
@@ -952,7 +1172,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "cc_by_4_0"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "cc_by_4_0"
+      }
     },
     {
       "resource_id": "res_stats_l1_l2_openstax_ch9",
@@ -969,7 +1193,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "cc_by_4_0"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "cc_by_4_0"
+      }
     },
     {
       "resource_id": "res_stats_l2_l3_openstax_ch10",
@@ -986,7 +1214,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.95,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "cc_by_4_0"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "cc_by_4_0"
+      }
     },
     {
       "resource_id": "res_analytics_l0_l1_openstax_decision",
@@ -1003,7 +1235,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.93,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "cc_by_4_0"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "cc_by_4_0"
+      }
     },
     {
       "resource_id": "res_analytics_l1_l2_openstax_ds",
@@ -1020,7 +1256,11 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "cc_by_4_0"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "cc_by_4_0"
+      }
     },
     {
       "resource_id": "res_analytics_l2_l3_mslearn_da",
@@ -1037,7 +1277,11 @@
       "duration_basis": "official_syllabus",
       "content_review_status": "reviewed",
       "quality_score": 0.94,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "public_official_docs"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     },
     {
       "resource_id": "res_comm_l0_l3_openstax",
@@ -1053,8 +1297,12 @@
       "duration_hours": 4.0,
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
-      "quality_score": 0.90,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "cc_by_4_0"}
+      "quality_score": 0.9,
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "cc_by_4_0"
+      }
     },
     {
       "resource_id": "res_team_l0_l3_openstax",
@@ -1070,8 +1318,12 @@
       "duration_hours": 4.0,
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
-      "quality_score": 0.90,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "cc_by_4_0"}
+      "quality_score": 0.9,
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "cc_by_4_0"
+      }
     },
     {
       "resource_id": "res_prob_l0_l3_openstax",
@@ -1088,7 +1340,1397 @@
       "duration_basis": "curated_estimate",
       "content_review_status": "reviewed",
       "quality_score": 0.92,
-      "provenance": {"curated_by": "remaster_phase1a", "reviewed_at": "2026-12-07", "rights_basis": "cc_by_4_0"}
+      "provenance": {
+        "curated_by": "remaster_phase1a",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "cc_by_4_0"
+      }
+    },
+    {
+      "resource_id": "res_dw_l0_l1_mslearn_start",
+      "skill": "data warehouse",
+      "title": "Microsoft Learn: Get Started with Data Warehouses in Microsoft Fabric",
+      "type": "module",
+      "provider": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/training/modules/get-started-data-warehouse/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 5.0,
+      "duration_basis": "official_syllabus",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_dw_l1_l2_mslearn_dim",
+      "skill": "data warehouse",
+      "title": "Microsoft Learn: Dimensional Modeling, Fact/Dimension Grain & SCD",
+      "type": "doc",
+      "provider": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 8.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_dw_l2_l3_mslearn_load",
+      "skill": "data warehouse",
+      "title": "Microsoft Learn: Load & Optimize Analytical Data Warehouse Pipelines",
+      "type": "module",
+      "provider": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/training/modules/load-data-into-microsoft-fabric-data-warehouse/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 10.0,
+      "duration_basis": "official_syllabus",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_da_l0_l1_pandas_intro",
+      "skill": "phân tích dữ liệu",
+      "title": "Pandas Getting Started Tutorials: Tabular Exploration & Summary Checks",
+      "type": "doc",
+      "provider": "PyData Pandas",
+      "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 6.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_da_l1_l2_seaborn_dist",
+      "skill": "phân tích dữ liệu",
+      "title": "Seaborn Official Tutorial: Visualizing Distributions & Exploratory Patterns",
+      "type": "doc",
+      "provider": "Seaborn",
+      "url": "https://seaborn.pydata.org/tutorial/distributions.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 7.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_da_l2_l3_openstax_ch3",
+      "skill": "phân tích dữ liệu",
+      "title": "OpenStax Principles of Data Science: Statistical Analysis & Data Interpretation",
+      "type": "book",
+      "provider": "OpenStax",
+      "url": "https://openstax.org/books/principles-data-science/pages/3-introduction",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 9.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "cc_by_4_0"
+      }
+    },
+    {
+      "resource_id": "res_spark_l0_l1_quickstart",
+      "skill": "apache spark",
+      "title": "Apache Spark Official Docs: Quick Start & Distributed DataFrame Basics",
+      "type": "doc",
+      "provider": "Apache Spark",
+      "url": "https://spark.apache.org/docs/latest/quick-start.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 6.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_spark_l1_l2_sql_guide",
+      "skill": "apache spark",
+      "title": "Apache Spark Official Docs: Spark SQL, DataFrames & Execution Plans",
+      "type": "doc",
+      "provider": "Apache Spark",
+      "url": "https://spark.apache.org/docs/latest/sql-programming-guide.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 10.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.96,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_spark_l2_l3_tuning",
+      "skill": "apache spark",
+      "title": "Apache Spark Official Docs: Tuning Spark, Partitioning, Memory & Shuffle",
+      "type": "doc",
+      "provider": "Apache Spark",
+      "url": "https://spark.apache.org/docs/latest/tuning.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 12.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.96,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_etl_l0_l1_azure_etl",
+      "skill": "etl",
+      "title": "Azure Architecture Center: Extract, Transform, and Load (ETL) Concepts",
+      "type": "doc",
+      "provider": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 5.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_etl_l1_l2_adf_pipelines",
+      "skill": "etl",
+      "title": "Microsoft Learn: Pipelines, Activities & Incremental Ingestion Patterns",
+      "type": "doc",
+      "provider": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/data-factory/concepts-pipelines-activities",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 8.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.93,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_etl_l2_l3_fabric_orchestrate",
+      "skill": "etl",
+      "title": "Microsoft Learn: Orchestrate Processes and Data Movement Pipelines",
+      "type": "module",
+      "provider": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/training/modules/use-data-factory-pipelines-fabric/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 10.0,
+      "duration_basis": "official_syllabus",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_airflow_l0_l1_fundamentals",
+      "skill": "airflow",
+      "title": "Apache Airflow Official Docs: Fundamentals & First Pipeline Tutorial",
+      "type": "doc",
+      "provider": "Apache Airflow",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 6.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_airflow_l1_l2_dags",
+      "skill": "airflow",
+      "title": "Apache Airflow Official Docs: DAGs, Dependencies, Scheduling & Backfill",
+      "type": "doc",
+      "provider": "Apache Airflow",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 9.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.96,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_airflow_l2_l3_best_practices",
+      "skill": "airflow",
+      "title": "Apache Airflow Official Docs: Production Best Practices & Task Idempotency",
+      "type": "doc",
+      "provider": "Apache Airflow",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 10.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.96,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_pg_l0_l1_tutorial",
+      "skill": "postgresql",
+      "title": "PostgreSQL Official Docs: Tutorial & Relational Database Fundamentals",
+      "type": "doc",
+      "provider": "PostgreSQL",
+      "url": "https://www.postgresql.org/docs/current/tutorial.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 6.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_pg_l1_l2_indexes",
+      "skill": "postgresql",
+      "title": "PostgreSQL Official Docs: Indexes, Index Types & Query Planning",
+      "type": "doc",
+      "provider": "PostgreSQL",
+      "url": "https://www.postgresql.org/docs/current/indexes.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 9.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.96,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_pg_l2_l3_partitioning",
+      "skill": "postgresql",
+      "title": "PostgreSQL Official Docs: Table Partitioning & Large-Table Maintenance",
+      "type": "doc",
+      "provider": "PostgreSQL",
+      "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 10.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_aws_l0_l1_overview",
+      "skill": "aws",
+      "title": "AWS Whitepaper: Overview of Amazon Web Services Core Infrastructure",
+      "type": "doc",
+      "provider": "AWS Documentation",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 6.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.93,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_aws_l1_l2_s3_guide",
+      "skill": "aws",
+      "title": "AWS Documentation: Amazon S3 User Guide & Data Lake Storage Foundations",
+      "type": "doc",
+      "provider": "AWS Documentation",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 9.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_aws_l2_l3_well_architected",
+      "skill": "aws",
+      "title": "AWS Well-Architected Framework: Reliability, Security & Cost Design",
+      "type": "doc",
+      "provider": "AWS Documentation",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 11.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_arch_l0_l1_azure_db",
+      "skill": "kiến trúc hệ thống",
+      "title": "Azure Architecture Center: Get Started with Database & Data Store Design",
+      "type": "doc",
+      "provider": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/database-get-started",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 6.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_arch_l1_l2_medallion",
+      "skill": "kiến trúc hệ thống",
+      "title": "Microsoft Learn: Medallion Lakehouse Architecture (Bronze, Silver, Gold)",
+      "type": "doc",
+      "provider": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 9.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_arch_l2_l3_analytics_lens",
+      "skill": "kiến trúc hệ thống",
+      "title": "AWS Well-Architected Analytics Lens: End-to-End Data Platform Trade-offs",
+      "type": "doc",
+      "provider": "AWS Documentation",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/analytics-lens.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 12.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.96,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_sec_l0_l1_pg_roles",
+      "skill": "bảo mật dữ liệu",
+      "title": "PostgreSQL Official Docs: Database Roles & Least-Privilege Management",
+      "type": "doc",
+      "provider": "PostgreSQL",
+      "url": "https://www.postgresql.org/docs/current/user-manag.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 5.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_sec_l1_l2_owasp_access",
+      "skill": "bảo mật dữ liệu",
+      "title": "OWASP Cheat Sheet: Access Control, RBAC & Authorization Enforcement",
+      "type": "doc",
+      "provider": "OWASP Foundation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Access_Control_Cheat_Sheet.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 7.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_sec_l2_l3_owasp_crypto",
+      "skill": "bảo mật dữ liệu",
+      "title": "OWASP Cheat Sheet: Cryptographic Storage, Key Lifecycle & Data Protection",
+      "type": "doc",
+      "provider": "OWASP Foundation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 9.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_ml_l0_l1_google_mlcc",
+      "skill": "thuật toán học máy",
+      "title": "Google Machine Learning Crash Course: Supervised Learning Foundations",
+      "type": "course",
+      "provider": "Google Developers",
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 10.0,
+      "duration_basis": "official_syllabus",
+      "content_review_status": "reviewed",
+      "quality_score": 0.96,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_ml_l1_l2_sklearn_start",
+      "skill": "thuật toán học máy",
+      "title": "scikit-learn Official Docs: Getting Started, Pipelines & Estimators",
+      "type": "doc",
+      "provider": "scikit-learn",
+      "url": "https://scikit-learn.org/stable/getting_started.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 9.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_ml_l2_l3_sklearn_cv",
+      "skill": "thuật toán học máy",
+      "title": "scikit-learn Official Docs: Cross-Validation, Leakage Prevention & Scoring",
+      "type": "doc",
+      "provider": "scikit-learn",
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 12.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.96,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_eng_l0_l1_google_tw1",
+      "skill": "tiếng anh chuyên ngành",
+      "title": "Google Technical Writing One: Reading & Writing Clear Technical Docs",
+      "type": "course",
+      "provider": "Google Developers",
+      "url": "https://developers.google.com/tech-writing/one",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 5.0,
+      "duration_basis": "official_syllabus",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_eng_l1_l2_google_tw2",
+      "skill": "tiếng anh chuyên ngành",
+      "title": "Google Technical Writing Two: Structured Design Docs & Precision Editing",
+      "type": "course",
+      "provider": "Google Developers",
+      "url": "https://developers.google.com/tech-writing/two",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 6.0,
+      "duration_basis": "official_syllabus",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_eng_l2_l3_writethedocs",
+      "skill": "tiếng anh chuyên ngành",
+      "title": "Write the Docs Guide: Technical Specifications, RFCs & Engineering Docs",
+      "type": "doc",
+      "provider": "Write the Docs",
+      "url": "https://www.writethedocs.org/guide/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 8.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.93,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_toan_hoc_l0_l1_khan_linalg",
+      "skill": "toán học",
+      "title": "Khan Academy: Linear Algebra Foundations (Vectors, Matrices & Spaces)",
+      "type": "course",
+      "provider": "Khan Academy",
+      "url": "https://www.khanacademy.org/math/linear-algebra",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 10.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_toan_hoc_l1_l2_numpy_linalg",
+      "skill": "toán học",
+      "title": "NumPy Reference: Linear Algebra, Eigenvalues & Matrix Decompositions",
+      "type": "doc",
+      "provider": "NumPy",
+      "url": "https://numpy.org/doc/stable/reference/routines.linalg.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 10.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_toan_hoc_l2_l3_scipy_optimize",
+      "skill": "toán học",
+      "title": "SciPy User Guide: Mathematical Optimization & Numerical Gradient Solvers",
+      "type": "doc",
+      "provider": "SciPy",
+      "url": "https://docs.scipy.org/doc/scipy/tutorial/optimize.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 12.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.93,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_pytorch_l0_l1_basics_intro",
+      "skill": "pytorch",
+      "title": "PyTorch Tutorials: Learn the Basics (Tensors, Datasets & Autograd)",
+      "type": "doc",
+      "provider": "PyTorch",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 8.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.96,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_pytorch_l1_l2_build_model",
+      "skill": "pytorch",
+      "title": "PyTorch Tutorials: Build the Neural Network & Optimization Loop",
+      "type": "doc",
+      "provider": "PyTorch",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 10.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.96,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_pytorch_l2_l3_tuning_guide",
+      "skill": "pytorch",
+      "title": "PyTorch Performance Tuning Guide: Mixed Precision, DataLoader & CUDA",
+      "type": "doc",
+      "provider": "PyTorch",
+      "url": "https://docs.pytorch.org/tutorials/recipes/recipes/tuning_guide.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 12.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_tensorflow_l0_l1_quickstart",
+      "skill": "tensorflow",
+      "title": "TensorFlow Tutorials: Quickstart for Beginners with Keras",
+      "type": "doc",
+      "provider": "TensorFlow",
+      "url": "https://www.tensorflow.org/tutorials/quickstart/beginner",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 6.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_tensorflow_l1_l2_keras_guide",
+      "skill": "tensorflow",
+      "title": "TensorFlow Guide: The Keras Functional API & Custom Training Loops",
+      "type": "doc",
+      "provider": "TensorFlow",
+      "url": "https://www.tensorflow.org/guide/keras",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 10.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_tensorflow_l2_l3_tfdata_perf",
+      "skill": "tensorflow",
+      "title": "TensorFlow Guide: Better Performance with the tf.data API",
+      "type": "doc",
+      "provider": "TensorFlow",
+      "url": "https://www.tensorflow.org/guide/data_performance",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 10.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_nlp_l0_l1_nltk_ch01",
+      "skill": "nlp",
+      "title": "NLTK Book Chapter 1: Language Processing and Python Foundations",
+      "type": "book",
+      "provider": "NLTK Project",
+      "url": "https://www.nltk.org/book/ch01.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 8.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.92,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_nlp_l1_l2_spacy_101",
+      "skill": "nlp",
+      "title": "spaCy 101: Tokenization, Linguistic Features & NLP Pipelines",
+      "type": "doc",
+      "provider": "Explosion / spaCy",
+      "url": "https://spacy.io/usage/spacy-101",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 10.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_nlp_l2_l3_spacy_training",
+      "skill": "nlp",
+      "title": "spaCy Usage: Training Custom NLP Pipelines, Evaluation & Packaging",
+      "type": "doc",
+      "provider": "Explosion / spaCy",
+      "url": "https://spacy.io/usage/training",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 12.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_transformer_l0_l1_illustrated",
+      "skill": "transformer",
+      "title": "The Illustrated Transformer: Self-Attention, Q/K/V and Encoder-Decoder",
+      "type": "article",
+      "provider": "Jay Alammar",
+      "url": "https://jalammar.github.io/illustrated-transformer/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 6.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_transformer_l1_l2_pytorch_seq2seq",
+      "skill": "transformer",
+      "title": "PyTorch Tutorial: Language Translation with nn.Transformer",
+      "type": "doc",
+      "provider": "PyTorch",
+      "url": "https://docs.pytorch.org/tutorials/beginner/translation_transformer.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 12.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_transformer_l2_l3_sdpa_perf",
+      "skill": "transformer",
+      "title": "PyTorch Tutorial: High-Performance Transformers with Scaled Dot Product Attention",
+      "type": "doc",
+      "provider": "PyTorch",
+      "url": "https://docs.pytorch.org/tutorials/intermediate/scaled_dot_product_attention_tutorial.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 12.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_regex_l0_l1_python_howto",
+      "skill": "regex",
+      "title": "Python Documentation: Regular Expression HOWTO",
+      "type": "doc",
+      "provider": "Python Software Foundation",
+      "url": "https://docs.python.org/3/howto/regex.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 4.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_regex_l1_l2_python_re_ref",
+      "skill": "regex",
+      "title": "Python Standard Library: re Module Reference (Groups, Flags & Compiling)",
+      "type": "doc",
+      "provider": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/re.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 5.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_regex_l2_l3_mdn_guide",
+      "skill": "regex",
+      "title": "MDN Web Docs: Regular Expressions Guide (Assertions, Unicode & Lookarounds)",
+      "type": "doc",
+      "provider": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 6.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_computer_vision_l0_l1_skimage_start",
+      "skill": "computer vision",
+      "title": "scikit-image User Guide: Digital Images as NumPy Arrays",
+      "type": "doc",
+      "provider": "scikit-image",
+      "url": "https://scikit-image.org/docs/stable/user_guide/getting_started.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 8.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.93,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_computer_vision_l1_l2_cs231n_cnn",
+      "skill": "computer vision",
+      "title": "Stanford CS231n: Convolutional Neural Networks for Visual Recognition",
+      "type": "module",
+      "provider": "Stanford CS231n",
+      "url": "https://cs231n.github.io/convolutional-networks/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 12.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.96,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_computer_vision_l2_l3_torchvision_det",
+      "skill": "computer vision",
+      "title": "PyTorch Tutorials: TorchVision Object Detection Finetuning",
+      "type": "doc",
+      "provider": "PyTorch",
+      "url": "https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 14.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_opencv_l0_l1_learnopencv_start",
+      "skill": "opencv",
+      "title": "LearnOpenCV: Getting Started with OpenCV (Read, Display & Write Images)",
+      "type": "article",
+      "provider": "LearnOpenCV",
+      "url": "https://learnopencv.com/getting-started-with-opencv/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 6.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.92,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_opencv_l1_l2_learnopencv_contours",
+      "skill": "opencv",
+      "title": "LearnOpenCV: Contour Detection & Morphological Processing in Python and C++",
+      "type": "article",
+      "provider": "LearnOpenCV",
+      "url": "https://learnopencv.com/contour-detection-using-opencv-python-c/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 8.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.93,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_opencv_l2_l3_github_cpp_samples",
+      "skill": "opencv",
+      "title": "OpenCV Official Repository: 4.x C++ Vision & Calibration Samples",
+      "type": "project",
+      "provider": "OpenCV GitHub",
+      "url": "https://github.com/opencv/opencv/tree/4.x/samples/cpp",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 12.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.93,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_c_plus_plus_l0_l1_learncpp_intro",
+      "skill": "c++",
+      "title": "LearnCpp: Introduction to C++ & Compilation Model",
+      "type": "doc",
+      "provider": "LearnCpp",
+      "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-cplusplus/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 10.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_c_plus_plus_l1_l2_cppref_memory",
+      "skill": "c++",
+      "title": "cppreference: Dynamic Memory Management & Smart Pointers",
+      "type": "doc",
+      "provider": "cppreference.com",
+      "url": "https://en.cppreference.com/cpp/memory",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 12.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_c_plus_plus_l2_l3_cmake_tutorial",
+      "skill": "c++",
+      "title": "CMake Official Tutorial: Multi-Target C++ Builds & Packaging",
+      "type": "doc",
+      "provider": "Kitware / CMake",
+      "url": "https://cmake.org/cmake/help/latest/guide/tutorial/index.html",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 14.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_ci_cd_l0_l1_gha_quickstart",
+      "skill": "ci/cd",
+      "title": "GitHub Docs: GitHub Actions Quickstart & Workflow Syntax",
+      "type": "doc",
+      "provider": "GitHub Docs",
+      "url": "https://docs.github.com/en/actions/get-started/quickstart",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 4.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_ci_cd_l1_l2_gha_python",
+      "skill": "ci/cd",
+      "title": "GitHub Docs: Building and Testing Python Workflows in GitHub Actions",
+      "type": "doc",
+      "provider": "GitHub Docs",
+      "url": "https://docs.github.com/en/actions/tutorials/build-and-test-code/python",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 6.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_ci_cd_l2_l3_docker_gha",
+      "skill": "ci/cd",
+      "title": "Docker Docs: Configure GitHub Actions CI/CD for Container Images",
+      "type": "doc",
+      "provider": "Docker Docs",
+      "url": "https://docs.docker.com/build/ci/github-actions/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 8.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_kubernetes_l0_l1_basics",
+      "skill": "kubernetes",
+      "title": "Kubernetes Official Tutorials: Kubernetes Basics (Cluster, Pods & Services)",
+      "type": "module",
+      "provider": "Kubernetes.io",
+      "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 0,
+      "level_to": 1,
+      "duration_hours": 8.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.96,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_kubernetes_l1_l2_deployments",
+      "skill": "kubernetes",
+      "title": "Kubernetes Concepts: Deployments, Rolling Updates & Rollbacks",
+      "type": "doc",
+      "provider": "Kubernetes.io",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 1,
+      "level_to": 2,
+      "duration_hours": 10.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.95,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
+    },
+    {
+      "resource_id": "res_kubernetes_l2_l3_memory_limits",
+      "skill": "kubernetes",
+      "title": "Kubernetes Tasks: Assign Memory Resources & Limits to Containers",
+      "type": "doc",
+      "provider": "Kubernetes.io",
+      "url": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
+      "language": "en",
+      "cost": "free",
+      "level_from": 2,
+      "level_to": 3,
+      "duration_hours": 10.0,
+      "duration_basis": "curated_estimate",
+      "content_review_status": "reviewed",
+      "quality_score": 0.94,
+      "provenance": {
+        "curated_by": "remaster_phase1b_w1",
+        "reviewed_at": "2026-12-07",
+        "rights_basis": "public_official_docs"
+      }
     }
   ]
 }

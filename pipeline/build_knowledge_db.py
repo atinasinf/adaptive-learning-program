@@ -25,8 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from pipeline.text_norm import normalize_skill_name, slugify_skill_id
-from scripts.check_links import normalize_url
+from pipeline.text_norm import normalize_skill_name, normalize_url, slugify_skill_id
 
 DEFAULT_OUTPUT = ROOT / "storage" / "knowledge.duckdb"
 EMBEDDING_DIM = 384
@@ -265,7 +264,11 @@ def _resolve_multi_hop(alias_map: dict[str, str], name: str) -> str:
     return current
 
 
-def load_silver_bundle(root: Path, scope: Literal["slice3", "all"] = "slice3") -> dict[str, Any]:
+def load_silver_bundle(
+    root: Path,
+    scope: Literal["slice3", "all"] = "slice3",
+    cluster: str | None = None,
+) -> dict[str, Any]:
     """Load Bronze + Curated sources and normalize them into a validated Silver bundle."""
     curated_dir = root / "data" / "curated"
     input_files = [
@@ -295,10 +298,16 @@ def load_silver_bundle(root: Path, scope: Literal["slice3", "all"] = "slice3") -
     if unknown_manifest_roles:
         raise ValueError(f"Manifest roles missing from data/roles.json: {unknown_manifest_roles}")
 
-    selected_roles = [r for r in manifest.roles if scope == "all" or r.slice == scope]
+    valid_cluster_ids = {c.cluster_id for c in manifest.clusters}
+    if cluster is not None and cluster not in valid_cluster_ids:
+        raise ValueError(f"Unknown cluster={cluster!r}; expected one of {sorted(valid_cluster_ids)}")
+    if cluster is not None:
+        selected_roles = [r for r in manifest.roles if r.cluster_id == cluster]
+    else:
+        selected_roles = [r for r in manifest.roles if scope == "all" or r.slice == scope]
     if not selected_roles:
-        raise ValueError(f"No roles matched scope={scope!r}")
-    if scope == "all" and not (15 <= len(selected_roles) <= 25):
+        raise ValueError(f"No roles matched scope={scope!r}, cluster={cluster!r}")
+    if cluster is None and scope == "all" and not (15 <= len(selected_roles) <= 25):
         raise ValueError(f"Full scope expects 15-25 roles per AGENTS.md, got {len(selected_roles)}")
     selected_role_ids = {r.role_id for r in selected_roles}
     active_cluster_ids = {r.cluster_id for r in selected_roles}
@@ -587,6 +596,7 @@ def load_silver_bundle(root: Path, scope: Literal["slice3", "all"] = "slice3") -
 
     return {
         "scope": scope,
+        "cluster": cluster,
         "manifest_hash": manifest_hash,
         "git_sha": _detect_git_sha(root),
         "clusters": [c.model_dump() for c in clusters],
@@ -1236,9 +1246,10 @@ def build_knowledge_db(
     root: Path = ROOT,
     output_path: Path = DEFAULT_OUTPUT,
     scope: Literal["slice3", "all"] = "slice3",
+    cluster: str | None = None,
 ) -> dict[str, Any]:
     """Build knowledge.duckdb atomically via a temporary file after passing all 7 Quality Gates."""
-    bundle = load_silver_bundle(root, scope=scope)
+    bundle = load_silver_bundle(root, scope=scope, cluster=cluster)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = output_path.with_name(f"{output_path.name}.{os.getpid()}.{uuid4().hex[:8]}.tmp")
     _cleanup_tmp(tmp_path)
@@ -1269,6 +1280,7 @@ def build_knowledge_db(
     return {
         "output_path": str(output_path),
         "scope": scope,
+        "cluster": cluster,
         "build_id": meta[0],
         "counts": {
             "clusters": len(bundle["clusters"]),
@@ -1287,11 +1299,12 @@ def build_knowledge_db(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build storage/knowledge.duckdb and verify 7 Quality Gates.")
     parser.add_argument("--scope", choices=("slice3", "all"), default="slice3")
+    parser.add_argument("--cluster", default=None)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args(argv)
     try:
-        summary = build_knowledge_db(root=args.root, output_path=args.output, scope=args.scope)
+        summary = build_knowledge_db(root=args.root, output_path=args.output, scope=args.scope, cluster=args.cluster)
     except QualityGateError as exc:
         print(json.dumps({"status": "FAILED", "gates": exc.report}, ensure_ascii=False, indent=2))
         return 1

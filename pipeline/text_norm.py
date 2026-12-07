@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from urllib.parse import urlsplit, urlunsplit
 
 _SPECIAL_SLUG_TOKENS = (
     ("asp.net core", "asp_net_core"),
@@ -37,3 +38,11 @@ def slugify_skill_id(name: str) -> str:
     if not slug:
         raise ValueError(f"Could not produce a valid skill_id slug from {name!r}")
     return slug
+
+
+def normalize_url(url: str) -> str:
+    """Canonicalize HTTP(S) URL scheme/host, strip trailing path slash and fragment."""
+    parsed = urlsplit(url.strip())
+    if parsed.scheme.lower() not in {"http", "https"} or not parsed.netloc:
+        raise ValueError("URL must use HTTP(S) and include a hostname")
+    return urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path.rstrip("/"), parsed.query, ""))

@@ -30,3 +30,6 @@ data/link_review_attestation.json
 **/*.key
 **/*token*
 .streamlit/secrets.toml
+storage/*.duckdb*
+storage/*.sqlite*
+storage/*.db*

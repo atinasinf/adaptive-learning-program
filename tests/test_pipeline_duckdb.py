@@ -15,7 +15,7 @@ from pipeline.build_knowledge_db import (
     build_knowledge_db,
     run_quality_gates,
 )
-from pipeline.text_norm import normalize_skill_name, slugify_skill_id
+from pipeline.text_norm import normalize_skill_name, normalize_url, slugify_skill_id
 
 
 def test_slugify_skill_id_handles_vietnamese_and_special_tokens() -> None:
@@ -28,6 +28,9 @@ def test_slugify_skill_id_handles_vietnamese_and_special_tokens() -> None:
     assert slugify_skill_id("CI/CD") == "ci_cd"
     assert normalize_skill_name("  Spring   Boot ") == "spring boot"
     assert len({slugify_skill_id(x) for x in ("c", "c#", "c++", ".net", ".net core")}) == 5
+    assert normalize_url(" HTTPS://Docs.Python.org/3/tutorial/#intro ") == "https://docs.python.org/3/tutorial"
+    with pytest.raises(ValueError, match="HTTP"):
+        normalize_url("ftp://example.com/file")
 
 
 def test_build_knowledge_db_slice3_passes_all_7_gates(tmp_path: Path) -> None:
@@ -165,3 +168,35 @@ def test_unknown_prereq_scope_role_fails_loudly(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="unknown scope_role_id"):
         load_silver_bundle(fake_root, scope="slice3")
+
+
+def test_build_knowledge_db_data_ai_cluster_passes_all_7_gates(tmp_path: Path) -> None:
+    out_db = tmp_path / "knowledge_data_ai.duckdb"
+    summary = build_knowledge_db(output_path=out_db, cluster="data_ai")
+
+    assert out_db.exists()
+    assert all(g["passed"] for g in summary["gates"].values())
+    assert summary["counts"]["clusters"] == 1
+    assert summary["counts"]["roles"] == 10
+    assert summary["counts"]["skills"] == 36
+
+    conn = duckdb.connect(str(out_db), read_only=True)
+    try:
+        meta = conn.execute(
+            "SELECT role_count, skill_count, gate_status FROM pipeline_metadata"
+        ).fetchone()
+        assert meta == (10, 36, "PASSED")
+
+        q_counts = conn.execute(
+            """
+            SELECT r.role_id, COUNT(q.question_id)
+            FROM roles r
+            LEFT JOIN interview_questions q ON r.role_id = q.role_id
+            GROUP BY r.role_id
+            ORDER BY r.role_id
+            """
+        ).fetchall()
+        assert len(q_counts) == 10
+        assert all(cnt >= 8 for _, cnt in q_counts)
+    finally:
+        conn.close()

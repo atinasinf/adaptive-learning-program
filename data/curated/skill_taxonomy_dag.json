@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "scope": "slice3_foundation",
+  "scope": "slice3_plus_data_ai",
   "skills": [
     {
       "canonical_name": "java",
@@ -1057,87 +1057,2058 @@
       "is_schedulable_in_tech_dag": false,
       "description_vi": "Khoanh vùng sự cố có hệ thống, tách giảm tác động tức thời khỏi sửa nguyên nhân gốc và thiết lập phòng ngừa.",
       "effort_tiers": []
+    },
+    {
+      "canonical_name": "data warehouse",
+      "display_name_vi": "Thiết kế & Quản trị Data Warehouse",
+      "skill_type": "concept_architecture",
+      "domain_tag": "data_engineering",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Thiết kế kho dữ liệu phân tích theo Star Schema, quản lý lịch sử thay đổi (SCD), nạp tăng trưởng và tối ưu truy vấn báo cáo.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Xây dựng mô hình Star Schema cho dữ liệu bán lẻ gồm 1 bảng Fact đơn hàng và 3 bảng Dimension (ngày, sản phẩm, khách hàng) trên kho dữ liệu phân tích.",
+          "checkpoint_criteria": [
+            "Xác định rõ grain một dòng của bảng Fact và tránh trộn hai mức chi tiết trong cùng bảng",
+            "Tách khóa thay thế (surrogate key) khỏi khóa nghiệp vụ nguồn để nối Fact với Dimension",
+            "Viết truy vấn đối soát tổng doanh thu giữa bảng nguồn OLTP và Star Schema khớp 100%"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Cài đặt chiều biến đổi chậm SCD Type 2 cho bảng nhân viên/khách hàng và quy trình nạp tăng trưởng theo watermark ngày cập nhật.",
+          "checkpoint_criteria": [
+            "Theo dõi lịch sử thuộc tính bằng cặp cột effective_from, effective_to và is_current",
+            "Xử lý nạp tăng trưởng (incremental load) bảo đảm chạy lại nhiều lần không sinh dòng trùng",
+            "Giải thích đúng trường hợp dùng SCD Type 1, Type 2 hoặc junk/degenerate dimension"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Thiết kế kho dữ liệu hợp nhất nhiều nguồn có conformed dimension, phân vùng bảng Fact lớn, bảng tổng hợp (aggregate table) và kiểm toán đối soát.",
+          "checkpoint_criteria": [
+            "Thiết kế conformed dimension dùng chung cho nhiều bảng Fact (bán hàng, tồn kho, giao vận)",
+            "Cấu hình partitioning/clustering theo cột lọc ngày để giảm lượng dữ liệu quét cho BI",
+            "Xử lý late-arriving fact/dimension bằng bản ghi chờ (inferred member)",
+            "Thiết lập bộ kiểm tra tự động đối soát tổng kiểm và phát hiện sai lệch giữa các tầng"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "phân tích dữ liệu",
+      "display_name_vi": "Phân tích & Khám phá Dữ liệu",
+      "skill_type": "concept_architecture",
+      "domain_tag": "data_analytics",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Khám phá dữ liệu có hệ thống, kiểm tra chất lượng mẫu, phân tích phân đoạn và kiểm chứng giả thuyết phục vụ quyết định.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Thực hiện EDA tập dữ liệu giao dịch thương mại điện tử: kiểm kê kiểu dữ liệu, tỷ lệ thiếu/trùng, phân phối và giá trị ngoại lai.",
+          "checkpoint_criteria": [
+            "Lập hồ sơ chất lượng dữ liệu (missing rate, duplicate keys, giá trị bất thường theo nghiệp vụ)",
+            "Chọn đúng thước đo trung tâm (median/IQR vs mean/std) dựa trên hình dạng phân phối",
+            "Tạo biểu đồ phân phối và so sánh nhóm có nhãn trục, đơn vị và phạm vi mẫu rõ ràng"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Phân tích phễu chuyển đổi và giữ chân theo cohort người dùng trên các kênh thu hút, đối chiếu giả thuyết cạnh tranh bằng phân đoạn.",
+          "checkpoint_criteria": [
+            "Kiểm tra hiện tượng nghịch lý Simpson khi gộp chung các phân đoạn có quy mô khác nhau",
+            "Phân loại cơ chế dữ liệu thiếu (MCAR, MAR, MNAR) trước khi chọn cách xử lý hoặc giữ nguyên",
+            "Xây bảng giữ chân cohort chuẩn xác theo tháng đăng ký đầu tiên của khách hàng"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 24.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Điều tra biến động chỉ số trên dữ liệu nhiều chiều, tách biến gây nhiễu (confounder) và soạn báo cáo đề xuất hành động kèm giới hạn dữ liệu.",
+          "checkpoint_criteria": [
+            "Phân biệt tương quan quan sát với quan hệ nhân quả và nêu rõ biến gây nhiễu tiềm ẩn",
+            "Kiểm tra tính ổn định của kết luận khi cắt lọc hoặc loại bỏ nhóm ngoại lai cực đoan",
+            "Kiểm chứng độ nhạy (sensitivity check) trước khi đề xuất thay đổi sản phẩm hay ngân sách",
+            "Trình bày kết quả ngắn gọn kèm giả định, phạm vi dữ liệu và mức độ bất định"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "apache spark",
+      "display_name_vi": "Xử lý dữ liệu phân tán với Apache Spark",
+      "skill_type": "framework_tool",
+      "domain_tag": "data_engineering",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Xử lý dữ liệu khối lượng lớn phân tán bằng PySpark DataFrame, Spark SQL, tối ưu shuffle và xử lý lệch phân vùng.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Viết job PySpark đọc tệp Parquet/CSV sự kiện, chuẩn hóa schema tường minh, lọc tổng hợp bằng DataFrame API và ghi ra thư mục phân vùng theo ngày.",
+          "checkpoint_criteria": [
+            "Khai báo StructType schema tường minh khi đọc dữ liệu thay vì phụ thuộc inferSchema",
+            "Phân biệt transformation (lazy evaluation) và action kích hoạt thực thi DAG",
+            "Ghi kết quả dạng Parquet nén hợp lý và kiểm tra số dòng đầu vào/ra"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 24.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Xây dựng job Spark SQL nối bảng sự kiện lớn với bảng danh mục nhỏ bằng broadcast join, lọc trước khi nối và đọc kế hoạch thực thi .explain().",
+          "checkpoint_criteria": [
+            "Áp dụng broadcast join hợp lý cho bảng dimension nhỏ để tránh shuffle cả hai phía",
+            "Đọc được Physical Plan qua explain() để nhận diện Exchange (shuffle) và PartitionPruning",
+            "Phân biệt repartition và coalesce khi kiểm soát số lượng file Parquet đầu ra"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 30.0,
+          "default_hours": 24.0,
+          "mini_project_template_vi": "Chẩn đoán và tối ưu job PySpark gặp data skew và OOM executor qua Spark UI, áp dụng AQE hoặc key salting và đối soát kết quả.",
+          "checkpoint_criteria": [
+            "Nhận diện task straggler, spill memory/disk và shuffle read lớn trên Spark UI",
+            "Xử lý data skew bằng Adaptive Query Execution (AQE) hoặc salting key khi nối bảng lớn",
+            "Tránh dùng Python UDF chậm khi đã có hàm built-in hoặc Pandas UDF vector hóa",
+            "Đo thời gian chạy, lượng shuffle trước/sau tối ưu và kiểm chứng tổng kiểm đầu ra không đổi"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "etl",
+      "display_name_vi": "Xây dựng Pipeline ETL & ELT",
+      "skill_type": "concept_architecture",
+      "domain_tag": "data_engineering",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Trích xuất, kiểm tra schema, biến đổi và nạp dữ liệu tin cậy theo cơ chế incremental, idempotent và đối soát chất lượng.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Xây pipeline Python/SQL trích xuất tệp CSV/JSON nguồn, kiểm tra kiểu dữ liệu/cột bắt buộc, tách bản ghi lỗi ra bảng quarantine và nạp bảng sạch.",
+          "checkpoint_criteria": [
+            "Tách rõ 3 giai đoạn extract, transform, load và so sánh được ETL với ELT",
+            "Kiểm tra schema đầu vào và cô lập bản ghi sai định dạng kèm lý do thay vì bỏ qua âm thầm",
+            "Lưu nhật ký mỗi lần chạy (run_id, thời gian, số dòng đọc/ghi/lỗi)"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Cài đặt pipeline nạp tăng trưởng theo watermark kết hợp cửa sổ lookback xử lý dữ liệu đến muộn và MERGE/upsert chống trùng khi chạy lại.",
+          "checkpoint_criteria": [
+            "Bảo đảm tính idempotent: chạy lại cùng cửa sổ thời gian cho kết quả giống hệt nhau",
+            "Khử trùng bản ghi cập nhật bằng khóa nghiệp vụ và dấu thời gian mới nhất",
+            "Xử lý dữ liệu đến muộn (late-arriving data) bằng lookback window hoặc ghi nhận bổ sung"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Thiết kế kiến trúc pipeline đa tầng (Bronze/Silver/Gold) có Data Contract, kiểm tra chất lượng tự động và quy trình replay an toàn.",
+          "checkpoint_criteria": [
+            "Áp dụng Data Contract để phát hiện breaking schema change ở ranh giới ingestion",
+            "Thiết lập đối soát tự động (row count, null rate, tổng tiền) chặn đẩy dữ liệu hỏng sang Gold",
+            "Hoán đổi bảng/partition nguyên tử (write-audit-publish) để người dùng không thấy dữ liệu dở dang",
+            "Thiết kế quy trình replay/reprocess lịch sử khi cần sửa logic biến đổi"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "airflow",
+      "display_name_vi": "Điều phối Workflow với Apache Airflow",
+      "skill_type": "framework_tool",
+      "domain_tag": "data_engineering",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Lập lịch, điều phối phụ thuộc, cấu hình retry/alert và chạy backfill an toàn cho pipeline dữ liệu bằng Apache Airflow.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Dựng Airflow cục bộ qua Docker Compose và viết một DAG 3 task phụ thuộc tuyến tính xử lý dữ liệu ngày, kiểm tra UI và log từng task.",
+          "checkpoint_criteria": [
+            "Phân biệt đúng schedule interval, logical_date (execution date) và data_interval",
+            "Khai báo dependency rõ ràng giữa các task bằng >> hoặc TaskFlow API",
+            "Đọc được task log trên Airflow UI để khoanh vùng task thất bại"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Thiết kế DAG có chia nhánh, retry với exponential backoff, execution_timeout và chạy backfill 14 ngày theo logical_date không ghi trùng.",
+          "checkpoint_criteria": [
+            "Truyền cửa sổ ngày từ context (`ds`/`data_interval_start`) thay vì gọi `datetime.now()` trong task",
+            "Cấu hình `retries`, `retry_delay`, `execution_timeout` và `max_active_runs` tránh nghẽn worker",
+            "Chạy backfill nhiều ngày lịch sử sạch sẽ mà không làm hỏng dữ liệu các ngày khác"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 26.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Chuẩn hóa DAG production theo best practices: tách xử lý nặng sang worker ngoài, dùng deferrable operator/Dataset, cảnh báo SLA và viết test DAG.",
+          "checkpoint_criteria": [
+            "Không gọi truy vấn DB hoặc xử lý dữ liệu ở top-level file DAG gây quá tải Scheduler",
+            "Dùng Airflow Connections/Variables hoặc Secret Backend thay vì hardcode mật khẩu trong code",
+            "Cấu hình SLA miss / failure callback gửi cảnh báo kèm thông tin dag_id, run_id, log URL",
+            "Viết pytest kiểm tra DAG import không lỗi, không có chu trình và đủ cấu hình owner/retry"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "postgresql",
+      "display_name_vi": "Quản trị & Tối ưu PostgreSQL",
+      "skill_type": "framework_tool",
+      "domain_tag": "data_backend",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Vận hành cơ sở dữ liệu PostgreSQL, thiết kế index, phân vùng bảng lớn, tối ưu truy vấn và kiểm soát đồng thời MVCC.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Khởi tạo PostgreSQL trong Docker, thiết kế 4 bảng quan hệ với kiểu dữ liệu chuẩn (TIMESTAMPTZ, NUMERIC, JSONB) và thao tác sao lưu/khôi phục bằng pg_dump.",
+          "checkpoint_criteria": [
+            "Sử dụng đúng kiểu dữ liệu PostgreSQL (NUMERIC cho tiền, TIMESTAMPTZ cho thời gian, TEXT/VARCHAR)",
+            "Tạo khóa chính, khóa ngoại, ràng buộc UNIQUE/CHECK và thao tác cơ bản qua psql",
+            "Sao lưu và khôi phục thành công một cơ sở dữ liệu mẫu bằng pg_dump/pg_restore"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Phân tích và tăng tốc truy vấn trên bảng 500.000 dòng bằng B-Tree, Partial Index, GIN index cho JSONB và đọc kết quả EXPLAIN (ANALYZE, BUFFERS).",
+          "checkpoint_criteria": [
+            "Đọc được EXPLAIN (ANALYZE, BUFFERS) để phân biệt shared hit/read, Seq Scan và Index Scan",
+            "Chọn đúng B-Tree composite index, Partial Index hoặc GIN index cho JSONB/mảng",
+            "Hiểu sự đánh đổi giữa tốc độ đọc và chi phí ghi/dung lượng khi thêm index"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 26.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Triển khai declarative range partitioning cho bảng sự kiện lớn, kiểm tra lock khi tạo index CONCURRENTLY và theo dõi autovacuum/bloat.",
+          "checkpoint_criteria": [
+            "Thiết lập range partitioning theo tháng và xác minh partition pruning trong execution plan",
+            "Giải thích cơ chế MVCC, dead tuples và vai trò của autovacuum chống transaction ID wraparound",
+            "Phát hiện truy vấn khóa bảng qua pg_stat_activity / pg_locks khi ghi đồng thời",
+            "Áp dụng CREATE INDEX CONCURRENTLY và mở rộng cột an toàn không khóa bảng production"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "aws",
+      "display_name_vi": "Hạ tầng Dữ liệu Đám mây AWS",
+      "skill_type": "framework_tool",
+      "domain_tag": "cloud_infra",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Triển khai lưu trữ dữ liệu (S3), phân quyền IAM theo nguyên tắc tối thiểu quyền và thiết kế hạ tầng dữ liệu trên AWS.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Thiết lập cấu trúc Data Lake trên Amazon S3 theo vùng raw/curated, gắn quy tắc lifecycle và tạo IAM policy giới hạn quyền đọc/ghi theo tiền tố.",
+          "checkpoint_criteria": [
+            "Phân biệt IAM User, Role, Policy và gắn quyền tối thiểu (least privilege) theo resource ARN",
+            "Chặn truy cập công khai (Block Public Access) và tổ chức bucket S3 theo tiền tố phân vùng ngày",
+            "Thao tác đồng bộ dữ liệu và kiểm tra đối tượng bằng AWS CLI an toàn"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Thiết kế luồng xử lý dữ liệu trên AWS kết hợp S3, VPC subnet riêng, KMS mã hóa dữ liệu và thu thập log giám sát qua CloudWatch.",
+          "checkpoint_criteria": [
+            "Cấu hình mã hóa dữ liệu lưu trữ trên S3/RDS (SSE-S3 hoặc KMS) và truyền tải qua TLS",
+            "Phân biệt public subnet và private subnet trong VPC cho cơ sở dữ liệu và worker xử lý",
+            "Thiết lập CloudWatch Logs và cảnh báo chi phí/lỗi job chạy theo ngưỡng"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 28.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Đánh giá kiến trúc nền tảng dữ liệu AWS theo Well-Architected Framework: tối ưu chi phí S3 Intelligent-Tiering/compute và phương án phục hồi sự cố.",
+          "checkpoint_criteria": [
+            "Tối ưu chi phí lưu trữ S3 (lifecycle transition, nén Parquet) và lựa chọn compute phù hợp tải",
+            "Thiết kế phương án sao lưu, RPO/RTO và chịu lỗi Multi-AZ cho dịch vụ dữ liệu chính",
+            "Tránh lỗi bảo mật IAM wildcard (`*`) và cross-account access không kiểm soát",
+            "Theo dõi dữ liệu quét (Athena/Redshift/Glue) để ngăn truy vấn quét toàn bộ S3 gây đội chi phí"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "kiến trúc hệ thống",
+      "display_name_vi": "Kiến trúc Hệ thống & Nền tảng Dữ liệu",
+      "skill_type": "concept_architecture",
+      "domain_tag": "data_architecture",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Thiết kế ranh giới thành phần, luồng dữ liệu đầu cuối, cân bằng độ trễ/khả dụng/chi phí và định nghĩa chỉ số SLO.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Vẽ sơ đồ thành phần và luồng dữ liệu cho hệ thống bán hàng: phân tách cơ sở dữ liệu giao dịch (OLTP) khỏi kho phân tích (OLAP) và giải thích lựa chọn lưu trữ.",
+          "checkpoint_criteria": [
+            "Xác định ranh giới từng thành phần (nguồn thu thập, hàng đợi, xử lý, lưu trữ, tiêu thụ)",
+            "Phân biệt nhu cầu OLTP (truy vấn điểm, ACID) và OLAP (quét cột tổng hợp lớn)",
+            "Ước lượng lưu lượng bản ghi, dung lượng tăng trưởng và chu kỳ cập nhật dữ liệu"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Thiết kế nền tảng dữ liệu Medallion (Bronze/Silver/Gold) hợp nhất 3 hệ thống nguồn, tách tải bằng message queue và xử lý lỗi từng tầng.",
+          "checkpoint_criteria": [
+            "So sánh trade-off giữa xử lý batch định kỳ và streaming/micro-batch theo yêu cầu độ trễ",
+            "Thiết kế tầng Bronze lưu nguyên bản (immutable) giúp phục hồi và chạy lại khi đổi logic",
+            "Chỉ ra failure mode ở mỗi thành phần (nguồn sập, queue đầy, schema lệch) và cách cô lập lỗi"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 28.0,
+          "default_hours": 24.0,
+          "mini_project_template_vi": "Viết Architecture Decision Record (ADR) cho nền tảng dữ liệu doanh nghiệp gồm thiết kế chịu lỗi, mục tiêu SLO/SLI, Data Lineage và mô hình chi phí.",
+          "checkpoint_criteria": [
+            "Định nghĩa SLI/SLO đo được cho độ tươi dữ liệu (freshness), độ đầy đủ và thời gian khôi phục",
+            "Loại bỏ điểm lỗi đơn lẻ (SPOF) và thiết kế cơ chế backpressure khi tải nguồn tăng đột biến",
+            "Cân bằng chi phí compute/storage/egress dựa trên khối lượng công việc thực tế",
+            "Trình bày rõ lựa chọn bị loại bỏ và lý do đánh đổi trong tài liệu ADR"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "bảo mật dữ liệu",
+      "display_name_vi": "Bảo mật & Quản trị Dữ liệu",
+      "skill_type": "concept_architecture",
+      "domain_tag": "data_architecture",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Phân loại dữ liệu nhạy cảm (PII), kiểm soát truy cập tối thiểu quyền, mã hóa dữ liệu và nhật ký kiểm toán truy cập.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Lập bảng phân loại dữ liệu (Public, Internal, Confidential, PII) cho hệ thống khách hàng và thiết lập vai trò truy cập chỉ đọc ở tầng phân tích.",
+          "checkpoint_criteria": [
+            "Nhận diện đầy đủ trường PII/nhạy cảm (CCCD, số điện thoại, email, thông tin thanh toán)",
+            "Cấu hình Role/RBAC theo nguyên tắc tối thiểu quyền thay vì cấp quyền superuser cho BI",
+            "Không lưu thông tin đăng nhập DB, API key hoặc dữ liệu khách hàng thật vào Git/notebook"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Triển khai Row-Level Security (RLS) trên PostgreSQL theo khu vực/đại lý và tạo view che/băm dữ liệu cá nhân (masking/hashing) cho nhóm phân tích.",
+          "checkpoint_criteria": [
+            "Viết và kiểm thử chính sách RLS xác nhận người dùng vùng A không đọc được dòng của vùng B",
+            "Áp dụng che dữ liệu (dynamic masking) hoặc hashing có salt/HMAC thay vì để lộ dữ liệu gốc",
+            "Tách biệt hoàn toàn dữ liệu production khỏi môi trường dev/staging bằng dữ liệu giả lập"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Thiết kế kiến trúc bảo mật nền tảng dữ liệu: mã hóa lưu trữ/truyền tải, vòng đời khóa KMS, nhật ký kiểm toán và quy trình xóa dữ liệu theo yêu cầu.",
+          "checkpoint_criteria": [
+            "Phân tách vai trò quản lý khóa mã hóa (KMS) khỏi vai trò quản trị lưu trữ dữ liệu",
+            "Thiết lập audit log ghi nhận ai truy vấn bảng nhạy cảm vào thời điểm nào và cảnh báo bất thường",
+            "Xây quy trình ẩn danh/xóa dữ liệu khách hàng nhất quán trên các bảng lịch sử và bản sao lưu",
+            "Đánh giá rủi ro rò rỉ dữ liệu qua xuất CSV, log ứng dụng và quyền chia sẻ dashboard"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "thuật toán học máy",
+      "display_name_vi": "Thuật toán Học máy Ứng dụng",
+      "skill_type": "hard_core",
+      "domain_tag": "ml_ai",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Xây dựng baseline, trích xuất đặc trưng, kiểm chứng chéo tránh data leakage, tinh chỉnh siêu tham số và đánh giá theo chi phí lỗi.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 20.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng mô hình baseline phân loại và hồi quy bằng scikit-learn Pipeline (tiền xử lý + mô hình) trên tập train/test tách riêng.",
+          "checkpoint_criteria": [
+            "Đặt mọi bước fit scaler/imputer/encoder bên trong Pipeline để không rò rỉ dữ liệu test",
+            "So sánh mô hình học máy với baseline đơn giản (Dummy/Logistic Regression/Linear)",
+            "Giải thích sự đánh đổi bias-variance và phát hiện overfitting qua sai số train vs validation"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 26.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Giải bài toán phân loại mất cân bằng lớp bằng Stratified/Time-based Cross-Validation, chọn metric phù hợp chi phí lỗi và tinh chỉnh ngưỡng quyết định.",
+          "checkpoint_criteria": [
+            "Chọn chiến lược chia dữ liệu đúng cấu trúc (GroupKFold, TimeSeriesSplit, StratifiedKFold)",
+            "Không dùng Accuracy trên dữ liệu lệch lớp; đánh giá theo PR-AUC, F-beta hoặc ma trận chi phí",
+            "Giữ tập holdout test hoàn toàn tách biệt khỏi quá trình tìm siêu tham số"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 32.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Hoàn thiện mô hình dự báo dữ liệu bảng (Gradient Boosting/Random Forest) có hiệu chuẩn xác suất, phân tích lỗi theo phân khúc và giám sát drift.",
+          "checkpoint_criteria": [
+            "Hiệu chuẩn xác suất dự đoán (Platt scaling/Isotonic) và kiểm tra Reliability Curve khi ra quyết định theo rủi ro",
+            "Kiểm tra data leakage theo thời gian (point-in-time) và phân tích sai số trên từng phân khúc quan trọng",
+            "Giải thích đóng góp đặc trưng (permutation importance/SHAP) có kiểm chứng tương quan giả",
+            "Thiết lập chỉ báo theo dõi suy giảm mô hình (data/concept drift) sau triển khai"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "tiếng anh chuyên ngành",
+      "display_name_vi": "Tiếng Anh Chuyên ngành Kỹ thuật & Dữ liệu",
+      "skill_type": "soft_meta",
+      "domain_tag": "soft_skills",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Đọc hiểu tài liệu kỹ thuật chính thức, RFC, paper học máy và viết đặc tả, báo cáo kỹ thuật súc tích bằng tiếng Anh.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Đọc hướng dẫn chính thức của một thư viện/công cụ dữ liệu (SQL/Python/scikit-learn), lập bảng 30 thuật ngữ kèm nghĩa ngữ cảnh và tóm tắt cấu hình.",
+          "checkpoint_criteria": [
+            "Tra cứu đúng trang tài liệu chính thức, phân biệt tham số bắt buộc, tùy chọn và giá trị mặc định",
+            "Hiểu chính xác thông báo lỗi, warning deprecation và chú thích phiên bản",
+            "Tóm tắt được quy trình thiết lập bằng tiếng Việt mà không dịch máy sai thuật ngữ"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 10.0,
+          "max_hours": 18.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Đọc đặc tả RFC hoặc changelog phiên bản mới và viết tài liệu mô tả thay đổi/API/PR bằng tiếng Anh rõ ràng, súc tích.",
+          "checkpoint_criteria": [
+            "Nhận diện được từ khóa ràng buộc trong đặc tả kỹ thuật (MUST, SHOULD, MAY, deprecated)",
+            "Viết câu chủ động ngắn gọn mô tả lỗi, bước tái hiện và thay đổi trong PR/ticket",
+            "Không dùng câu mơ hồ khi nêu điều kiện biên hoặc hành vi khi lỗi"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 22.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Đọc phân tích một tài liệu kiến trúc hoặc bài báo học máy tiếng Anh (phương pháp, giả định, đánh giá thực nghiệm) và viết bản đối chiếu phản biện.",
+          "checkpoint_criteria": [
+            "Tách bạch giả định thực nghiệm, dữ liệu đánh giá và giới hạn áp dụng của phương pháp trong paper",
+            "Đối chiếu được ưu/nhược điểm giữa hai phương án kỹ thuật từ tài liệu gốc tiếng Anh",
+            "Trình bày tài liệu thiết kế (Design Doc / ADR) bằng tiếng Anh mạch lạc cho đội kỹ thuật",
+            "Trích dẫn chính xác nguồn chính thức và điều kiện phiên bản áp dụng"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "toán học",
+      "display_name_vi": "Toán học cho Học máy",
+      "skill_type": "hard_core",
+      "domain_tag": "ml_ai",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Đại số tuyến tính, giải tích đa biến, tối ưu hóa và biến đổi ma trận phục vụ hiểu thuật toán, hàm mất mát và tính ổn định số học.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 14.0,
+          "max_hours": 24.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Cài đặt các phép tính vector, chuẩn L1/L2, độ tương đồng cosine và nhân ma trận bằng NumPy trên tập embedding mẫu.",
+          "checkpoint_criteria": [
+            "Giải thích đúng ý nghĩa hình học của dot product, chuẩn L2 và phép chiếu vector",
+            "Kiểm tra khớp chiều ma trận (shape broadcasting) trước mọi phép nhân batch",
+            "Viết unit test đối chiếu phép tính ma trận tự cài với numpy.linalg"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 18.0,
+          "max_hours": 32.0,
+          "default_hours": 24.0,
+          "mini_project_template_vi": "Tính gradient giải tích cho hàm mất mát logistic regression có L2 regularization và đối chiếu với sai phân hữu hạn (finite difference).",
+          "checkpoint_criteria": [
+            "Áp dụng đúng chain rule cho mạng tuyến tính nhiều lớp và hàm softmax/sigmoid",
+            "Xác minh gradient giải tích khớp sai phân số với sai số dưới 1e-6",
+            "Giải thích tác động của eigenvalue/SVD tới hiện tượng đa cộng tuyến và giảm chiều PCA"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 22.0,
+          "max_hours": 38.0,
+          "default_hours": 28.0,
+          "mini_project_template_vi": "Phân tích tràn số (overflow/underflow) trong cross-entropy, cài đặt log-sum-exp ổn định số học và so sánh tốc độ hội tụ SGD với Adam trên bài toán lồi.",
+          "checkpoint_criteria": [
+            "Xử lý ổn định số học cho softmax và binary cross-entropy ở mức logit cực đoan",
+            "Liên hệ điều kiện lồi, Hessian/condition number với lựa chọn learning rate",
+            "Đánh giá hiệu chỉnh xác suất (calibration) khi dùng class weight cho dữ liệu lệch"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "pytorch",
+      "display_name_vi": "PyTorch & Huấn luyện mạng nơ-ron",
+      "skill_type": "framework_tool",
+      "domain_tag": "ml_ai",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Xây dựng Dataset/DataLoader, thiết kế mạng nn.Module, vòng lặp huấn luyện tái lập và tối ưu hiệu năng suy luận bằng PyTorch.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 22.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Viết Dataset và DataLoader tùy biến từ file CSV/ảnh, kiểm tra tensor shape/dtype và chạy backward pass với autograd.",
+          "checkpoint_criteria": [
+            "Phân biệt đúng shape, device (CPU/CUDA) và dtype của tensor đầu vào/nhãn",
+            "Viết được lớp Dataset trả về cặp (features, label) có kiểm tra biên độ dài",
+            "Giải thích cơ chế tích lũy gradient và lý do cần gọi zero_grad() mỗi step"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 30.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Huấn luyện mô hình nn.Module hoàn chỉnh có tách model.train()/eval(), torch.no_grad(), cố định seed và lưu/tải checkpoint kèm trạng thái optimizer.",
+          "checkpoint_criteria": [
+            "Chuyển đúng model.eval() và torch.no_grad()/inference_mode() khi đánh giá validation",
+            "Lưu và khôi phục checkpoint (model, optimizer, epoch, best_metric) tái lập được",
+            "Kiểm tra sanity check overfit 1 batch nhỏ trước khi chạy toàn bộ tập huấn luyện"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 36.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Tối ưu pipeline PyTorch bằng mixed precision (AMP), pin_memory/num_workers, torch.compile hoặc xuất ONNX kèm kiểm tra sai số đầu ra.",
+          "checkpoint_criteria": [
+            "Đo nghẽn DataLoader vs GPU compute bằng PyTorch Profiler trước khi tinh chỉnh",
+            "Áp dụng autocast và GradScaler đúng cách khi huấn luyện FP16/BF16",
+            "Viết test đối chiếu đầu ra ONNX/compiled với mô hình eager FP32 trong ngưỡng dung sai"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "tensorflow",
+      "display_name_vi": "TensorFlow & Keras",
+      "skill_type": "framework_tool",
+      "domain_tag": "ml_ai",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Xây dựng mô hình Keras, pipeline dữ liệu tf.data thông lượng cao và đóng gói SavedModel/TFLite cho môi trường serving.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 20.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Huấn luyện mô hình phân loại bằng Keras Sequential API với compile/fit/evaluate và vẽ lịch sử loss/metric.",
+          "checkpoint_criteria": [
+            "Chọn đúng loss (Categorical vs SparseCategoricalCrossentropy) theo định dạng nhãn",
+            "Dùng EarlyStopping và ModelCheckpoint đúng metric validation",
+            "Lưu và tải lại mô hình định dạng .keras kiểm tra dự đoán khớp trên mẫu cố định"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 28.0,
+          "default_hours": 20.0,
+          "mini_project_template_vi": "Xây dựng mô hình đa đầu vào bằng Keras Functional API kết hợp pipeline tf.data đọc từ file và custom training step với tf.GradientTape.",
+          "checkpoint_criteria": [
+            "Thiết kế luồng tf.data (shuffle, map, batch, prefetch) không rò rỉ dữ liệu test",
+            "Viết custom train_step kế thừa keras.Model với GradientTape chính xác",
+            "Kiểm soát tham số training=True/False cho BatchNormalization và Dropout khi suy luận"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 34.0,
+          "default_hours": 24.0,
+          "mini_project_template_vi": "Tối ưu hiệu năng đọc dữ liệu tf.data (cache, interleave, AUTOTUNE), biên dịch @tf.function không bị re-tracing và xuất SavedModel có signature cố định.",
+          "checkpoint_criteria": [
+            "Phát hiện và loại bỏ hiện tượng @tf.function retracing khi biến đổi shape đầu vào",
+            "Cấu hình SavedModel serving signature kèm tiền xử lý gắn liền trong đồ thị",
+            "Đo thông lượng mẫu/giây trước và sau khi tối ưu pipeline tf.data"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "nlp",
+      "display_name_vi": "Xử lý ngôn ngữ tự nhiên (NLP)",
+      "skill_type": "hard_core",
+      "domain_tag": "nlp",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Chuẩn hóa văn bản tiếng Việt/Anh, tách từ, biểu diễn đặc trưng, xử lý nhãn lệch và phân tích lỗi cho bài toán phân loại, trích xuất và tìm kiếm.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 22.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng bộ phân loại tin nhắn/ticket tiếng Việt dùng chuẩn hóa Unicode NFC, tách từ và baseline TF-IDF + Logistic Regression.",
+          "checkpoint_criteria": [
+            "Chuẩn hóa Unicode về NFC, xử lý dấu câu, chữ hoa/thường và khoảng trắng nhất quán",
+            "Đóng gói TfidfVectorizer + Classifier trong Pipeline tránh fit trên tập test",
+            "Báo cáo macro-F1 và confusion matrix thay vì chỉ nhìn accuracy"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 30.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Xây dựng pipeline trích xuất thực thể (NER) hoặc phân loại đa nhãn với spaCy/PyTorch, xử lý mất cân bằng lớp và lập bảng phân loại lỗi theo nhóm văn bản.",
+          "checkpoint_criteria": [
+            "Xử lý hiệu quả văn bản ngắn, từ viết tắt và nhãn hiếm bằng class weight/oversampling hợp lý",
+            "Phân tách lỗi tiền xử lý (encoding, tokenization) với lỗi giới hạn mô hình",
+            "Thiết lập tập test kiểm tra hồi quy cho các trường hợp biên ngôn ngữ tiếng Việt"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 36.0,
+          "default_hours": 26.0,
+          "mini_project_template_vi": "Thiết kế hệ thống tìm kiếm kết hợp BM25 và vector embedding cho kho tài liệu tiếng Việt, đánh giá bằng Recall@k, MRR và phân tích lát cắt truy vấn.",
+          "checkpoint_criteria": [
+            "Đánh giá riêng theo lát cắt truy vấn (từ khóa chính xác, đồng nghĩa, lỗi chính tả)",
+            "Cân bằng trọng số kết hợp lexical và semantic trên tập truy vấn có nhãn chuẩn",
+            "Kiểm soát độ trễ truy vấn và bộ nhớ chỉ mục khi mở rộng tập tài liệu"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "transformer",
+      "display_name_vi": "Kiến trúc Transformer & Mô hình ngôn ngữ",
+      "skill_type": "concept_architecture",
+      "domain_tag": "nlp",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Cơ chế self-attention, subword tokenization, fine-tuning mô hình pretrained và tối ưu bộ nhớ/độ trễ suy luận Transformer.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 20.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Cài đặt khối Scaled Dot-Product Self-Attention và Multi-Head Attention bằng PyTorch, kiểm chứng padding mask và causal mask.",
+          "checkpoint_criteria": [
+            "Giải thích vai trò chia cho căn bậc hai của d_k và ý nghĩa ma trận Q, K, V",
+            "Áp dụng đúng attention_mask để token padding không đóng góp trọng số attention",
+            "Hiểu cơ chế subword tokenizer (BPE/WordPiece) và xử lý văn bản vượt max_length"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 30.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Fine-tune mô hình Transformer phân loại văn bản với dynamic padding, linear warmup + cosine decay, gradient clipping và đánh giá theo lát cắt độ dài.",
+          "checkpoint_criteria": [
+            "Dùng dynamic padding theo batch giúp giảm đệm thừa so với pad cứng max_length",
+            "Phát hiện và ngăn overfit bằng theo dõi train/val loss và weight decay phù hợp",
+            "Kiểm chứng hiệu năng trên nhóm câu ngắn, câu dài và văn bản bị cắt bớt"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 38.0,
+          "default_hours": 28.0,
+          "mini_project_template_vi": "Tối ưu suy luận và fine-tuning Transformer bằng PyTorch SDPA/FlashAttention, LoRA/PEFT hoặc lượng tử hóa INT8 kèm benchmark độ trễ p95 và độ chính xác.",
+          "checkpoint_criteria": [
+            "Tính toán được bộ nhớ VRAM của tham số, optimizer state, gradient và KV-cache",
+            "So sánh trade-off tốc độ/VRAM/F1 trước và sau khi nén hoặc bật SDPA",
+            "Thiết lập bộ test giữ chất lượng sau lượng tử hóa trên tập kiểm chuẩn cố định"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "regex",
+      "display_name_vi": "Biểu thức chính quy (Regex)",
+      "skill_type": "hard_core",
+      "domain_tag": "nlp",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Thiết kế biểu thức chính quy chính xác, dễ bảo trì cho trích xuất, kiểm định và ẩn danh dữ liệu văn bản, đồng thời phòng tránh ReDoS.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 5.0,
+          "max_hours": 10.0,
+          "default_hours": 7.0,
+          "mini_project_template_vi": "Viết script Python dùng module re để trích xuất mã đơn hàng, ngày tháng và chuẩn hóa khoảng trắng từ log giao dịch.",
+          "checkpoint_criteria": [
+            "Sử dụng đúng character class, quantifier, anchor (^, $, \\b) và escape ký tự đặc biệt",
+            "Phân biệt chính xác re.match(), re.search() và re.findall()",
+            "Kiểm thử cả chuỗi khớp hợp lệ lẫn chuỗi không khớp và chuỗi rỗng"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 7.0,
+          "max_hours": 14.0,
+          "default_hours": 10.0,
+          "mini_project_template_vi": "Xây dựng bộ ẩn danh PII (email, số điện thoại Việt Nam, CCCD) dùng named capturing group, re.compile() và cờ Unicode.",
+          "checkpoint_criteria": [
+            "Dùng named group (?P<name>...) và non-capturing group (?:...) để code rõ ràng",
+            "Biên dịch sẵn pattern bằng re.compile() và tránh tham lam quá mức bằng *?/+?",
+            "Kiểm tra bảo toàn ngữ cảnh văn bản tiếng Việt có dấu quanh vùng thay thế"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 9.0,
+          "max_hours": 18.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Kiểm toán và sửa các pattern có nguy cơ catastrophic backtracking (ReDoS) bằng lookahead/lookbehind, giới hạn định lượng và benchmark trên đầu vào độc hại.",
+          "checkpoint_criteria": [
+            "Nhận diện được mẫu lặp lồng nhau (nested quantifier) gây bùng nổ thời gian O(2^n)",
+            "Dùng lookaround, ranh giới từ và cấu trúc tách bạch để loại bỏ backtracking thừa",
+            "Chạy test thời gian xử lý trên chuỗi biên dài/sai định dạng dưới ngưỡng mili-giây"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "computer vision",
+      "display_name_vi": "Thị giác máy tính (Computer Vision)",
+      "skill_type": "hard_core",
+      "domain_tag": "computer_vision",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Biểu diễn ảnh số, tăng cường dữ liệu an toàn nhãn, huấn luyện mô hình phân loại/phát hiện vật thể và đánh giá theo điều kiện chụp thực tế.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 12.0,
+          "max_hours": 22.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Thao tác ảnh số dưới dạng mảng NumPy (H, W, C), chuyển đổi không gian màu RGB/Grayscale/HSV, lọc nhiễu và phát hiện biên Canny/Sobel.",
+          "checkpoint_criteria": [
+            "Hiểu thứ tự kênh màu, chuẩn hóa dải giá trị [0, 255] sang [0, 1] và tràn số uint8",
+            "Phân tích histogram độ sáng/độ tương phản để nhận diện ảnh cháy sáng hoặc thiếu sáng",
+            "Kiểm tra kích thước và hướng ảnh (EXIF orientation) trước khi đưa vào mô hình"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 16.0,
+          "max_hours": 30.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Huấn luyện mô hình CNN phân loại lỗi sản phẩm với augmentation bảo toàn nhãn và đánh giá riêng theo từng góc camera/ánh sáng.",
+          "checkpoint_criteria": [
+            "Tránh phép biến đổi làm sai nhãn (ví dụ lật ngang ký tự OCR hoặc cắt mất vật thể nhỏ)",
+            "Chia tập train/val/test theo lô sản xuất/phiên chụp để tránh rò rỉ khung hình liên tiếp",
+            "Chọn ngưỡng quyết định dựa trên chi phí bỏ sót lỗi (FN) và báo giả (FP)"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 20.0,
+          "max_hours": 38.0,
+          "default_hours": 28.0,
+          "mini_project_template_vi": "Fine-tune mô hình phát hiện vật thể/phân vùng ảnh, tinh chỉnh ngưỡng IoU/NMS và tối ưu độ trễ suy luận trên ảnh độ phân giải cao.",
+          "checkpoint_criteria": [
+            "Tính và diễn giải đúng mAP@0.5, mAP@0.5:0.95 theo từng kích thước vật thể",
+            "Kiểm soát tỷ lệ khung hình (letterbox) và quy đổi chính xác tọa độ bounding box",
+            "Đo FPS/p95 latency đầu cuối gồm cả bước decode, tiền xử lý và NMS"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "opencv",
+      "display_name_vi": "Xử lý ảnh với OpenCV",
+      "skill_type": "framework_tool",
+      "domain_tag": "computer_vision",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Đọc/ghi ảnh và luồng video, biến đổi hình học, lọc hình thái học và tối ưu pipeline thị giác thời gian thực trên Python và C++.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 8.0,
+          "max_hours": 16.0,
+          "default_hours": 12.0,
+          "mini_project_template_vi": "Viết module OpenCV Python đọc ảnh, chuyển BGR sang RGB, letterbox resize về kích thước chuẩn và xử lý an toàn file ảnh hỏng.",
+          "checkpoint_criteria": [
+            "Kiểm tra giá trị None từ cv2.imread và trạng thái ret từ VideoCapture.read()",
+            "Chuyển đổi đúng không gian màu BGR mặc định của OpenCV sang RGB cho mô hình",
+            "Lưu và kiểm chứng ảnh đầu ra cùng tọa độ hộp giới hạn trên ảnh test cố định"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 12.0,
+          "max_hours": 22.0,
+          "default_hours": 16.0,
+          "mini_project_template_vi": "Xây dựng pipeline tách vùng khuyết tật bằng adaptive threshold, phép toán hình thái học (erode/dilate), findContours và biến đổi phối cảnh.",
+          "checkpoint_criteria": [
+            "Lọc nhiễu contour theo diện tích, tỷ lệ cạnh và độ lồi (solidity) có kiểm chứng",
+            "Áp dụng phép biến đổi affine/homography và ánh xạ ngược tọa độ về ảnh gốc chính xác",
+            "Viết test tự động kiểm tra diện tích/tọa độ đầu ra trên bộ ảnh tổng hợp chuẩn"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 16.0,
+          "max_hours": 30.0,
+          "default_hours": 22.0,
+          "mini_project_template_vi": "Triển khai hiệu chuẩn camera (camera calibration), giải nén méo ống kính và tối ưu pipeline xử lý luồng video đa khung hình với cv::Mat.",
+          "checkpoint_criteria": [
+            "Tính ma trận nội/ngoại tại của camera và kiểm tra sai số tái chiếu (reprojection error)",
+            "Tái sử dụng bộ đệm cv::Mat để giảm cấp phát bộ nhớ trên luồng video tốc độ cao",
+            "Đo riêng thời gian decode frame, tiền xử lý OpenCV và truyền dữ liệu sang GPU/inference"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "c++",
+      "display_name_vi": "Lập trình C++ hiệu năng cao",
+      "skill_type": "hard_core",
+      "domain_tag": "systems_core",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Quản lý bộ nhớ an toàn theo RAII, con trỏ thông minh, STL, đa luồng và xây dựng module C++ tối ưu độ trễ cho hệ thống AI/CV.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 14.0,
+          "max_hours": 26.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Viết chương trình C++17 xử lý mảng ảnh/vector số thực bằng std::vector, truyền tham chiếu const& và biên dịch với cảnh báo -Wall -Wextra.",
+          "checkpoint_criteria": [
+            "Phân biệt truyền theo giá trị, tham chiếu (const&) và con trỏ để tránh sao chép thừa",
+            "Biên dịch sạch không cảnh báo với -Wall -Wextra và tách rõ file header (.hpp) / nguồn (.cpp)",
+            "Sử dụng đúng container STL (vector, span/string_view, unordered_map) và xử lý lỗi biên"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 18.0,
+          "max_hours": 34.0,
+          "default_hours": 24.0,
+          "mini_project_template_vi": "Cài đặt bộ xử lý hậu kỳ NMS/tiling dùng RAII, std::unique_ptr/shared_ptr, move semantics và kiểm tra rò rỉ bộ nhớ bằng AddressSanitizer.",
+          "checkpoint_criteria": [
+            "Quản lý vòng đời tài nguyên hoàn toàn theo RAII và smart pointer, không dùng raw new/delete",
+            "Tránh lỗi dangling reference/iterator invalidation khi thay đổi vector",
+            "Chạy test qua AddressSanitizer và UndefinedBehaviorSanitizer không phát hiện lỗi"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 22.0,
+          "max_hours": 40.0,
+          "default_hours": 30.0,
+          "mini_project_template_vi": "Đóng gói thư viện C++ với CMake, chạy đa luồng an toàn (mutex/thread pool) hoặc tạo binding pybind11 cho Python kèm benchmark độ trễ.",
+          "checkpoint_criteria": [
+            "Cấu hình CMake sạch liên kết thư viện ngoài (OpenCV/ONNX Runtime) ở chế độ Release (-O3)",
+            "Đảm bảo không xảy ra data race trên ThreadSanitizer khi xử lý song song",
+            "Đo và chứng minh mức giảm p95 latency/CPU khi chuyển khâu nóng từ Python sang C++"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "ci/cd",
+      "display_name_vi": "Tích hợp & Triển khai liên tục (CI/CD)",
+      "skill_type": "concept_architecture",
+      "domain_tag": "mlops",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Tự động hóa kiểm thử, đánh giá chất lượng mô hình, đóng gói artifact có phiên bản, phân phối an toàn và rollback không gián đoạn.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 6.0,
+          "max_hours": 14.0,
+          "default_hours": 9.0,
+          "mini_project_template_vi": "Thiết lập GitHub Actions workflow chạy ruff lint và pytest tự động cho mọi pull request trước khi cho phép merge.",
+          "checkpoint_criteria": [
+            "Cấu hình trigger đúng trên pull_request và push lên nhánh chính",
+            "Tách rõ bước cài phụ thuộc, lint và unit test với mã thoát fail rõ ràng",
+            "Kích hoạt branch protection yêu cầu status check xanh mới được merge"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 10.0,
+          "max_hours": 20.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Xây dựng pipeline build-test-package tự động đóng gói Docker image gắn thẻ commit SHA/semver, đẩy lên registry và kiểm tra mô hình trên tập validation chuẩn.",
+          "checkpoint_criteria": [
+            "Dùng cache phụ thuộc đúng lockfile để rút ngắn thời gian chạy CI",
+            "Gắn thẻ artifact bất biến (git SHA/digest) thay vì ghi đè tag latest",
+            "Chặn promotion lên staging nếu metric đánh giá ngoại tuyến tụt dưới ngưỡng baseline"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 14.0,
+          "max_hours": 26.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Triển khai luồng CD lên staging/production dùng OIDC không lưu secret tĩnh, canary rollout có ngưỡng lỗi tự động rollback và kiểm chứng đường khôi phục.",
+          "checkpoint_criteria": [
+            "Xác thực cloud qua OIDC/short-lived token thay vì lưu access key dài hạn",
+            "Đặt ngưỡng promotion/rollback rõ ràng (tỷ lệ lỗi 5xx, p95 latency, model schema)",
+            "Diễn tập rollback về bản phát hành ổn định trước đó và đo thời gian khôi phục"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical_name": "kubernetes",
+      "display_name_vi": "Điều phối Container với Kubernetes",
+      "skill_type": "framework_tool",
+      "domain_tag": "mlops",
+      "is_schedulable_in_tech_dag": true,
+      "description_vi": "Triển khai, mở rộng, giám sát sức khỏe pod và quản lý tài nguyên CPU/RAM/GPU cho dịch vụ suy luận và tác vụ ML trên Kubernetes.",
+      "effort_tiers": [
+        {
+          "from_level": 0,
+          "to_level": 1,
+          "min_hours": 10.0,
+          "max_hours": 20.0,
+          "default_hours": 14.0,
+          "mini_project_template_vi": "Triển khai một dịch vụ Python inference lên cluster cục bộ (kind/minikube) bằng manifest Deployment và Service, kiểm tra qua kubectl.",
+          "checkpoint_criteria": [
+            "Phân biệt vai trò Pod, ReplicaSet, Deployment và Service (ClusterIP/NodePort)",
+            "Đọc được sự kiện và log sự cố bằng kubectl describe pod, kubectl logs, get events",
+            "Tách cấu hình môi trường khỏi image bằng ConfigMap và Secret"
+          ]
+        },
+        {
+          "from_level": 1,
+          "to_level": 2,
+          "min_hours": 14.0,
+          "max_hours": 26.0,
+          "default_hours": 18.0,
+          "mini_project_template_vi": "Cấu hình startupProbe, readinessProbe, livenessProbe và chiến lược RollingUpdate (maxUnavailable/maxSurge) cho dịch vụ tải trọng số mô hình chậm.",
+          "checkpoint_criteria": [
+            "Phân biệt startupProbe (chờ nạp model), readinessProbe (nhận traffic) và livenessProbe (restart)",
+            "Thực hiện rolling update không rớt request và rollback bằng kubectl rollout undo",
+            "Chẩn đoán nhanh nguyên nhân ImagePullBackOff, CrashLoopBackOff và Pod Pending"
+          ]
+        },
+        {
+          "from_level": 2,
+          "to_level": 3,
+          "min_hours": 18.0,
+          "max_hours": 34.0,
+          "default_hours": 24.0,
+          "mini_project_template_vi": "Thiết lập CPU/Memory requests & limits chính xác theo tải thực, HorizontalPodAutoscaler và PodDisruptionBudget cho dịch vụ ML chịu tải cao.",
+          "checkpoint_criteria": [
+            "Đặt memory request = limit hoặc theo sát peak RSS để phòng OOMKilled (Exit 137)",
+            "Cấu hình HPA theo CPU/custom latency metric và kiểm tra ổn định scale-up/scale-down",
+            "Bảo vệ tính sẵn sàng khi nâng cấp node bằng PodDisruptionBudget và graceful shutdown (preStop)"
+          ]
+        }
+      ]
     }
   ],
   "skill_aliases": [
-    {"alias_raw": "java 17", "canonical_name": "java", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "java17", "canonical_name": "java", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "core java", "canonical_name": "java", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "jdk", "canonical_name": "java", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "jvm", "canonical_name": "java", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "springboot", "canonical_name": "spring boot", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "spring-boot", "canonical_name": "spring boot", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "spring framework", "canonical_name": "spring boot", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "spring mvc", "canonical_name": "spring boot", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "spring data jpa", "canonical_name": "spring boot", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "restful api", "canonical_name": "rest api", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "restful", "canonical_name": "rest api", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "rest apis", "canonical_name": "rest api", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "web api", "canonical_name": "rest api", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "t-sql", "canonical_name": "sql", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "tsql", "canonical_name": "sql", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "pl/sql", "canonical_name": "sql", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "ansi sql", "canonical_name": "sql", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "rdbms", "canonical_name": "sql", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "github", "canonical_name": "git", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "git/github", "canonical_name": "git", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "gitlab", "canonical_name": "git", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "version control", "canonical_name": "git", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "dockerfile", "canonical_name": "docker", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "docker compose", "canonical_name": "docker", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "docker-compose", "canonical_name": "docker", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "containerization", "canonical_name": "docker", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "linux server", "canonical_name": "linux", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "ubuntu", "canonical_name": "linux", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "bash", "canonical_name": "linux", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "linux cli", "canonical_name": "linux", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "html5", "canonical_name": "html", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "semantic html", "canonical_name": "html", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "css3", "canonical_name": "css", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "flexbox", "canonical_name": "css", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "css grid", "canonical_name": "css", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "js", "canonical_name": "javascript", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "jscript", "canonical_name": "javascript", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "es6", "canonical_name": "javascript", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "es6+", "canonical_name": "javascript", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "ecmascript", "canonical_name": "javascript", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "react", "canonical_name": "reactjs", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "react.js", "canonical_name": "reactjs", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "react.js / reactjs", "canonical_name": "reactjs", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "react hooks", "canonical_name": "reactjs", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "redux toolkit", "canonical_name": "redux", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "rtk", "canonical_name": "redux", "source": "curated_v1", "is_ambiguous": true},
-    {"alias_raw": "react-redux", "canonical_name": "redux", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "ts", "canonical_name": "typescript", "source": "curated_v1", "is_ambiguous": true},
-    {"alias_raw": "tsx", "canonical_name": "typescript", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "ui/ux", "canonical_name": "thiết kế ui ux", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "ui ux", "canonical_name": "thiết kế ui ux", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "ux design", "canonical_name": "thiết kế ui ux", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "figma", "canonical_name": "thiết kế ui ux", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "python3", "canonical_name": "python", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "py", "canonical_name": "python", "source": "curated_v1", "is_ambiguous": true},
-    {"alias_raw": "python pandas", "canonical_name": "pandas", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "dataframe", "canonical_name": "pandas", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "ms excel", "canonical_name": "excel", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "microsoft excel", "canonical_name": "excel", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "pivot table", "canonical_name": "excel", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "power query", "canonical_name": "excel", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "powerbi", "canonical_name": "power bi", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "power-bi", "canonical_name": "power bi", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "pbi", "canonical_name": "power bi", "source": "curated_v1", "is_ambiguous": true},
-    {"alias_raw": "dax", "canonical_name": "power bi", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "tableau desktop", "canonical_name": "tableau", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "tableau public", "canonical_name": "tableau", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "statistics", "canonical_name": "thống kê", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "xác suất thống kê", "canonical_name": "thống kê", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "a/b testing", "canonical_name": "thống kê", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "analytical thinking", "canonical_name": "tư duy phân tích", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "kpi analysis", "canonical_name": "tư duy phân tích", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "data storytelling", "canonical_name": "tư duy phân tích", "source": "curated_v1", "is_ambiguous": false},
-    {"alias_raw": "communication", "canonical_name": "giao tiếp", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "teamwork", "canonical_name": "làm việc nhóm", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "problem solving", "canonical_name": "giải quyết vấn đề", "source": "legacy_alias", "is_ambiguous": false},
-    {"alias_raw": "xử lý vấn đề", "canonical_name": "giải quyết vấn đề", "source": "legacy_alias", "is_ambiguous": false}
+    {
+      "alias_raw": "java 17",
+      "canonical_name": "java",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "java17",
+      "canonical_name": "java",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "core java",
+      "canonical_name": "java",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "jdk",
+      "canonical_name": "java",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "jvm",
+      "canonical_name": "java",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "springboot",
+      "canonical_name": "spring boot",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "spring-boot",
+      "canonical_name": "spring boot",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "spring framework",
+      "canonical_name": "spring boot",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "spring mvc",
+      "canonical_name": "spring boot",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "spring data jpa",
+      "canonical_name": "spring boot",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "restful api",
+      "canonical_name": "rest api",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "restful",
+      "canonical_name": "rest api",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "rest apis",
+      "canonical_name": "rest api",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "web api",
+      "canonical_name": "rest api",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "t-sql",
+      "canonical_name": "sql",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "tsql",
+      "canonical_name": "sql",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "pl/sql",
+      "canonical_name": "sql",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ansi sql",
+      "canonical_name": "sql",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "rdbms",
+      "canonical_name": "sql",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "github",
+      "canonical_name": "git",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "git/github",
+      "canonical_name": "git",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "gitlab",
+      "canonical_name": "git",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "version control",
+      "canonical_name": "git",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "dockerfile",
+      "canonical_name": "docker",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "docker compose",
+      "canonical_name": "docker",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "docker-compose",
+      "canonical_name": "docker",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "containerization",
+      "canonical_name": "docker",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "linux server",
+      "canonical_name": "linux",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ubuntu",
+      "canonical_name": "linux",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "bash",
+      "canonical_name": "linux",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "linux cli",
+      "canonical_name": "linux",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "html5",
+      "canonical_name": "html",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "semantic html",
+      "canonical_name": "html",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "css3",
+      "canonical_name": "css",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "flexbox",
+      "canonical_name": "css",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "css grid",
+      "canonical_name": "css",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "js",
+      "canonical_name": "javascript",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "jscript",
+      "canonical_name": "javascript",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "es6",
+      "canonical_name": "javascript",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "es6+",
+      "canonical_name": "javascript",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ecmascript",
+      "canonical_name": "javascript",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "react",
+      "canonical_name": "reactjs",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "react.js",
+      "canonical_name": "reactjs",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "react.js / reactjs",
+      "canonical_name": "reactjs",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "react hooks",
+      "canonical_name": "reactjs",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "redux toolkit",
+      "canonical_name": "redux",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "rtk",
+      "canonical_name": "redux",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "react-redux",
+      "canonical_name": "redux",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ts",
+      "canonical_name": "typescript",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "tsx",
+      "canonical_name": "typescript",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ui/ux",
+      "canonical_name": "thiết kế ui ux",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ui ux",
+      "canonical_name": "thiết kế ui ux",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ux design",
+      "canonical_name": "thiết kế ui ux",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "figma",
+      "canonical_name": "thiết kế ui ux",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "python3",
+      "canonical_name": "python",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "py",
+      "canonical_name": "python",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "python pandas",
+      "canonical_name": "pandas",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "dataframe",
+      "canonical_name": "pandas",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ms excel",
+      "canonical_name": "excel",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "microsoft excel",
+      "canonical_name": "excel",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "pivot table",
+      "canonical_name": "excel",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "power query",
+      "canonical_name": "excel",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "powerbi",
+      "canonical_name": "power bi",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "power-bi",
+      "canonical_name": "power bi",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "pbi",
+      "canonical_name": "power bi",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "dax",
+      "canonical_name": "power bi",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "tableau desktop",
+      "canonical_name": "tableau",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "tableau public",
+      "canonical_name": "tableau",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "statistics",
+      "canonical_name": "thống kê",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "xác suất thống kê",
+      "canonical_name": "thống kê",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "a/b testing",
+      "canonical_name": "thống kê",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "analytical thinking",
+      "canonical_name": "tư duy phân tích",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "kpi analysis",
+      "canonical_name": "tư duy phân tích",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "data storytelling",
+      "canonical_name": "tư duy phân tích",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "communication",
+      "canonical_name": "giao tiếp",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "teamwork",
+      "canonical_name": "làm việc nhóm",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "problem solving",
+      "canonical_name": "giải quyết vấn đề",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "xử lý vấn đề",
+      "canonical_name": "giải quyết vấn đề",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "dwh",
+      "canonical_name": "data warehouse",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "data warehousing",
+      "canonical_name": "data warehouse",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "kho dữ liệu",
+      "canonical_name": "data warehouse",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "star schema",
+      "canonical_name": "data warehouse",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "dimensional modeling",
+      "canonical_name": "data warehouse",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "data analysis",
+      "canonical_name": "phân tích dữ liệu",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "exploratory data analysis",
+      "canonical_name": "phân tích dữ liệu",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "eda",
+      "canonical_name": "phân tích dữ liệu",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "data exploration",
+      "canonical_name": "phân tích dữ liệu",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "spark",
+      "canonical_name": "apache spark",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "pyspark",
+      "canonical_name": "apache spark",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "spark sql",
+      "canonical_name": "apache spark",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "elt",
+      "canonical_name": "etl",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "etl/elt",
+      "canonical_name": "etl",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "extract transform load",
+      "canonical_name": "etl",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "data pipeline",
+      "canonical_name": "etl",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "apache airflow",
+      "canonical_name": "airflow",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "airflow dag",
+      "canonical_name": "airflow",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "workflow orchestration",
+      "canonical_name": "airflow",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "postgres",
+      "canonical_name": "postgresql",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "postgre sql",
+      "canonical_name": "postgresql",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "psql",
+      "canonical_name": "postgresql",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "pg",
+      "canonical_name": "postgresql",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "amazon web services",
+      "canonical_name": "aws",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "amazon s3",
+      "canonical_name": "aws",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "aws iam",
+      "canonical_name": "aws",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "aws glue",
+      "canonical_name": "aws",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "system architecture",
+      "canonical_name": "kiến trúc hệ thống",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "data architecture",
+      "canonical_name": "kiến trúc hệ thống",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "kiến trúc dữ liệu",
+      "canonical_name": "kiến trúc hệ thống",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "medallion architecture",
+      "canonical_name": "kiến trúc hệ thống",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "data security",
+      "canonical_name": "bảo mật dữ liệu",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "data governance",
+      "canonical_name": "bảo mật dữ liệu",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "pii protection",
+      "canonical_name": "bảo mật dữ liệu",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "row-level security",
+      "canonical_name": "bảo mật dữ liệu",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "machine learning",
+      "canonical_name": "thuật toán học máy",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ml",
+      "canonical_name": "thuật toán học máy",
+      "source": "legacy_alias",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "scikit-learn",
+      "canonical_name": "thuật toán học máy",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "sklearn",
+      "canonical_name": "thuật toán học máy",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "tiếng anh chuyên ngành data",
+      "canonical_name": "tiếng anh chuyên ngành",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "technical english",
+      "canonical_name": "tiếng anh chuyên ngành",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "technical documentation",
+      "canonical_name": "tiếng anh chuyên ngành",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "linear algebra",
+      "canonical_name": "toán học",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "calculus",
+      "canonical_name": "toán học",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "đại số tuyến tính",
+      "canonical_name": "toán học",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "giải tích",
+      "canonical_name": "toán học",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "mathematics for ml",
+      "canonical_name": "toán học",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "torch",
+      "canonical_name": "pytorch",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "torchvision",
+      "canonical_name": "pytorch",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "pytorch lightning",
+      "canonical_name": "pytorch",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "tf",
+      "canonical_name": "tensorflow",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "keras",
+      "canonical_name": "tensorflow",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "tf.keras",
+      "canonical_name": "tensorflow",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "natural language processing",
+      "canonical_name": "nlp",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "xử lý ngôn ngữ tự nhiên",
+      "canonical_name": "nlp",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "spacy",
+      "canonical_name": "nlp",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "nltk",
+      "canonical_name": "nlp",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "transformers",
+      "canonical_name": "transformer",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "huggingface transformers",
+      "canonical_name": "transformer",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "bert",
+      "canonical_name": "transformer",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "self-attention",
+      "canonical_name": "transformer",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "regular expressions",
+      "canonical_name": "regex",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "regular expression",
+      "canonical_name": "regex",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "regexp",
+      "canonical_name": "regex",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "biểu thức chính quy",
+      "canonical_name": "regex",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "cv",
+      "canonical_name": "computer vision",
+      "source": "curated_v1",
+      "is_ambiguous": true
+    },
+    {
+      "alias_raw": "thị giác máy tính",
+      "canonical_name": "computer vision",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "object detection",
+      "canonical_name": "computer vision",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "cv2",
+      "canonical_name": "opencv",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "opencv-python",
+      "canonical_name": "opencv",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "c plus plus",
+      "canonical_name": "c++",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "cpp",
+      "canonical_name": "c++",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "modern c++",
+      "canonical_name": "c++",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "c++17",
+      "canonical_name": "c++",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "cicd",
+      "canonical_name": "ci/cd",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "ci-cd",
+      "canonical_name": "ci/cd",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "github actions",
+      "canonical_name": "ci/cd",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "gitlab ci",
+      "canonical_name": "ci/cd",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "k8s",
+      "canonical_name": "kubernetes",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "kubernetes cluster",
+      "canonical_name": "kubernetes",
+      "source": "legacy_alias",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "kubectl",
+      "canonical_name": "kubernetes",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    },
+    {
+      "alias_raw": "helm",
+      "canonical_name": "kubernetes",
+      "source": "curated_v1",
+      "is_ambiguous": false
+    }
   ],
   "skill_prerequisites": [
     {
@@ -1490,6 +3461,564 @@
       "relation_type": "hard",
       "scope_role_id": null,
       "rationale_vi": "Đối soát xung đột KPI nhiều nguồn yêu cầu kỹ năng SQL mức 2."
+    },
+    {
+      "skill": "postgresql",
+      "target_step_level": 1,
+      "prereq_skill": "sql",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Quản trị và thao tác bảng trong PostgreSQL yêu cầu nắm trước cú pháp truy vấn, JOIN và ràng buộc SQL cơ bản."
+    },
+    {
+      "skill": "data warehouse",
+      "target_step_level": 1,
+      "prereq_skill": "sql",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Thiết kế bảng Fact và Dimension theo Star Schema đòi hỏi hiểu khóa chính, khóa ngoại và phép nối SQL."
+    },
+    {
+      "skill": "data warehouse",
+      "target_step_level": 2,
+      "prereq_skill": "sql",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Cài đặt SCD Type 2, incremental load và đối soát kho dữ liệu cần thành thạo CTE và Window Function."
+    },
+    {
+      "skill": "etl",
+      "target_step_level": 1,
+      "prereq_skill": "python",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Viết script trích xuất, đọc file và kiểm tra schema đầu vào ở tầng ingestion cần Python cơ bản."
+    },
+    {
+      "skill": "etl",
+      "target_step_level": 1,
+      "prereq_skill": "sql",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Biến đổi và nạp dữ liệu vào bảng quan hệ đòi hỏi hiểu câu lệnh SELECT, INSERT, UPDATE và ràng buộc SQL."
+    },
+    {
+      "skill": "etl",
+      "target_step_level": 2,
+      "prereq_skill": "python",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Pipeline xử lý lỗi có module, logging và unit test tái lập yêu cầu Python mức trung cấp."
+    },
+    {
+      "skill": "etl",
+      "target_step_level": 2,
+      "prereq_skill": "sql",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Thao tác MERGE/upsert idempotent và khử trùng bằng Window Function cần năng lực SQL mức 2."
+    },
+    {
+      "skill": "apache spark",
+      "target_step_level": 1,
+      "prereq_skill": "python",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Viết job PySpark DataFrame API dựa trên nền tảng hàm, kiểu dữ liệu và cấu trúc code Python cơ bản."
+    },
+    {
+      "skill": "apache spark",
+      "target_step_level": 1,
+      "prereq_skill": "sql",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu SELECT, JOIN và GROUP BY trong SQL giúp làm việc với Spark SQL và DataFrame nhanh hơn."
+    },
+    {
+      "skill": "apache spark",
+      "target_step_level": 2,
+      "prereq_skill": "etl",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Nền tảng quy trình kiểm tra schema và xử lý bản ghi lỗi từ ETL giúp thiết kế job Spark trung cấp chặt chẽ hơn."
+    },
+    {
+      "skill": "airflow",
+      "target_step_level": 1,
+      "prereq_skill": "python",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Airflow DAG được định nghĩa trực tiếp bằng mã Python nên cần nắm hàm, đối số và import cơ bản."
+    },
+    {
+      "skill": "airflow",
+      "target_step_level": 1,
+      "prereq_skill": "linux",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Thao tác dòng lệnh Linux giúp khởi chạy worker, đọc log và kiểm tra biến môi trường thuận lợi hơn."
+    },
+    {
+      "skill": "airflow",
+      "target_step_level": 2,
+      "prereq_skill": "etl",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Thiết kế DAG backfill và retry an toàn đòi hỏi hiểu nguyên tắc idempotent của pipeline ETL."
+    },
+    {
+      "skill": "airflow",
+      "target_step_level": 2,
+      "prereq_skill": "docker",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Đóng gói môi trường Airflow và chạy task cô lập trong container giúp tránh xung đột thư viện."
+    },
+    {
+      "skill": "aws",
+      "target_step_level": 1,
+      "prereq_skill": "linux",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Thao tác AWS CLI, SSH, phân quyền và cấu hình máy chủ đám mây dựa trên kiến thức Linux cơ bản."
+    },
+    {
+      "skill": "aws",
+      "target_step_level": 2,
+      "prereq_skill": "docker",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu đóng gói container và biến môi trường giúp triển khai job xử lý dữ liệu trên dịch vụ AWS gọn hơn."
+    },
+    {
+      "skill": "kiến trúc hệ thống",
+      "target_step_level": 1,
+      "prereq_skill": "sql",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Phân tách mô hình OLTP và OLAP đòi hỏi nắm chắc giao dịch, chỉ mục và chi phí truy vấn SQL."
+    },
+    {
+      "skill": "kiến trúc hệ thống",
+      "target_step_level": 1,
+      "prereq_skill": "data warehouse",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu bảng Fact/Dimension cơ bản giúp vẽ ranh giới tầng lưu trữ phân tích rõ ràng hơn."
+    },
+    {
+      "skill": "kiến trúc hệ thống",
+      "target_step_level": 2,
+      "prereq_skill": "data warehouse",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Thiết kế kiến trúc Medallion hợp nhất nhiều nguồn yêu cầu nắm chắc chiến lược lịch sử và nạp kho dữ liệu."
+    },
+    {
+      "skill": "kiến trúc hệ thống",
+      "target_step_level": 2,
+      "prereq_skill": "etl",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Kiến trúc dữ liệu đầu cuối cần cơ chế incremental, xử lý dữ liệu đến muộn và đối soát từ ETL mức 2."
+    },
+    {
+      "skill": "kiến trúc hệ thống",
+      "target_step_level": 3,
+      "prereq_skill": "aws",
+      "min_prereq_level": 2,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Hoạch định SLO khả dụng và chi phí nền tảng dữ liệu thực tế gắn liền với thiết kế hạ tầng cloud mức 2."
+    },
+    {
+      "skill": "bảo mật dữ liệu",
+      "target_step_level": 1,
+      "prereq_skill": "sql",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Phân quyền bảng, view và kiểm soát truy vấn dữ liệu nhạy cảm yêu cầu hiểu cấu trúc quan hệ SQL cơ bản."
+    },
+    {
+      "skill": "bảo mật dữ liệu",
+      "target_step_level": 2,
+      "prereq_skill": "kiến trúc hệ thống",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Xác định đúng điểm kiểm soát dữ liệu nhạy cảm giữa các tầng xử lý cần nắm ranh giới kiến trúc hệ thống."
+    },
+    {
+      "skill": "bảo mật dữ liệu",
+      "target_step_level": 2,
+      "prereq_skill": "postgresql",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Thực hành cài đặt Role và Row-Level Security cần nền tảng vận hành PostgreSQL cơ bản."
+    },
+    {
+      "skill": "phân tích dữ liệu",
+      "target_step_level": 1,
+      "prereq_skill": "python",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Thực hiện EDA tái lập với notebook và script đòi hỏi nền tảng cú pháp Python cơ bản."
+    },
+    {
+      "skill": "phân tích dữ liệu",
+      "target_step_level": 1,
+      "prereq_skill": "pandas",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Kiểm tra phân phối, thiếu dữ liệu và gom nhóm mẫu trên bảng đòi hỏi thao tác Pandas cơ bản."
+    },
+    {
+      "skill": "phân tích dữ liệu",
+      "target_step_level": 1,
+      "prereq_skill": "thống kê",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Diễn giải mean, median, IQR và ngoại lai trong EDA cần nền tảng thống kê mô tả."
+    },
+    {
+      "skill": "phân tích dữ liệu",
+      "target_step_level": 2,
+      "prereq_skill": "tư duy phân tích",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Phân đoạn theo cây chỉ số và công thức KPI rõ ràng giúp phân tích cohort/phễu đi đúng mục tiêu."
+    },
+    {
+      "skill": "thuật toán học máy",
+      "target_step_level": 1,
+      "prereq_skill": "python",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Xây dựng pipeline huấn luyện và đánh giá mô hình tái lập cần kỹ năng lập trình module Python mức 2."
+    },
+    {
+      "skill": "thuật toán học máy",
+      "target_step_level": 1,
+      "prereq_skill": "thống kê",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu phân phối, ước lượng, khoảng tin cậy và kiểm định giả thuyết là nền tảng đánh giá mô hình."
+    },
+    {
+      "skill": "thuật toán học máy",
+      "target_step_level": 1,
+      "prereq_skill": "pandas",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Làm sạch bảng dữ liệu và chuẩn bị đặc trưng đầu vào bằng Pandas giúp triển khai mô hình nhanh hơn."
+    },
+    {
+      "skill": "thuật toán học máy",
+      "target_step_level": 2,
+      "prereq_skill": "thống kê",
+      "min_prereq_level": 3,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Xử lý đa kiểm định, thiên lệch chọn mẫu và hiệu chuẩn xác suất ở mức 2 hưởng lợi lớn từ thống kê mức 3."
+    },
+    {
+      "skill": "toán học",
+      "target_step_level": 2,
+      "prereq_skill": "thống kê",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu phân phối xác suất và kỳ vọng cơ bản giúp tiếp cận hàm mất mát và ước lượng cực đại hợp lý tự nhiên hơn."
+    },
+    {
+      "skill": "pytorch",
+      "target_step_level": 1,
+      "prereq_skill": "python",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Viết Dataset, DataLoader và lớp nn.Module đòi hỏi nắm chắc OOP, iterator và cấu trúc dữ liệu Python."
+    },
+    {
+      "skill": "pytorch",
+      "target_step_level": 1,
+      "prereq_skill": "toán học",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Thao tác tensor đa chiều và autograd dễ kiểm soát lỗi shape hơn khi đã nắm vector và ma trận."
+    },
+    {
+      "skill": "pytorch",
+      "target_step_level": 2,
+      "prereq_skill": "thuật toán học máy",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Thiết kế vòng train/eval, chọn loss và kiểm soát overfitting cần nền tảng học máy có giám sát."
+    },
+    {
+      "skill": "tensorflow",
+      "target_step_level": 1,
+      "prereq_skill": "python",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Xây dựng mô hình Keras và pipeline tf.data cần kỹ năng lập trình hướng đối tượng và hàm Python trung cấp."
+    },
+    {
+      "skill": "tensorflow",
+      "target_step_level": 1,
+      "prereq_skill": "toán học",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu phép biến đổi ma trận và chiều tensor giúp thiết kế tầng mạng Keras chính xác."
+    },
+    {
+      "skill": "tensorflow",
+      "target_step_level": 2,
+      "prereq_skill": "thuật toán học máy",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Tùy biến hàm mất mát với GradientTape và chọn chỉ số đánh giá đòi hỏi nắm thuật toán học máy cơ bản."
+    },
+    {
+      "skill": "regex",
+      "target_step_level": 1,
+      "prereq_skill": "python",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Cần biết xử lý chuỗi và module chuẩn trong Python để áp dụng và kiểm thử biểu thức chính quy."
+    },
+    {
+      "skill": "nlp",
+      "target_step_level": 1,
+      "prereq_skill": "python",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Làm sạch văn bản Unicode, xử lý tệp lớn và tách pipeline tiền xử lý cần Python mức 2."
+    },
+    {
+      "skill": "nlp",
+      "target_step_level": 1,
+      "prereq_skill": "regex",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Biểu thức chính quy giúp chuẩn hóa ký tự, lọc nhiễu định dạng và ẩn danh dữ liệu trước khi tách token."
+    },
+    {
+      "skill": "nlp",
+      "target_step_level": 2,
+      "prereq_skill": "thuật toán học máy",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Đào tạo bộ phân loại văn bản, xử lý lệch nhãn và phân tích lỗi cần nắm quy trình đánh giá học máy."
+    },
+    {
+      "skill": "nlp",
+      "target_step_level": 2,
+      "prereq_skill": "pytorch",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Biết tensor và DataLoader trong PyTorch giúp chuyển từ mô hình tuyến tính sang mạng nơ-ron cho chuỗi văn bản."
+    },
+    {
+      "skill": "transformer",
+      "target_step_level": 1,
+      "prereq_skill": "pytorch",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Cài đặt và gỡ lỗi phép tính attention Q/K/V đòi hỏi thao tác thành thạo tensor trong PyTorch."
+    },
+    {
+      "skill": "transformer",
+      "target_step_level": 1,
+      "prereq_skill": "nlp",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Cần hiểu tokenization, bài toán phân loại chuỗi và đánh giá văn bản trước khi học kiến trúc Transformer."
+    },
+    {
+      "skill": "transformer",
+      "target_step_level": 1,
+      "prereq_skill": "toán học",
+      "min_prereq_level": 2,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu nhân ma trận theo batch, chuẩn hóa softmax và gradient giúp nắm sâu cơ chế scaled dot-product attention."
+    },
+    {
+      "skill": "transformer",
+      "target_step_level": 2,
+      "prereq_skill": "nlp",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Fine-tuning Transformer cho dữ liệu thực tế cần kỹ năng xử lý mất cân bằng nhãn và phân tích lỗi theo lát cắt NLP."
+    },
+    {
+      "skill": "transformer",
+      "target_step_level": 2,
+      "prereq_skill": "pytorch",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Viết vòng lặp fine-tuning với warmup, gradient accumulation và checkpointing đòi hỏi PyTorch mức 2."
+    },
+    {
+      "skill": "computer vision",
+      "target_step_level": 1,
+      "prereq_skill": "python",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Xử lý mảng ảnh đa chiều, duyệt tập ảnh và quản lý bộ nhớ trong Python cần kỹ năng mức 2."
+    },
+    {
+      "skill": "computer vision",
+      "target_step_level": 1,
+      "prereq_skill": "toán học",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Phép biến đổi không gian, tích chập và lọc nhiễu dựa trực tiếp trên phép tính ma trận và vector."
+    },
+    {
+      "skill": "computer vision",
+      "target_step_level": 2,
+      "prereq_skill": "thuật toán học máy",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Chia tập tránh rò rỉ khung hình, cân chỉnh ngưỡng quyết định và kiểm soát overfit cần nền tảng học máy."
+    },
+    {
+      "skill": "computer vision",
+      "target_step_level": 2,
+      "prereq_skill": "pytorch",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Huấn luyện CNN và các mô hình phát hiện vật thể hiện đại sử dụng hệ sinh thái tensor và Dataset của PyTorch."
+    },
+    {
+      "skill": "opencv",
+      "target_step_level": 1,
+      "prereq_skill": "python",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Thao tác mảng ảnh và đọc/ghi tệp bằng cv2 đòi hỏi nắm cú pháp Python và cấu trúc dữ liệu cơ bản."
+    },
+    {
+      "skill": "opencv",
+      "target_step_level": 1,
+      "prereq_skill": "computer vision",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Hiểu kênh màu, lọc biên và ngưỡng ảnh giúp chọn hàm xử lý OpenCV đúng mục đích."
+    },
+    {
+      "skill": "opencv",
+      "target_step_level": 2,
+      "prereq_skill": "c++",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": "computer_vision_engineer",
+      "rationale_vi": "Trên lộ trình Computer Vision Engineer, hiểu C++ cơ bản giúp tối ưu khâu tiền xử lý/hậu xử lý OpenCV thời gian thực."
+    },
+    {
+      "skill": "ci/cd",
+      "target_step_level": 1,
+      "prereq_skill": "git",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Pipeline CI kích hoạt trực tiếp từ sự kiện commit, branch và pull request trên Git."
+    },
+    {
+      "skill": "ci/cd",
+      "target_step_level": 1,
+      "prereq_skill": "linux",
+      "min_prereq_level": 1,
+      "relation_type": "recommended",
+      "scope_role_id": null,
+      "rationale_vi": "Các bước chạy trong runner CI đều thực thi lệnh shell, biến môi trường và mã thoát trên Linux."
+    },
+    {
+      "skill": "ci/cd",
+      "target_step_level": 2,
+      "prereq_skill": "docker",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Đóng gói artifact nhất quán và kiểm thử dịch vụ trong pipeline CD đòi hỏi biết build/tag Docker image."
+    },
+    {
+      "skill": "kubernetes",
+      "target_step_level": 1,
+      "prereq_skill": "docker",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Kubernetes điều phối các container image; cần biết build, cổng và biến môi trường container trước."
+    },
+    {
+      "skill": "kubernetes",
+      "target_step_level": 1,
+      "prereq_skill": "linux",
+      "min_prereq_level": 1,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Kiểm tra sự cố pod, tiến trình, mạng và hệ thống tệp trong cluster cần nền tảng dòng lệnh Linux."
+    },
+    {
+      "skill": "kubernetes",
+      "target_step_level": 2,
+      "prereq_skill": "docker",
+      "min_prereq_level": 2,
+      "relation_type": "hard",
+      "scope_role_id": null,
+      "rationale_vi": "Thiết lập probe, non-root user và giới hạn tài nguyên Pod hiệu quả cần hiểu tối ưu Docker image ở mức 2."
     }
   ]
 }
